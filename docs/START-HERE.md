@@ -68,7 +68,7 @@ All share ONE Supabase project and one login. Who can open what is set at access
 Invoicing, jobs and ETF run **React 19, Vite 8 and plugin-react 6**; the blog's workflows run **Python 3.13**; ETF reads PDFs with **pdfjs-dist 6** and screenshots with **tesseract.js 7**. Each was one pull request with a build check and a browser test, so one tap on **Revert** on that merged PR undoes it.
 - **Left on purpose:** `@emailjs/browser` stays on **v4** in the invoicing app (v5 exists, no end-of-support date found, and a real send cannot be tested). Dependabot ignores major npm updates, so none of these will pop up as a pull request. Re-check only if EmailJS announces an end date.
 - **Two checks run on every pull request** in the app repos (`pr-build.yml` / the Checks workflow), so a green PR means it builds. A red "Commit the code map" step on a push is only a race between two quick merges and fixes itself on the next push.
-- **ETF test quirk:** `npm test` shows one failure for the 9.5-month pension contribution figure ($1 off) when run in Toronto time; it passes in UTC, which is what CI uses. Not a live bug.
+- **ETF test quirk: fixed 2026-11-28.** `npm test` now passes in every timezone (the pension period length was an hour short across the March clock change).
 - **Not yet confirmed on a phone:** a real Manulife statement PDF and a real pension screenshot on the ETF Import and Pension pages after the pdfjs/tesseract upgrade. If either fails, Revert PR #35 in `tsx-etf-signal-notifier`.
 
 ## Once a year
