@@ -22,3 +22,5 @@ Prompt to start every test: use the opener in docs/START-HERE.md (the one that s
 After each job: did it open the wrong file, read a huge file whole, or skip the check? Write the gap here:
 
 - (none yet)
+
+Important: free Claude cannot open "docs/START-HERE.md in imetrobert/..." by name and cannot see "same link". Every prompt must contain the full https://raw.githubusercontent.com/... links (see docs/LINKS.md). Raw links can be cached for about 5 minutes after a merge.
