@@ -52,6 +52,7 @@ Claude on the free plan opens WEB LINKS, not names like "imetrobert/REPO, docs/F
 | Planner wording: renaming "Everyday spending" (Money label, results year cards, French) or any shared label | the planner repo: CLAUDE.md "Words to keep the same everywhere", `docs/common-edits.md` recipe 19; test `python3 scripts/test_home_sale.py` | Change English, the (i) note, French entries (Quebec) and the guide together. Never reintroduce "living costs" |
 | Spam, keys, accounts, DNS | `docs/KEYS.md` | Sign-ins are Robert's to click |
 | Give or remove someone's access | `Supabase-platform-`: CLAUDE.md, COMMON-EDITS.md | Use the page access.imetrobert.com first. App ids: claims-tracker, invoicing, etf, job, fb-marketplace, toolkit, blog-review, retire-qc, retire-on, retire-personal. SQL only as a prompt for the Supabase AI assistant |
+| "What is still open?" or "what changed recently?" | `docs/STATE.md` | Tiny note: open items, deliberate leaves, next dates |
 | Undo a bad change, or "is this a known quirk?" | `docs/UNDO-AND-KNOWN-ISSUES.md` | Revert from the pull request; some repos need one more step |
 
 All share ONE Supabase project and one login. Who can open what is set at access.imetrobert.com.

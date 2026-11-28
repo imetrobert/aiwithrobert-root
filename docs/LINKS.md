@@ -11,6 +11,7 @@ Start page: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/
 - docs/JANUARY-CHECKLIST.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/JANUARY-CHECKLIST.md
 - docs/KEYS.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/KEYS.md
 - docs/UNDO-AND-KNOWN-ISSUES.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/UNDO-AND-KNOWN-ISSUES.md
+- docs/STATE.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/STATE.md
 - ops/expiries.json: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/ops/expiries.json
 - docs/APPS.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/APPS.md
 - docs/SEO-AIO-GEO.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/SEO-AIO-GEO.md
