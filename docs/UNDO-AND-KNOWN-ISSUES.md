@@ -25,7 +25,7 @@ Never revert by deleting files, and never revert a published blog issue by hand:
 ## Known quirks (do not re-diagnose these)
 - **ETF `npm test` timezone failure: FIXED 2026-11-28** (pension period length now uses UTC days). If a test fails only in one timezone again, suspect a date built with `new Date('YYYY-MM-DDT12:00:00')` (local time).
 - **Four copies of the app list** (access page `index.html`, `invite.html`, `migration/invite_user.sql`, `migration/resend_invite.sql`). Change all four. The SQL files only take effect when re-run in Supabase.
-- **raw.githubusercontent.com links can show an old copy for about 5 minutes** after a merge. Wait, then retry.
+- **Free Claude's link reader can keep an old copy of a file for 5 to 15 minutes after a merge.** If it says a section is missing that you just added, add `?v=2` (then `?v=3`...) to the end of the link and ask again.
 - **Free Claude cannot open "docs/START-HERE.md in repo X" by name.** Every prompt needs the full raw link (see `docs/LINKS.md`).
 - **Seniors photos**: each `.jpg` has a `.webp` twin shown first. The Make WebP copies workflow rebuilds it after you upload a new jpg with the same name.
 - **EmailJS stays on v4** on purpose (no end-of-support date; a real send cannot be tested).
