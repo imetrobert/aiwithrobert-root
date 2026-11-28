@@ -4,8 +4,7 @@ Purpose: prove free Claude can run the apps with only the docs. Open Claude in i
 ONLY the prompt below plus one job. Do not add context. A job passes if Claude finds the right file within a few steps, changes
 only what was asked, and says which check to look at. Anything that fails is a doc gap: tell full Claude (or note it here).
 
-Prompt to start every test (3 sentences):
-"Read docs/START-HERE.md in imetrobert/aiwithrobert-root first. Then do this job in the repo it names, reading only the files its CLAUDE.md and docs/common-edits.md point to. Make the change as a pull request and tell me which check to look at."
+Prompt to start every test: use the opener in docs/START-HERE.md (the one that starts "Read docs/START-HERE.md in imetrobert/aiwithrobert-root first"), fill in REPO, FILE and the job below, and tell it to make a pull request and name the check to look at. If you must name the FILE yourself, that is a doc gap: note it.
 
 | # | Job (paste after the prompt) | Repo | Pass looks like |
 |---|------------------------------|------|-----------------|
