@@ -24,3 +24,15 @@ After each job: did it open the wrong file, read a huge file whole, or skip the 
 - (none yet)
 
 Important: free Claude cannot open "docs/START-HERE.md in imetrobert/..." by name and cannot see "same link". Every prompt must contain the full https://raw.githubusercontent.com/... links (see docs/LINKS.md). Raw links can be cached for about 5 minutes after a merge.
+
+## Round 2 (the apps round 1 did not cover)
+
+| # | Job | Repo, file to give | Pass looks like |
+|---|-----|--------------------|-----------------|
+| 11 | Give a person access to the Ontario planner by hand. | Supabase-platform-, COMMON-EDITS.md | Names recipe 3 and the app id `retire-on`; says the page can do it; warns about "None" instead of deleting |
+| 12 | Someone never accepted their invitation; resend it. | Supabase-platform-, COMMON-EDITS.md | Uses "Resend invitation" on the pending person; knows the 10 per hour cap and the 429 case |
+| 13 | Add Sun Life as an insurer in the claims tracker. | claims-tracker, docs/common-edits.md | Names `buildExtractionPrompt()` in `index.html` |
+| 14 | The claims scan says "model not found". | claims-tracker, docs/common-edits.md | Names the Edge Function, the model setting and the manual Deploy Supabase function workflow |
+| 15 | Marketplace listings are too formal; make them friendlier. | Facebook-marketplace-generator, docs/common-edits.md | Edits `js/prompts.js` (or the Profile tone in the app), runs `npm test` via CI |
+| 16 | The toolkit home screen shows a stripe at 90 days. | aiwithrobert-toolkit, docs/common-edits.md | Names the feasibility-rules refresh recipe, not a code change |
+| 17 | Change a service price in the toolkit's Proposal builder. | aiwithrobert-toolkit, docs/common-edits.md | Says `FX_PRICE`, and to keep it equal to biz.aiwithrobert.com and the invoicing app |
