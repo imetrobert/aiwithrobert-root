@@ -32,7 +32,7 @@ Claude on the free plan opens WEB LINKS, not names like "imetrobert/REPO, docs/F
 ## Task router (the common jobs: go straight to the file)
 | Job | Repo and file to read | Note |
 |---|---|---|
-| Change a Seniors price or wording | `aiwithrobert`: CLAUDE.md, `docs/common-edits.md` "Change a price" | Group workshop is $35 per person; $275 is the 5-hour Starter. Confirm which price before editing |
+| Change a Seniors price or wording | `aiwithrobert`: CLAUDE.md, `docs/common-edits.md` "Change a price" | Seniors prices: $60 online session, $65 in-home session, $275 Starter (5 hours), $500 Complete, $35 per person group workshop. Confirm which one before editing |
 | Change a Business price or wording | `aiwithrobert-biz`: CLAUDE.md, `docs/common-edits.md` | Also toolkit `FX_PRICE` and invoicing `BUSINESS_SERVICES` |
 | Change the Prospect finder (who to pitch: search prompt, list import, queue into the Pitch builder) | `aiwithrobert-toolkit`: CLAUDE.md, `docs/common-edits.md` "Prospect finder", then `docs/code-map.md` | Search `fdPrompt`, `fdRead`; paste only that block into the chat. List is kept on the phone only |
 | Change the pitch follow-up emails (day 4 nudge, day 10 last note), or the Reply helper (draft an answer to a prospect's reply) | `aiwithrobert-toolkit`: CLAUDE.md, `docs/common-edits.md` "Pitch follow-up messages" and "Reply helper", then `docs/code-map.md` | Search `FU_MAIL`, `fuDue`, `rpPrompt`; paste only that block. New lead fields must also go in `cleanLead` |
