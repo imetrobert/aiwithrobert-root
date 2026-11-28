@@ -55,7 +55,7 @@ All share ONE Supabase project and one login. Who can open what is set at access
 
 ## What watches things for you (you get an email when one goes red)
 - **Monday: Weekly health check** (this repo, Actions). Opens every site, checks Supabase, every repo's latest automated runs,
-  certificates, domain registration, and the dates in `ops/expiries.json`. Edit that file when you renew a key or token.
+  certificates, domain registration, and the dates in `ops/expiries.json`. Edit that file when you renew a key or token. To see what is due soon, open https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/ops/expiries.json (dated reminders; a null date means no expiry on purpose) and `docs/KEYS.md` for the replace links.
 - **Sunday: Weekly Supabase backup** (this repo). Encrypted copy of every table, 90 days. Restore guide: `docs/BACKUP-RESTORE.md`.
   Setup needs two secrets once (see that guide, step 1).
 - **Monthly: Dependabot** in the invoicing, ETF and jobs repos opens one update pull request; the "Build check" says if it is
