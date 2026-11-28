@@ -50,6 +50,7 @@ Claude on the free plan opens WEB LINKS, not names like "imetrobert/REPO, docs/F
 | Planner results chart and headline: stacked withdrawal bars, solid lines at the QPP/CPP and OAS start ages, tap a bar to open that year, green tick / red X beside the verdict (same code in all 3 planners) | the planner repo: `docs/common-edits.md` (`grep -n "withdrawChartSvg\|heroIcon\|goToYear" index.html`); test `python3 scripts/test_planning_tools.py` | Display only; never change a calculation. Quebec needs French entries |
 | Planner wording: renaming "Everyday spending" (Money label, results year cards, French) or any shared label | the planner repo: CLAUDE.md "Words to keep the same everywhere", `docs/common-edits.md` recipe 19; test `python3 scripts/test_home_sale.py` | Change English, the (i) note, French entries (Quebec) and the guide together. Never reintroduce "living costs" |
 | Spam, keys, accounts, DNS | `docs/KEYS.md` | Sign-ins are Robert's to click |
+| Undo a bad change, or "is this a known quirk?" | `docs/UNDO-AND-KNOWN-ISSUES.md` | Revert from the pull request; some repos need one more step |
 
 All share ONE Supabase project and one login. Who can open what is set at access.imetrobert.com.
 
