@@ -48,6 +48,7 @@ T = {
   main_alt="AI with Robert logo",
   sub="Practical AI help from a local, trusted professional.",
   who="Robert Simon · 25+ years in technology · Côte Saint-Luc, Montréal · English &amp; French",
+  jump="Business owner? Go to AI with Robert for Business ↓",
   choose="Choose the area you need help with",
   foot="Robert Simon · Côte Saint-Luc, Québec", indep="AI with Robert is an independent practice of Robert Simon. It is not affiliated with, sponsored by or endorsed by any employer, including Bell Canada.", contact="Questions? Write to me at", langlabel="Language"),
  "fr": dict(path="/fr/", html_lang="fr-CA", og_locale="fr_CA",
@@ -56,6 +57,7 @@ T = {
   main_alt="Logo AI with Robert",
   sub="De l’aide pratique en IA, offerte par un professionnel local de confiance.",
   who="Robert Simon · plus de 25 ans en technologie · Côte-Saint-Luc (Montréal) · français et anglais",
+  jump="Propriétaire d’entreprise? Allez à AI with Robert pour entreprises ↓",
   choose="Choisissez le domaine qui vous intéresse",
   foot="Robert Simon · Côte-Saint-Luc (Québec)", indep="AI with Robert est une pratique indépendante de Robert Simon. Elle n’est affiliée à aucun employeur, ni commanditée ou approuvée par aucun d’eux, y compris Bell Canada.", contact="Une question? Écrivez-moi à", langlabel="Langue"),
 }
@@ -70,6 +72,8 @@ body:after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:5
 .wm{font-size:3.1rem;font-weight:800;letter-spacing:-.8px;margin:1.1rem 0 .9rem}
 .sub{font-size:1.5rem;font-weight:600;color:#067f78;max-width:640px;margin:0 auto 1.6rem;line-height:1.3}
 .who{color:#475569;font-size:1rem;max-width:640px;margin:0 auto}
+.jump{margin:1.1rem auto 0;font-size:1rem;font-weight:700}.jump a{color:#11304c;text-decoration:underline;text-decoration-color:#c9a227;text-decoration-thickness:2px;text-underline-offset:4px}
+.card{scroll-margin-top:16px}
 .areas{max-width:1000px;margin:0 auto;padding:0 22px 1rem;text-align:center}
 .areas h1{font-size:1.15rem;font-weight:700;color:#475569;letter-spacing:.3px;margin-bottom:1.6rem;position:relative;padding-top:1.4rem}
 .areas h1:before{content:"";position:absolute;top:-3.6rem;left:50%;height:3rem;border-left:3px solid #08a59c}
@@ -107,7 +111,7 @@ def card(b, lang):
         head = '<section class="card soon" style="%s">\n' % style
         close = "</section>"
     else:
-        head = '<a class="card" href="%s" data-brand="%s" aria-label="%s" style="%s">\n' % (t["url"].replace("&", "&amp;"), b["id"], t["aria"], style)
+        head = '<a class="card" id="card-%s" href="%s" data-brand="%s" aria-label="%s" style="%s">\n' % (b["id"], t["url"].replace("&", "&amp;"), b["id"], t["aria"], style)
         close = "</a>"
     if soon:
         head += '<span class="badge">%s</span>\n' % t["soon_btn"]
@@ -194,6 +198,7 @@ def page(k):
 <div class="wm">AI with Robert</div>
 <p class="sub">{t["sub"]}</p>
 <p class="who">{t["who"]}</p>
+<p class="jump"><a href="#card-business">{t["jump"]}</a></p>
 </header>
 <main class="areas">
 <h1>{t["choose"]}</h1>
