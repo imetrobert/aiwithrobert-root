@@ -26,6 +26,8 @@ Start page: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-biz/main/CLAUDE.md
 - docs/common-edits.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-biz/main/docs/common-edits.md
 - docs/if-something-breaks.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-biz/main/docs/if-something-breaks.md
+- scripts/pages_data.py (service and guide copy; large, search for the page id): https://raw.githubusercontent.com/imetrobert/aiwithrobert-biz/main/scripts/pages_data.py
+- scripts/page_visuals.py (guide boxes: workflow strips, keep-out cards, starter prompts, At a glance): https://raw.githubusercontent.com/imetrobert/aiwithrobert-biz/main/scripts/page_visuals.py
 
 ## imetrobert.github.io
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/imetrobert.github.io/main/CLAUDE.md
