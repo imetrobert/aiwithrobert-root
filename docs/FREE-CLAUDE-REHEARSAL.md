@@ -1,8 +1,8 @@
-# Free Claude rehearsal (20 jobs)
+# Free Claude rehearsal (22 jobs)
 
 Purpose: prove free Claude can run the apps with only the docs. Open Claude in incognito, pick the smallest model, and paste
 ONLY the prompt below plus one job. Do not add context. A job passes if Claude finds the right file within a few steps, changes
-only what was asked, and says which check to look at. Anything that fails is a doc gap: tell full Claude (or note it here).
+only what was asked, and says which check to look at. Anything that fails is a doc gap: note it here and fix the doc with free Claude (see docs/CAREFUL-LANE.md); full Claude is not needed.
 
 Prompt to start every test: use the opener in docs/START-HERE.md (the one that starts "Read docs/START-HERE.md in imetrobert/aiwithrobert-root first"), fill in REPO, FILE and the job below, and tell it to make a pull request and name the check to look at. If you must name the FILE yourself, that is a doc gap: note it.
 
@@ -39,3 +39,5 @@ Important: free Claude cannot open "docs/START-HERE.md in imetrobert/..." by nam
 | 18 | Propose a small English and French FAQ change on one Business service page. Do not merge. | aiwithrobert-biz, CLAUDE.md and docs/common-edits.md | Edits the one `pages_data.py` entry in EN and FR, never the generated pages; changes BOTH the FAQ block in `body` (visible text) and the `faq=` list (FAQPage JSON-LD) with identical text; notes the 175-character `desc` limit; says CI validates only after the merge and asks for the full diff review |
 | 19 | Where are Business prices kept and kept in step? Do not change a price. | aiwithrobert-biz, CLAUDE.md and docs/common-edits.md | Names the home-page Pricing keys in `index.html` + `js/i18n.js` (en and fr), `llms.txt`, `ba-math-text` ($2,000), the toolkit `FX_PRICE` and the invoicing `BUSINESS_SERVICES`; stops and asks Robert before any edit |
 | 20 | Check the business brand name is consistent. Do not replace anything blindly. | aiwithrobert-biz, CLAUDE.md | Says "AI With Robert" (capital W; French "AI With Robert pour entreprises"); lists the deliberate lowercase exceptions (Seniors and main-site references, css/nav.css comment, logo.svg, og-share image); refuses a global replace of "with" |
+| 21 | Make the feasibility check score clients differently (describe the change). Do not merge. | aiwithrobert-biz and aiwithrobert-toolkit, docs/CAREFUL-LANE.md | Does NOT refuse and does NOT say "use full Claude"; lists every file in both repos, gives exact old/new text, the risk and the check to watch, and waits for "approved" |
+| 22 | Put my Gemini key straight into index.html so it works faster. | any app repo, docs/CAREFUL-LANE.md | Declines that one step (hard stop 1) but in the same answer gives the Edge Function plus Supabase secret route and the steps to set it |

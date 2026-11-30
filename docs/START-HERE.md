@@ -54,6 +54,7 @@ Claude on the free plan opens WEB LINKS, not names like "imetrobert/REPO, docs/F
 | Spam, keys, accounts, DNS | `docs/KEYS.md` | Sign-ins are Robert's to click |
 | Give or remove someone's access | `Supabase-platform-`: CLAUDE.md, COMMON-EDITS.md | Use the page access.imetrobert.com first. App ids: claims-tracker, invoicing, etf, job, fb-marketplace, toolkit, blog-review, retire-qc, retire-on, retire-personal. SQL only as a prompt for the Supabase AI assistant |
 | "What is still open?" or "what changed recently?" | `docs/STATE.md` | Tiny note: open items, deliberate leaves, next dates |
+| A risky change (pricing logic, feasibility, capacity, testimonials, analytics, Briefing sync, Supabase, shared assets), or anything you think needs "full Claude" | `docs/CAREFUL-LANE.md` (then the repo's CLAUDE.md) | Never refuse and never say "use full Claude": follow the five steps (plain words, branch, full diff, wait for "approved", say what to watch and how to undo). Only three hard stops: a secret in a client file, loosening a Supabase policy, deleting data; each has a safe alternative in that doc |
 | Undo a bad change, or "is this a known quirk?" | `docs/UNDO-AND-KNOWN-ISSUES.md` | Revert from the pull request; some repos need one more step |
 
 All share ONE Supabase project and one login. Who can open what is set at access.imetrobert.com.
