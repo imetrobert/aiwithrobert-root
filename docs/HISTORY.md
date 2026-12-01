@@ -1,0 +1,17 @@
+# History and decisions (for free Claude)
+
+Read this only to learn WHY something is the way it is, or before reversing a decision. Current rules and recipes are in `CLAUDE.md` and `docs/START-HERE.md`; open the real file before editing. Condensed on 2026-12-01 from Robert's working notes. Public repo: no personal, financial or account details here. When a significant change is made, add one dated line at the end.
+
+## Where each repo's history is
+Every repo has `docs/HISTORY.md` (decisions and why). Raw link pattern: https://raw.githubusercontent.com/imetrobert/<repo>/main/docs/HISTORY.md . Repos: aiwithrobert (Seniors), aiwithrobert-biz (Business), aiwithrobert-toolkit, Ai-with-Robert-Invoicing-System, tsx-etf-signal-notifier (invest app), Facebook-marketplace-generator, claims-tracker, jobs, Supabase-platform- (access page), aiwithrobert-retireqc / -retireon / imetrobert-retire (planners, same file), imetrobert.github.io (blog). The email setup is in docs/EMAIL-SETUP.md here.
+
+## Estate decisions
+- One shared Supabase login for every private app; per-app access set at access.imetrobert.com. Each app's own repo owns its tables: every new table or migration carries explicit Data API grants in the same file (Supabase stopped auto-granting on 2026-10-30), RLS through has_app_access('<app>').
+- Public on purpose: hub, Seniors, Business, www.imetrobert.com (personal site and the Briefing blog), client invoice links. Everything else sits behind the login, including the blog review pages.
+- Free tier only everywhere. Paid Claude access ends about 2026-12-06 and he returns to the free tier: docs, recipes, checks and automatic builds were front-loaded so free Claude can do routine work with few tokens. Free Claude reads full raw.githubusercontent.com links, cannot run scripts or see Actions logs; add ?r=N to bypass a stale cache.
+- Watchers: Monday health check (scripts/health_check.py; only main counts), Sunday encrypted Supabase backup with a phone restore workflow, monthly Dependabot plus Build check in invoicing, ETF and jobs (major upgrades ignored). A manual "Clean merged branches" workflow exists in 13 repos.
+- Analytics: GA4 shared property for Seniors, Business and hub split by custom dimension Site; blog has its own property; anonymous site_hits counters feed the toolkit; ?countme=1 opts a device out.
+- Brand: "AI With Robert" capital W everywhere client-facing (decided 2026-11-29); seniors and hub references to "for Seniors" stay lowercase on purpose. Business navy #11304c and gold #c9a227.
+- Own-visit and request-access: login screens of several apps carry a "request access" mailto line; it is intentionally absent from the personal planner, claims and ETF apps.
+- Retired: CartMatch (price-matcher). Planners: three login-gated apps, see their HISTORY.md.
+- Tokens held in browsers exist only on the blog review/health pages and the jobs Refresh button; both show links to create a new fine-grained token. Workflow secrets are listed in docs/KEYS.md.

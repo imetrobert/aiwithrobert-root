@@ -52,3 +52,5 @@ Traffic tags and what reads them: see the Business repo's CLAUDE.md ("Traffic fr
 - Email lives at Name Services (forwarding to Gmail); DNS stays there.
 
 If something breaks (red check, failed run, no access): `docs/if-something-breaks.md` (open it first).
+
+Decisions and history (why things are the way they are; read only when asked why or before reversing a decision): `docs/HISTORY.md`.
