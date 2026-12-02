@@ -10,6 +10,8 @@ is always: **name the repo, name the one file, paste the error. Never ask it to 
 ## How to open a file (read this if you cannot find a file)
 Claude on the free plan opens WEB LINKS, not names like "imetrobert/REPO, docs/FILE". Every doc named in this page has a full link in `docs/LINKS.md`: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/LINKS.md . Open that link, find the repo and file, open its link. Never guess a link and never say the repo is private: all repos are public. If a link fails, say which one and ask Robert to paste the file.
 
+**Free Claude reading rule (every repo):** never fetch a file over 30 KB whole (it gets cut off near 100 KB). Each repo has `docs/chunks/INDEX.md` (links in docs/LINKS.md): find the function, id or line there, then open only that ~25 KB piece. The blog also has `docs/code-map.md` with one snippet per function. Code changes come back as exact old text / new text for Robert to paste in GitHub.
+
 ## The apps
 
 | App | Address | Repo (imetrobert/...) | Read first | How it ships |

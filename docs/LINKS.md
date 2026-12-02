@@ -19,11 +19,13 @@ Start page: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/
 - docs/BACKUP-RESTORE.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/BACKUP-RESTORE.md
 
 ## aiwithrobert
+- docs/chunks/INDEX.md (big files in ~25 KB pieces; open this instead of any file over 30 KB): https://raw.githubusercontent.com/imetrobert/aiwithrobert/main/docs/chunks/INDEX.md
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert/main/CLAUDE.md
 - docs/common-edits.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert/main/docs/common-edits.md
 - docs/if-something-breaks.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert/main/docs/if-something-breaks.md
 
 ## aiwithrobert-biz
+- docs/chunks/INDEX.md (big files in ~25 KB pieces; open this instead of any file over 30 KB): https://raw.githubusercontent.com/imetrobert/aiwithrobert-biz/main/docs/chunks/INDEX.md
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-biz/main/CLAUDE.md
 - docs/common-edits.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-biz/main/docs/common-edits.md
 - docs/if-something-breaks.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-biz/main/docs/if-something-breaks.md
@@ -39,53 +41,63 @@ Start page: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/
 - docs/HISTORY.md: https://raw.githubusercontent.com/imetrobert/imetrobert.github.io/main/docs/HISTORY.md
 
 ## aiwithrobert-toolkit
+- docs/chunks/INDEX.md (big files in ~25 KB pieces; open this instead of any file over 30 KB): https://raw.githubusercontent.com/imetrobert/aiwithrobert-toolkit/main/docs/chunks/INDEX.md
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-toolkit/main/CLAUDE.md
 - docs/common-edits.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-toolkit/main/docs/common-edits.md
 - docs/code-map.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-toolkit/main/docs/code-map.md
 - docs/if-something-breaks.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-toolkit/main/docs/if-something-breaks.md
 
 ## Ai-with-Robert-Invoicing-System
+- docs/chunks/INDEX.md (big files in ~25 KB pieces; open this instead of any file over 30 KB): https://raw.githubusercontent.com/imetrobert/ai-with-robert-invoicing-system/main/docs/chunks/INDEX.md
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/Ai-with-Robert-Invoicing-System/main/CLAUDE.md
 - docs/common-edits.md: https://raw.githubusercontent.com/imetrobert/Ai-with-Robert-Invoicing-System/main/docs/common-edits.md
 
 ## tsx-etf-signal-notifier
+- docs/chunks/INDEX.md (big files in ~25 KB pieces; open this instead of any file over 30 KB): https://raw.githubusercontent.com/imetrobert/tsx-etf-signal-notifier/main/docs/chunks/INDEX.md
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/tsx-etf-signal-notifier/main/CLAUDE.md
 - RUNBOOK.md: https://raw.githubusercontent.com/imetrobert/tsx-etf-signal-notifier/main/RUNBOOK.md
 - docs/common-edits.md: https://raw.githubusercontent.com/imetrobert/tsx-etf-signal-notifier/main/docs/common-edits.md
 
 ## Facebook-marketplace-generator
+- docs/chunks/INDEX.md (big files in ~25 KB pieces; open this instead of any file over 30 KB): https://raw.githubusercontent.com/imetrobert/facebook-marketplace-generator/main/docs/chunks/INDEX.md
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/Facebook-marketplace-generator/main/CLAUDE.md
 - RUNBOOK.md: https://raw.githubusercontent.com/imetrobert/Facebook-marketplace-generator/main/RUNBOOK.md
 - docs/common-edits.md: https://raw.githubusercontent.com/imetrobert/Facebook-marketplace-generator/main/docs/common-edits.md
 
 ## claims-tracker
+- docs/chunks/INDEX.md (big files in ~25 KB pieces; open this instead of any file over 30 KB): https://raw.githubusercontent.com/imetrobert/claims-tracker/main/docs/chunks/INDEX.md
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/claims-tracker/main/CLAUDE.md
 - RUNBOOK.md: https://raw.githubusercontent.com/imetrobert/claims-tracker/main/RUNBOOK.md
 - docs/common-edits.md: https://raw.githubusercontent.com/imetrobert/claims-tracker/main/docs/common-edits.md
 
 ## jobs
+- docs/chunks/INDEX.md (big files in ~25 KB pieces; open this instead of any file over 30 KB): https://raw.githubusercontent.com/imetrobert/jobs/main/docs/chunks/INDEX.md
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/jobs/main/CLAUDE.md
 - RUNBOOK.md: https://raw.githubusercontent.com/imetrobert/jobs/main/RUNBOOK.md
 - docs/common-edits.md: https://raw.githubusercontent.com/imetrobert/jobs/main/docs/common-edits.md
 
 ## Supabase-platform-
+- docs/chunks/INDEX.md (big files in ~25 KB pieces; open this instead of any file over 30 KB): https://raw.githubusercontent.com/imetrobert/supabase-platform-/main/docs/chunks/INDEX.md
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/Supabase-platform-/main/CLAUDE.md
 - README.md: https://raw.githubusercontent.com/imetrobert/Supabase-platform-/main/README.md
 - COMMON-EDITS.md: https://raw.githubusercontent.com/imetrobert/Supabase-platform-/main/COMMON-EDITS.md
 
 ## aiwithrobert-retireqc
+- docs/chunks/INDEX.md (big files in ~25 KB pieces; open this instead of any file over 30 KB): https://raw.githubusercontent.com/imetrobert/aiwithrobert-retireqc/main/docs/chunks/INDEX.md
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-retireqc/main/CLAUDE.md
 - docs/common-edits.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-retireqc/main/docs/common-edits.md
 - docs/if-something-breaks.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-retireqc/main/docs/if-something-breaks.md
 - docs/code-map.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-retireqc/main/docs/code-map.md
 
 ## aiwithrobert-retireon
+- docs/chunks/INDEX.md (big files in ~25 KB pieces; open this instead of any file over 30 KB): https://raw.githubusercontent.com/imetrobert/aiwithrobert-retireon/main/docs/chunks/INDEX.md
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-retireon/main/CLAUDE.md
 - docs/common-edits.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-retireon/main/docs/common-edits.md
 - docs/if-something-breaks.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-retireon/main/docs/if-something-breaks.md
 - docs/code-map.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-retireon/main/docs/code-map.md
 
 ## imetrobert-retire
+- docs/chunks/INDEX.md (big files in ~25 KB pieces; open this instead of any file over 30 KB): https://raw.githubusercontent.com/imetrobert/imetrobert-retire/main/docs/chunks/INDEX.md
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/imetrobert-retire/main/CLAUDE.md
 - docs/common-edits.md: https://raw.githubusercontent.com/imetrobert/imetrobert-retire/main/docs/common-edits.md
 - docs/if-something-breaks.md: https://raw.githubusercontent.com/imetrobert/imetrobert-retire/main/docs/if-something-breaks.md
