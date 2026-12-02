@@ -122,8 +122,8 @@ agent rules and known quirks. Open it for any "I can't send / didn't receive / l
 Add the start link to every prompt (free Claude cannot open a repo by name): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/START-HERE.md . Other files: use their link from `docs/LINKS.md`.
 
 **Something is broken**
-> Repo imetrobert/REPO. Read only CLAUDE.md and FILE. This error appeared: ERROR TEXT. Find the cause and give me the smallest
-> edit as a ready-to-paste replacement for that one section. Do not read other files unless you must, and say which.
+> Repo imetrobert/REPO. Read only CLAUDE.md and FILE. This error appeared: ERROR TEXT. Find the cause and give me the fix as ONE change file
+> (docs/CHANGE-FILES.md) and the name to give it in changes/. Do not read other files unless you must, and say which.
 
 **A health check turned red**
 > Open the failing run of "Weekly health check" in imetrobert/aiwithrobert-root (link in the email). Read docs/START-HERE.md and
@@ -131,8 +131,8 @@ Add the start link to every prompt (free Claude cannot open a repo by name): htt
 
 **Change wording or a price** (SENIORS prices live in the Seniors site `index.html`, `js/i18n.js`, `js/language.js`, `llms.txt`, `scripts/articles_data.py` AND the invoicing app `src/lib/services.js` (starter-package, complete-package); derived text such as "save $25" and "$55/hr" must be recomputed. A BUSINESS price lives in FIVE places: the Business site `index.html` + `js/i18n.js` + `llms.txt`, the toolkit
 `FX_PRICE`, and the invoicing app `src/lib/services.js` BUSINESS_SERVICES; the repos' own weekly checks flag any mismatch)
-> I want to change PRICE/WORDING from X to Y. Read CLAUDE.md and docs/common-edits.md in REPO and list every file and line to
-> change. Then give me each edit as a small snippet.
+> I want to change PRICE/WORDING from X to Y. Read CLAUDE.md and docs/common-edits.md in REPO and find every place to
+> change. Then give me ONE change file (docs/CHANGE-FILES.md) that changes all of them, and the name to give it in changes/.
 
 **The blog review page or a monthly run failed**
 > Repo imetrobert/imetrobert.github.io. Read docs/DIAGNOSE.md. The run log says: PASTE THE ONE LINE FROM THE HEALTH PAGE.
@@ -140,8 +140,8 @@ Add the start link to every prompt (free Claude cannot open a repo by name): htt
 **Add a small feature or fix to a retirement planner** (Quebec, Ontario or Personal; each is one `index.html` plus a small `account.js`)
 > Repo imetrobert/REPO (aiwithrobert-retireqc, aiwithrobert-retireon or imetrobert-retire). Read only CLAUDE.md and
 > docs/common-edits.md (recipe 9; for the yearly tax update use recipe 1 and docs/JANUARY-CHECKLIST.md instead). I want: WHAT I SEE AND WHERE. Use grep or docs/code-map.md, never read index.html whole. Give me
-> the smallest edit as a ready-to-paste snippet with the line to find. Quebec: include the French text. Keep index.html free of
-> network calls. After I commit, the Checks workflow tells me if something broke.
+> the fix as ONE change file (docs/CHANGE-FILES.md), FIND text copied from the current file. Quebec: include the French text. Keep index.html free of
+> network calls. After I commit it to changes/, the Apply change file run tells me if something broke.
 
 **Planner sign-in, welcome banner or saved plans** (all in `account.js`, recipe 10 in each planner repo): same prompt, but read
 the "Two files, two jobs" section of CLAUDE.md first. The Quebec and Ontario copies of account.js should stay in step.
