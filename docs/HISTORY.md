@@ -21,3 +21,4 @@ Every repo has `docs/HISTORY.md` (decisions and why). Raw link pattern: https://
 ## 2026-12-02: change-file robot
 - Robert asked that he never hand-edit code on the iPhone. Free Claude now gives every fix as a change file (docs/CHANGE-FILES.md); he pastes it as a new file in a repo's changes/ folder and the robot (scripts/apply_changes.py via .github/workflows/apply-changes-reusable.yml, called by apply-changes.yml in each repo) applies it all-or-nothing, runs that repo's checks, commits and restarts its build/deploy workflows (bot commits do not start them by themselves). Failed files go to changes/failed/ with a .why.txt note and the run turns red.
 - START-HERE gained the change-file section and router rows for the 2026-12-02 ETF, invoicing, Job Match, access-page and planner features.
+- 2026-12-02: first live run of the change-file robot (this line was added by it).
