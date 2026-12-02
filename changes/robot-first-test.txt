@@ -1,0 +1,4 @@
+Here is the fix (this line is ignored):
+@@@ APPEND: docs/HISTORY.md
+- 2026-12-02: first live run of the change-file robot (this line was added by it).
+@@@ END
