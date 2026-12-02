@@ -1,0 +1,74 @@
+name: Apply change files (shared)
+# The change-file robot, shared by every repo. Each repo has a small .github/workflows/apply-changes.yml
+# that calls this one when a file is added to its changes/ folder. Guide: docs/CHANGE-FILES.md.
+#
+# Steps: run scripts/apply_changes.py from THIS repo on the calling repo (all-or-nothing per change file,
+# then the repo's own checks), commit the result, then start the repo's build/deploy workflows, because a
+# commit made by the robot does not start them on its own (GitHub rule for the built-in token).
+# A failed change file still gets committed (moved to changes/failed/ with a .why.txt note), then this
+# run turns red so GitHub emails Robert.
+on:
+  workflow_call:
+    inputs:
+      check:
+        description: 'Command that must succeed after the edit (the repo checks). Empty = none.'
+        type: string
+        default: ''
+      setup:
+        description: 'Command run once before applying (for example npm ci). Empty = none.'
+        type: string
+        default: ''
+      dispatch:
+        description: 'Workflows to start afterwards, space separated. "file.yml@path/prefix" = only when a changed file starts with that path.'
+        type: string
+        default: ''
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get the robot
+        run: curl -fsSL https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/scripts/apply_changes.py -o /tmp/apply_changes.py
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Prepare
+        if: inputs.setup != ''
+        run: ${{ inputs.setup }}
+      - name: Apply the change files
+        id: apply
+        continue-on-error: true
+        env:
+          CHECK: ${{ inputs.check }}
+        run: python3 /tmp/apply_changes.py --check "$CHECK"
+      - name: Commit
+        run: |
+          git config user.name "change-file robot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp .robot-changed /tmp/robot-changed 2>/dev/null || touch /tmp/robot-changed
+          rm -f .robot-changed
+          git add -A changes $(cat /tmp/robot-changed) 2>/dev/null || git add -A changes
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git commit -m "Apply change file(s) [robot]"
+          for i in 1 2 3 4 5; do git push && exit 0; git pull --rebase -q && continue; done
+          echo "::error::Could not push after 5 tries"; exit 1
+      - name: Start the build and deploy workflows
+        if: steps.apply.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPATCH: ${{ inputs.dispatch }}
+        run: |
+          [ -s /tmp/robot-changed ] || { echo "No files changed."; exit 0; }
+          for w in $DISPATCH; do
+            wf=${w%%@*}; prefix=""; [ "$wf" != "$w" ] && prefix=${w#*@}
+            if [ -n "$prefix" ] && ! grep -q "^$prefix" /tmp/robot-changed; then continue; fi
+            gh workflow run "$wf" --ref "${GITHUB_REF_NAME}" && echo "Started $wf" || echo "::warning::Could not start $wf"
+          done
+      - name: Report
+        if: always()
+        run: |
+          cat "$GITHUB_STEP_SUMMARY" 2>/dev/null | tail -20 || true
+          if [ "${{ steps.apply.outcome }}" != "success" ]; then
+            echo "::error::A change file was NOT applied. Open the changes/failed folder in the repo: the .why.txt note says what to fix."
+            exit 1
+          fi

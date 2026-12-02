@@ -1,7 +1,7 @@
 # START HERE: running all the AI with Robert / imetrobert apps on the free Claude plan
 
 **Single source of truth for Claude (any plan): this file, `docs/START-HERE.md` in `imetrobert/aiwithrobert-root`.** Read it first,
-then only the one doc it points to for the task. Last reviewed: 2026-11-26 (the weekly health check goes red after 150 days; re-read this page, fix anything stale, then change the date. `docs/EMAIL-SETUP.md` carries its own "Last reviewed" date and goes red the same way: check addresses, repo names and counts against reality, then update both dates. The red row reads "START-HERE last reviewed N days ago" under "Docs for free Claude".). Claude's memory is a backup copy of the same facts: if memory and a repo file
+then only the one doc it points to for the task. Last reviewed: 2026-12-02 (the weekly health check goes red after 150 days; re-read this page, fix anything stale, then change the date. `docs/EMAIL-SETUP.md` carries its own "Last reviewed" date and goes red the same way: check addresses, repo names and counts against reality, then update both dates. The red row reads "START-HERE last reviewed N days ago" under "Docs for free Claude".). Claude's memory is a backup copy of the same facts: if memory and a repo file
 disagree, the repo file wins.
 
 One page for the whole estate. Each repo has its own `CLAUDE.md` (a short map). Free Claude has small limits, so the rule
@@ -10,7 +10,15 @@ is always: **name the repo, name the one file, paste the error. Never ask it to 
 ## How to open a file (read this if you cannot find a file)
 Claude on the free plan opens WEB LINKS, not names like "imetrobert/REPO, docs/FILE". Every doc named in this page has a full link in `docs/LINKS.md`: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/LINKS.md . Open that link, find the repo and file, open its link. Never guess a link and never say the repo is private: all repos are public. If a link fails, say which one and ask Robert to paste the file.
 
-**Free Claude reading rule (every repo):** never fetch a file over 30 KB whole (it gets cut off near 100 KB). Each repo has `docs/chunks/INDEX.md` (links in docs/LINKS.md): find the function, id or line there, then open only that ~25 KB piece. The blog also has `docs/code-map.md` with one snippet per function. Code changes come back as exact old text / new text for Robert to paste in GitHub.
+**Free Claude reading rule (every repo):** never fetch a file over 30 KB whole (it gets cut off near 100 KB). Each repo has `docs/chunks/INDEX.md` (links in docs/LINKS.md): find the function, id or line there, then open only that ~25 KB piece. The blog also has `docs/code-map.md` with one snippet per function. Code changes come back as a **change file** (next section), never as a hand edit.
+
+## How a fix reaches the repo: change files (read before giving any fix)
+Robert is on an iPhone and must never hand-edit code. Give every fix as ONE change file in a code block plus the repo
+name and a file name (for example "Repo aiwithrobert-biz, name it `changes/price-65.txt`"). He pastes it as a new
+file in that repo's `changes/` folder; a robot applies it, runs the repo's checks, rebuilds, and changes nothing if the
+text does not match. Format and rules: `docs/CHANGE-FILES.md` (link in `docs/LINKS.md`). Small or new files: the whole
+file (`@@@ NEW FILE:`). Big files: `@@@ FIND` / `@@@ REPLACE` with text copied from the current file. A red "Apply change
+file" run means nothing changed: the note in `changes/failed/*.why.txt` says why; write a corrected change file.
 
 ## The apps
 
@@ -61,6 +69,12 @@ Claude on the free plan opens WEB LINKS, not names like "imetrobert/REPO, docs/F
 | Give or remove someone's access | `Supabase-platform-`: CLAUDE.md, COMMON-EDITS.md | Use the page access.imetrobert.com first. App ids: claims-tracker, invoicing, etf, job, fb-marketplace, toolkit, blog-review, retire-qc, retire-on, retire-personal. SQL only as a prompt for the Supabase AI assistant |
 | "What is still open?" or "what changed recently?" | `docs/STATE.md` | Tiny note: open items, deliberate leaves, next dates |
 | A risky change (pricing logic, feasibility, capacity, testimonials, analytics, Briefing sync, Supabase, shared assets), or anything you think needs "full Claude" | `docs/CAREFUL-LANE.md` (then the repo's CLAUDE.md) | Never refuse and never say "use full Claude": follow the five steps (plain words, branch, full diff, wait for "approved", say what to watch and how to undo). Only three hard stops: a secret in a client file, loosening a Supabase policy, deleting data; each has a safe alternative in that doc |
+| ETF tracker: alert thresholds and repeat alerts, "Last updated" banner, holding Details (chart, "Why no alert?"), Target mix | `tsx-etf-signal-notifier`: CLAUDE.md, `docs/common-edits.md` recipe 2 and "Holding details, Why no alert? and Target mix" | Thresholds in `src/lib/signalRules.js`; run `npm test` (the robot does) |
+| Invoicing: partial payments, Repeat monthly / Ready to repeat, Duplicate, manual Send reminder | `ai-with-robert-invoicing-system`: CLAUDE.md, `docs/common-edits.md` "Partial payments, monthly repeat, duplicate" | Automatic reminders were removed on purpose; email layout in `src/lib/emailTemplate.js` |
+| Job Match: Why this score, salary filter, search, New label, follow-up set on Applied | `jobs`: CLAUDE.md, `docs/common-edits.md` "Why this score and the salary filter" and "Matches page quick wins" | No email notifications (his choice); check `node scripts/check_jobs.mjs` |
+| Access page: Lock out (every app to None), session renewal, page tests | `Supabase-platform-`: CLAUDE.md, `COMMON-EDITS.md` | Page only; never loosen a policy; `npm test` runs in the Page tests workflow |
+| Planner yearly tax draft and one-tap "Use the newest official rules" button | the planner repo: `docs/feature-notes.md` 20 and 26, `docs/common-edits.md` "Yearly figures to refresh" | The draft PR is assigned to Robert (GitHub emails him) |
+| A change file was NOT applied (red "Apply change file" run) | the repo's `changes/failed/NAME.why.txt`, then `docs/CHANGE-FILES.md` here | Write a corrected change file from the current file text |
 | Undo a bad change, or "is this a known quirk?" | `docs/UNDO-AND-KNOWN-ISSUES.md` | Revert from the pull request; some repos need one more step |
 
 All share ONE Supabase project and one login. Who can open what is set at access.imetrobert.com.
@@ -150,8 +164,8 @@ A person who never accepted can be sent a fresh invitation from their card ("Res
 - Needs a desktop (rare): the Google Cloud setup for a Search Console data pull. Everything else here works from the phone.
 
 ## Cheap-editing rules that save the most credits
-1. Edit on GitHub from your phone: open the one file, search for the exact text, change it, commit. Most content changes need
-   no Claude at all (see each repo's "Editing without Claude Code" section).
+1. No hand-editing: every change goes in as a change file (`docs/CHANGE-FILES.md`), pasted as a new file in `changes/`.
+   The robot checks and applies it. A one-word typo fix can still be done in GitHub's editor if Robert prefers.
 2. Never paste a whole big file (the toolkit `index.html`, `css/style.css`, `renderer.py`). Paste the one section.
 3. Do not hand-edit generated files (`fr/index.html`, `js/bundle.js`, `css/styles.css`, blog posts); edit their source.
 4. After any change to a site, wait 2-3 minutes for GitHub Pages, then reload.
