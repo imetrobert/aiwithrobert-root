@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Offline test of scripts/apply_changes.py (the change-file robot). Run: python3 scripts/test_apply_changes.py"""
+import os, subprocess, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROBOT = os.path.join(HERE, 'apply_changes.py')
+fails = []
+
+def repo(files, changes):
+    d = tempfile.mkdtemp()
+    for p, t in files.items():
+        os.makedirs(os.path.dirname(os.path.join(d, p)) or d, exist_ok=True)
+        open(os.path.join(d, p), 'w').write(t)
+    os.makedirs(os.path.join(d, 'changes'), exist_ok=True)
+    for n, t in changes.items():
+        open(os.path.join(d, 'changes', n), 'w').write(t)
+    return d
+
+def run(d, check=''):
+    r = subprocess.run([sys.executable, ROBOT, '--repo-root', d] + (['--check', check] if check else []), capture_output=True, text=True)
+    return r.returncode, r.stdout
+
+def read(d, p):
+    return open(os.path.join(d, p)).read()
+
+def ok(name, cond):
+    print(('  ok   ' if cond else '  FAIL ') + name)
+    if not cond: fails.append(name)
+
+# 1. replace, new file, append in one change file
+d = repo({'index.html': '<h1>Hello</h1>\n<p>Price $60</p>\n', 'docs/HISTORY.md': '# History\n'},
+         {'fix.txt': '@@@ FILE: index.html\n@@@ FIND\n<p>Price $60</p>\n@@@ REPLACE\n<p>Price $65</p>\n@@@ END\n\n'
+                     '@@@ NEW FILE: docs/new.md\nHello\n@@@ END\n@@@ APPEND: docs/HISTORY.md\n- price to 65\n@@@ END\n'})
+code, out = run(d)
+ok('applies a replace', '$65' in read(d, 'index.html') and '$60' not in read(d, 'index.html'))
+ok('creates a new file', read(d, 'docs/new.md') == 'Hello\n')
+ok('appends', read(d, 'docs/HISTORY.md').endswith('- price to 65\n'))
+ok('moves to applied', any(f.endswith('fix.txt') for f in os.listdir(os.path.join(d, 'changes', 'applied'))) and code == 0)
+ok('lists changed files', 'index.html' in read(d, '.robot-changed'))
+
+# 2. FIND missing -> nothing changed, moved to failed with a reason and a hint
+d = repo({'a.txt': 'alpha\nbeta\n', 'b.txt': 'keep\n'},
+         {'x.txt': '@@@ FILE: b.txt\n@@@ FIND\nkeep\n@@@ REPLACE\nchanged\n@@@ END\n@@@ FILE: a.txt\n@@@ FIND\nbetta\n@@@ REPLACE\ngamma\n@@@ END\n'})
+code, out = run(d)
+ok('all or nothing: first edit undone', read(d, 'b.txt') == 'keep\n')
+ok('failed exit code', code == 1)
+why = [f for f in os.listdir(os.path.join(d, 'changes', 'failed')) if f.endswith('.why.txt')]
+ok('failure note written with closest line', why and 'closest line' in read(d, 'changes/failed/' + why[0]) and 'beta' in read(d, 'changes/failed/' + why[0]))
+
+# 3. FIND twice -> refused
+d = repo({'a.txt': 'x\nx\n'}, {'x.txt': '@@@ FILE: a.txt\n@@@ FIND\nx\n@@@ REPLACE\ny\n@@@ END\n'})
+code, out = run(d)
+ok('duplicate FIND refused', code == 1 and read(d, 'a.txt') == 'x\nx\n' and 'found 2 times' in out)
+
+# 4. trailing spaces and Windows line endings tolerated
+d = repo({'a.txt': 'one  \ntwo\n'}, {'x.txt': '@@@ FILE: a.txt\r\n@@@ FIND\r\none\r\ntwo\r\n@@@ REPLACE\r\nthree\r\n@@@ END\r\n'})
+code, out = run(d)
+ok('tolerates trailing spaces and CRLF', code == 0 and read(d, 'a.txt') == 'three\n')
+
+# 5. checks fail -> undone
+d = repo({'a.txt': 'ok\n'}, {'x.txt': '@@@ FILE: a.txt\n@@@ FIND\nok\n@@@ REPLACE\nbad\n@@@ END\n'})
+code, out = run(d, check='grep -q ok a.txt')
+ok('failing checks undo the edit', code == 1 and read(d, 'a.txt') == 'ok\n' and 'checks failed' in out)
+
+# 6. forbidden paths and junk text
+d = repo({}, {'x.txt': '@@@ NEW FILE: .github/workflows/x.yml\nname: x\n@@@ END\n'})
+code, out = run(d)
+ok('workflow files refused', code == 1 and not os.path.exists(os.path.join(d, '.github')))
+d = repo({'a.txt': 'a\n'}, {'x.txt': 'Here is your fix:\n```\n@@@ FILE: a.txt\n@@@ FIND\na\n@@@ REPLACE\nb\n@@@ END\n```\nUpload it to changes/.\n'})
+code, out = run(d)
+ok('text and fences outside the blocks are ignored', code == 0 and read(d, 'a.txt') == 'b\n')
+d = repo({'a.txt': 'a\n'}, {'x.txt': '@@@ FILE: ../a.txt\n@@@ FIND\na\n@@@ REPLACE\nb\n@@@ END\n'})
+code, out = run(d)
+ok('paths outside the repo refused', code == 1)
+
+# 7. nothing waiting
+d = repo({}, {})
+code, out = run(d)
+ok('no change files is fine', code == 0)
+
+print('\nOK: change-file robot' if not fails else f'\n{len(fails)} problem(s)')
+sys.exit(1 if fails else 0)

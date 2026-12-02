@@ -39,6 +39,12 @@ Redirect pages stay noindex and unlisted in the sitemap. The hub's JSON-LD (Orga
 Supabase backup and restore: `scripts/backup_supabase.py`, `scripts/restore_supabase.py`, `docs/BACKUP-RESTORE.md`.
 Offline tests: `python3 scripts/test_health.py`, `python3 scripts/test_backup.py`.
 
+## Change-file robot (all repos)
+
+Free Claude hands Robert every fix as a change file (`docs/CHANGE-FILES.md`); each repo's `apply-changes.yml` calls the
+shared `.github/workflows/apply-changes-reusable.yml` here, which runs `scripts/apply_changes.py` (test:
+`python3 scripts/test_apply_changes.py`). Fix the robot here once; every repo uses it on its next run.
+
 ## Marketing assets
 
 `img/qr-feasibility-talk.png` is the QR code for talks and print; it opens the Business site's free feasibility check tagged `qr/talk` (how to make another: `docs/APPS.md`, "QR code for talks").

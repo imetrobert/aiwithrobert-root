@@ -13,6 +13,7 @@ Start page: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/
 - docs/CAREFUL-LANE.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/CAREFUL-LANE.md
 - docs/UNDO-AND-KNOWN-ISSUES.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/UNDO-AND-KNOWN-ISSUES.md
 - docs/STATE.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/STATE.md
+- docs/CHANGE-FILES.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/CHANGE-FILES.md
 - ops/expiries.json: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/ops/expiries.json
 - docs/APPS.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/APPS.md
 - docs/SEO-AIO-GEO.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/SEO-AIO-GEO.md
