@@ -44,6 +44,8 @@ Claude on the free plan opens WEB LINKS, not names like "imetrobert/REPO, docs/F
 | Weekly health check is red | this repo: the FAIL line of the run, then this file | Re-run: Actions > Weekly health check > Run workflow |
 | Mail goes to spam or does not arrive | this repo: `docs/EMAIL-SETUP.md` | Needs DNS facts the doc may lack: ask Robert to paste the registrar records |
 | Blog run failed | `imetrobert.github.io`: `docs/DIAGNOSE.md`, the Step 2 error-code table (top of the file) | Read the first 40 lines only |
+| Blog code change or "why does the blog do X" | `imetrobert.github.io`: `docs/code-map.md`, then only the snippet file it links | Never fetch a script over 30 KB whole; snippets are one function each |
+| LinkedIn preview wrong, or link tracking | `imetrobert.github.io`: `docs/common-edits.md`, sections "LinkedIn shows the old picture" and "Attribution tags on links" | Post Inspector first; `?v=N` on the image address if still old |
 | Yearly tax update (3 planners) | this repo: `docs/JANUARY-CHECKLIST.md`, then each planner's `docs/common-edits.md` recipe 1 | Recipe 1, not 9 |
 | Small planner feature or fix | the planner repo: CLAUDE.md, `docs/common-edits.md` recipe 9 | |
 | Planner compare / stress-test tools, one-page summary, text size, life-event presets (same code in all 3 planners) | the planner repo: CLAUDE.md, `docs/common-edits.md` recipe 16 (`grep -n "COMPARE AND STRESS-TEST TOOLS" index.html`) | Fix or change it in all three; test: `python3 scripts/test_planning_tools.py` |

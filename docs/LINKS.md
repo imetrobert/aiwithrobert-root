@@ -35,6 +35,8 @@ Start page: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/
 - docs/DIAGNOSE.md: https://raw.githubusercontent.com/imetrobert/imetrobert.github.io/main/docs/DIAGNOSE.md
 - docs/blog-pipeline.md: https://raw.githubusercontent.com/imetrobert/imetrobert.github.io/main/docs/blog-pipeline.md
 - docs/common-edits.md: https://raw.githubusercontent.com/imetrobert/imetrobert.github.io/main/docs/common-edits.md
+- docs/code-map.md (every script and function, links one small snippet per function; read this instead of any big script): https://raw.githubusercontent.com/imetrobert/imetrobert.github.io/main/docs/code-map.md
+- docs/HISTORY.md: https://raw.githubusercontent.com/imetrobert/imetrobert.github.io/main/docs/HISTORY.md
 
 ## aiwithrobert-toolkit
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-toolkit/main/CLAUDE.md
