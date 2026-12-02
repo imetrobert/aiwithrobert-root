@@ -15,6 +15,8 @@ Each repo has the full steps in `docs/common-edits.md`, recipe 1 "Yearly tax upd
 5. `scripts/test_tax.py`: update its own "PARAMETERS" block at the top to the same official numbers.
    It is a deliberate second copy, so a typo in one shows up as a red check.
 6. Quebec only: `python3 scripts/audit_french.py` if any English wording changed.
+7. Shortcut for steps 1 and 5: Actions > "Tax rules draft" (runs itself on Dec 12 and Jan 12; needs repo secret `GEMINI_API_KEY`) opens a PR with the new figures and a list of sources. Check every number against the official table before merging.
+8. Outside the tax rules (grep the name): `CARE` (drug plan and home-care credit; Quebec RAMQ figures change on July 1), `OAS_FULL_MONTHLY` (each quarter). GIS and survivor-pension figures are in `getDefaultTaxRules()`. Recipe "Yearly figures to refresh" in each planner's `docs/common-edits.md`.
 Sources: canada.ca (CRA indexation of tax brackets and amounts), revenuquebec.ca, ontario.ca (Ontario income tax rates),
 canada.ca (OAS payment amounts, TFSA dollar limit), retraitequebec.gouv.qc.ca (QPP maximums), canada.ca (CPP maximums).
 Free Claude prompt: use the "Add a small feature or fix" prompt in `docs/START-HERE.md`, say "do recipe 1, Yearly tax update, for YEAR".
