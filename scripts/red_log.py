@@ -26,12 +26,25 @@ def main():
         steps = [s['name'] for s in job.get('steps', []) if s.get('conclusion') == 'failure']
         out.append(f'## Job "{job["name"]}" failed at step: {", ".join(steps) or "?"}')
         log = gh(f'repos/{repo}/actions/jobs/{job["id"]}/logs')
-        lines = [re.sub(r'\x1b\[[0-9;]*m', '', re.sub(r'^\d{4}-\d\d-\d\dT[\d:.]+Z ?', '', l)) for l in log.splitlines()]
-        lines = [l for l in lines if l.strip() and not l.startswith(('##[group]', '##[endgroup]', 'Post job cleanup', '[command]', 'shell: ', 'env:', '  GH_TOKEN', '  GITHUB_TOKEN'))]
-        # keep the lines before the first "Process completed with exit code" (the red step's own output)
-        end = next((i for i, l in enumerate(lines) if 'Process completed with exit code' in l), len(lines) - 1)
-        keep = lines[max(0, end - 40): end + 1]
-        out += ['```', *(l[:300] for l in keep), '```', '']
+        lines = []
+        for l in log.splitlines():
+            l = re.sub(r'^\d{4}-\d\d-\d\dT[\d:.]+Z ?', '', l)
+            if '\x1b[36;1m' in l:  # the step's own script text, not its output
+                continue
+            l = re.sub(r'\x1b\[[0-9;]*m', '', l)
+            if l.strip() and not l.startswith(('##[group]', '##[endgroup]', 'Post job cleanup', '[command]', 'shell: ', 'env:', '  GH_TOKEN', '  GITHUB_TOKEN', '  CHECK:', '  DISPATCH:')):
+                lines.append(l)
+        ends = [i for i, l in enumerate(lines) if 'Process completed with exit code' in l] or [len(lines) - 1]
+        picked, prev = [], -1
+        for e in ends[-3:]:  # the output before each of the last few errors
+            picked += lines[max(prev + 1, e - 15): e + 1] + ['...']
+            prev = e
+        out += ['```', *(l[:300] for l in picked[:-1]), '```', '']
+    if (run.get('path') or '').endswith('apply-changes.yml'):
+        import glob
+        notes = sorted(glob.glob('changes/failed/*.why.txt'), key=os.path.getmtime)[-2:]
+        for n in notes:
+            out += [f'## Robot note {n}', '```', open(n, encoding='utf-8', errors='replace').read().strip()[:3000], '```', '']
     os.makedirs('docs', exist_ok=True)
     with open('docs/LAST-RED-RUN.md', 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
