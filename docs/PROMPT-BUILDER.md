@@ -5,8 +5,10 @@ file that Robert pastes into the repo's `changes/` folder; a robot applies it. G
 
 ## Steps
 1. **Find the app** in the table below (match the site, the app or the words Robert uses).
-2. **Find the recipe:** open the app's recipe index and pick the ONE recipe whose title fits. Copy its link.
-   If none fits, skip it (the prompt then uses the repo guide instead).
+2. **Find the recipe:** best: open the app's recipe index and copy the link of the ONE recipe whose title fits.
+   If you cannot open it, put the recipe INDEX link on line 2 instead, written as
+   `2. Recipe: pick the one recipe that fits from RECIPE INDEX LINK` (free Claude then does that one extra read).
+   If no recipe fits, use the repo guide (`https://raw.githubusercontent.com/imetrobert/REPO/main/CLAUDE.md`).
 3. **Find the code:** if the recipe names the file to change, add that repo's piece index link (the "Pieces" column;
    free Claude picks the piece). If the app has no piece index, the file is small: use
    `https://raw.githubusercontent.com/imetrobert/REPO/main/PATH`.
@@ -18,19 +20,23 @@ file that Robert pastes into the repo's `changes/` folder; a robot applies it. G
 4. **Write the task in one sentence with real values:** old and new text or price, the page, EN and FR if the site is
    bilingual. Never "update the price": write "change the in-home session price from $65 to $70".
 5. **Fill the template** and give it to Robert in one block. Add nothing else.
+   A task touching several repos: one block PER REPO, numbered ("Prompt 1 of 2: imetrobert/REPO"), all in the same
+   reply. Robert pastes them into free Claude one at a time, each in a new chat.
 
 ## Template (fill the capitals; drop a line that does not apply)
 ```
 Read only these links, in this order:
 1. Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md
 2. Recipe: RECIPE LINK   (or, if no recipe fits, the repo guide: GUIDE LINK)
-3. Code: PIECES LINK OR FILE LINK
+3. Code or text map: PIECE INDEX LINK, FILE LINK OR TEXT MAP PAGE LINK
 Task: ONE SENTENCE WITH REAL VALUES.
 Answer with one change file for imetrobert/REPO and the name to save it under in changes/.
 ```
 
 Variants (replace the Task line):
-- **Something is red (a "Run failed" email):** no pasting needed. Use these links instead of recipe and code:
+- **Something is red (a "Run failed" email):** no pasting needed. The email subject gives both names:
+  `[imetrobert/REPO] Run failed: WORKFLOW NAME - main (abc1234)` (REPO is after "imetrobert/", WORKFLOW NAME is between
+  "Run failed:" and " - main"). Use these links instead of recipe and code:
   `1. Rules (as above)  2. Error lines: https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md
   3. Fixes: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md`
   and `Task: the "WORKFLOW" run in REPO failed. Tell me the fix: a button to press or one change file.`
@@ -40,7 +46,7 @@ Variants (replace the Task line):
 - **A question, no change:** last line becomes `Answer in 5 lines or fewer. No change file.`
 - **Database (Supabase):** add `Give me a prompt for the Supabase AI assistant, not SQL.`
 - **Several apps at once** (for example a Business price, which also lives in the toolkit and the invoicing app): one
-  prompt per repo, each with that repo's recipe and code link. The Business price recipe names all the places.
+  block per repo as in step 5, each with that repo's recipe and code link. The Business price recipe names all the places.
 - **Not sure which app or recipe:** use the long route:
   `Read https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/START-HERE.md and its task router, then TASK. Answer with one change file per repo.`
 
