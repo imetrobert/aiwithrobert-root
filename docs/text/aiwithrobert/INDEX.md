@@ -1,0 +1,25 @@
+# Seniors site wording (imetrobert/aiwithrobert): pick the section, open its page
+
+- about- (9 keys: about-title, about-subtitle, about-heading, about-p1, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/about.md
+- badge- (2 keys: badge-best, badge-popular): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/badge.md
+- brand- (1 keys: brand-tagline): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/brand.md
+- contact- (4 keys: contact-title, contact-subtitle, contact-heading, contact-call-note): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/contact.md
+- entity- (1 keys: entity-aside): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/entity.md
+- exp- (4 keys: exp-teaching, exp-passion, exp-local, exp-ai): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/exp.md
+- faq- (22 keys: faq-title, faq-subtitle, faq-q-who, faq-a-who, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/faq.md
+- footer- (6 keys: footer-tagline, footer-services, footer-rights, footer-hub-link, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/footer.md
+- form- (27 keys: form-name, form-email, form-phone, form-interest, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/form.md
+- free- (2 keys: free-call-title, free-call-text): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/free.md
+- geo- (1 keys: geo-summary): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/geo.md
+- hero- (4 keys: hero-title, hero-tagline, hero-area-note, hero-cta): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/hero.md
+- nav- (7 keys: nav-home, nav-services, nav-pricing, nav-faq, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/nav.md
+- pricing- (20 keys: pricing-title, pricing-subtitle, pricing-single, pricing-single-details, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/pricing.md
+- service1- (8 keys: service1-title, service1-desc, service1-item1, service1-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/service1.md
+- service2- (8 keys: service2-title, service2-desc, service2-item1, service2-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/service2.md
+- service3- (8 keys: service3-title, service3-desc, service3-item1, service3-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/service3.md
+- services- (2 keys: services-title, services-subtitle): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/services.md
+- stat- (8 keys: stat-local, stat-local-label, stat-expert, stat-expert-label, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/stat.md
+- success- (2 keys: success-title, success-text): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/success.md
+- testimonial- (1 keys: testimonial-gbp-link): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/testimonial.md
+- testimonials- (2 keys: testimonials-title, testimonials-subtitle): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/testimonials.md
+- video- (3 keys: video-title, video-subtitle, video-channel): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/video.md

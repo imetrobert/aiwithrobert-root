@@ -72,6 +72,25 @@ d = repo({'a.txt': 'a\n'}, {'x.txt': '@@@ FILE: ../a.txt\n@@@ FIND\na\n@@@ REPLA
 code, out = run(d)
 ok('paths outside the repo refused', code == 1)
 
+# 6b. REPLACE ALL: whole values only, counts, nothing found = refused
+d = repo({'a.html': 'In-home $65/hr, big $650, "price": "65", 165$\n', 'b.js': "fr: '65$/h' and '65 $/h'\n"},
+         {'x.txt': '@@@ REPLACE ALL IN: a.html, b.js\n@@@ FIND\n$65\n@@@ REPLACE\n$70\n@@@ END\n'
+                   '@@@ REPLACE ALL IN: b.js a.html\n@@@ FIND\n65$\n@@@ REPLACE\n70$\n@@@ END\n'
+                   '@@@ REPLACE ALL IN: a.html\n@@@ FIND\n"price": "65"\n@@@ REPLACE\n"price": "70"\n@@@ END\n'})
+code, out = run(d)
+ok('replace all: whole values only', code == 0 and read(d, 'a.html') == 'In-home $70/hr, big $650, "price": "70", 165$\n')
+ok('replace all: french form', read(d, 'b.js') == "fr: '70$/h' and '65 $/h'\n")
+ok('replace all: counts reported', '1 x "$65" -> "$70" in a.html' in out)
+d = repo({'a.html': 'nothing here\n'}, {'x.txt': '@@@ REPLACE ALL IN: a.html\n@@@ FIND\n$65\n@@@ REPLACE\n$70\n@@@ END\n'})
+code, out = run(d)
+ok('replace all: nothing found is refused', code == 1 and 'found "$65" nowhere' in out)
+
+# 6c. REPLACE ALL with a wildcard: files without the text are fine, at least one hit needed
+d = repo({'index.html': '<button>Show my plan</button> EXACT {"Show my plan": "Voir mon plan"}\n', 'scripts/test_a.py': "assert 'Show my plan' in x\n", 'scripts/test_b.py': 'nothing\n'},
+         {'x.txt': '@@@ REPLACE ALL IN: index.html, scripts/*.py\n@@@ FIND\nShow my plan\n@@@ REPLACE\nSee my plan\n@@@ END\n'})
+code, out = run(d)
+ok('wildcard replace all', code == 0 and 'See my plan' in read(d, 'scripts/test_a.py') and read(d, 'index.html').count('See my plan') == 2)
+
 # 7. nothing waiting
 d = repo({}, {})
 code, out = run(d)

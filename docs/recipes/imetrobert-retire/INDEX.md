@@ -1,0 +1,41 @@
+# Recipes for Personal retirement planner retire.imetrobert.com (Quebec) (imetrobert/imetrobert-retire)
+
+Source: https://raw.githubusercontent.com/imetrobert/imetrobert-retire/main/docs/common-edits.md
+
+- Before any recipe (general rules for this repo): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/about.md
+- 1. Yearly tax update (every January): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/yearly-tax-update-every-january.md
+- 2. Change wording of a label or note: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/change-wording-of-a-label-or-note.md
+- 3. Add a question (field) to the form: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/add-a-question-field-to-the-form.md
+- 4. Change a hard-coded rule (e.g. RRIF minimum, 50% inclusion): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/change-a-hard-coded-rule-e-g-rrif-minimum-50-inclusion.md
+- 5. Mobile layout or colours: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/mobile-layout-or-colours.md
+- 6. Disclaimers, independence notice, contact details: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/disclaimers-independence-notice-contact-details.md
+- 7. Add a new province (new repo): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/add-a-new-province-new-repo.md
+- 8. Something broke after an edit: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/something-broke-after-an-edit.md
+- 9. Add a minor feature (a button, a line in the results, a new note): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/add-a-minor-feature-a-button-a-line-in-the-results-a-new-not.md
+- 10. Change the sign-in screen, welcome banner or saved plans: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/change-the-sign-in-screen-welcome-banner-or-saved-plans.md
+- 11. Government statements (read a PDF and fill a field): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/government-statements-read-a-pdf-and-fill-a-field.md
+- 12. The tax check (scripts/test_tax.py) went red: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/the-tax-check-scripts-test-tax-py-went-red.md
+- 13. The optional expense list (Step 2 spending): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/the-optional-expense-list-step-2-spending.md
+- 14. Household mode (you and a spouse each fill in their own form): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/household-mode-you-and-a-spouse-each-fill-in-their-own-form.md
+- 15. The optional other income in retirement (Step 1 question, Step 2 card): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/the-optional-other-income-in-retirement-step-1-question-step.md
+- 16. Compare and stress-test tools, one-page summary, text size, life-event presets (v1.4): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/compare-and-stress-test-tools-one-page-summary-text-size-lif.md
+- Year view: which events an account pays for: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/year-view-which-events-an-account-pays-for.md
+- Year view: transfers between accounts: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/year-view-transfers-between-accounts.md
+- Saving and cloud status (wording): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/saving-and-cloud-status-wording.md
+- Menu and saved copies (wording): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/menu-and-saved-copies-wording.md
+- Plain-language helpers (results summary, account help, example tags, return presets): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/plain-language-helpers-results-summary-account-help-example.md
+- Year view: withholding counts as tax first: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/year-view-withholding-counts-as-tax-first.md
+- One-time unlock never before retirement: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/one-time-unlock-never-before-retirement.md
+- Saved scenarios are not changed by editing: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/saved-scenarios-are-not-changed-by-editing.md
+- Results button bar (three buttons): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/results-button-bar-three-buttons.md
+- Volatility box hidden when the portfolio sets it: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/volatility-box-hidden-when-the-portfolio-sets-it.md
+- Year view: "Income that arrives on its own": https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/year-view-income-that-arrives-on-its-own.md
+- One "Why this matters" button per run of notes: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/one-why-this-matters-button-per-run-of-notes.md
+- 17. Monte Carlo run summary and re-run button (Step 4, top): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/monte-carlo-run-summary-and-re-run-button-step-4-top.md
+- 18. Sale of the family home during retirement (Step 1 question, Step 2 card): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/sale-of-the-family-home-during-retirement-step-1-question-st.md
+- 19. Wording: "Everyday spending" (one name for the same money): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/wording-everyday-spending-one-name-for-the-same-money.md
+- 20. Balance dates and forecast vs actual (Step 2 and results panel): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/balance-dates-and-forecast-vs-actual-step-2-and-results-pane.md
+- 21. Lower spending after a losing year (Step 2, under the spending field): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/lower-spending-after-a-losing-year-step-2-under-the-spending.md
+- 22. Back button in the header and Save scenario at the top of the results: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/back-button-in-the-header-and-save-scenario-at-the-top-of-th.md
+- 23. Results cards fold; health and care credit worked out from Step 2: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/results-cards-fold-health-and-care-credit-worked-out-from-st.md
+- Yearly figures to refresh (December to January): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/yearly-figures-to-refresh-december-to-january.md

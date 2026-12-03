@@ -3,6 +3,11 @@
 Free Claude cannot open a file from a name like "imetrobert/REPO, docs/FILE". It can open a web link you give it, or a link written in a page it has already opened. So every file below is a full link; give or open the one you need. All repos are public. If a link stops working a file was renamed: the weekly health check turns red ("Direct links open") and this list needs fixing. Last reviewed: 2026-11-26.
 
 Start page: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/START-HERE.md
+Rules for free Claude (short, read first): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md
+Prompt builder (for Instinct): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/PROMPT-BUILDER.md
+One page per recipe, every repo: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/INDEX.md
+Wording maps (Seniors, Business; exact EN + FR lines): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/INDEX.md
+Error lines of the last red run in a repo: raw link of `docs/LAST-RED-RUN.md` in that repo (same pattern as the links below; written automatically, absent until a run fails)
 
 ## aiwithrobert-root
 - CLAUDE.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/CLAUDE.md

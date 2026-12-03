@@ -21,6 +21,16 @@ A change file is plain text. Lines starting with @@@ are instructions; everythin
     - 2026-12-02: what changed
     @@@ END
 
+    @@@ REPLACE ALL IN: index.html, js/i18n.js, llms.txt   (every whole occurrence in those files)
+    @@@ FIND
+    $65
+    @@@ REPLACE
+    $70
+    @@@ END
+
+REPLACE ALL matches whole values only ($65 never matches inside $650 or 1$65) and must find at least one
+occurrence in total; the count per file is reported. Use it for prices, phone numbers and email addresses.
+
 Several FIND/REPLACE pairs can follow one FILE line; several FILE / NEW FILE / APPEND blocks can be in one
 change file. A change file is all-or-nothing: if any FIND is missing or appears more than once, or the
 repo's checks fail afterwards, NOTHING from that change file is kept. It is moved to changes/failed/ with
@@ -29,7 +39,7 @@ a .why.txt note explaining exactly what to fix. Applied files move to changes/ap
 Run:  python3 apply_changes.py [--check "command"] [--repo-root .]
 Exit code 1 if any change file failed (after moving it), so the workflow turns red and GitHub emails him.
 """
-import argparse, datetime, difflib, os, re, shutil, subprocess, sys
+import argparse, datetime, difflib, glob, os, re, shutil, subprocess, sys
 
 MARK = '@@@'
 FORBIDDEN = ('.git/', '.github/workflows/')  # the robot's token may not change workflow files
@@ -37,6 +47,9 @@ FORBIDDEN = ('.git/', '.github/workflows/')  # the robot's token may not change 
 
 class ChangeError(Exception):
     pass
+
+
+REPORT = []  # per-file counts from REPLACE ALL, shown in the run summary
 
 
 def parse(text):
@@ -70,6 +83,22 @@ def parse(text):
                 raise ChangeError(f'"{cmd}" (line {i + 1}) must end with a line "@@@ END".')
             ops.append(('new' if up.startswith('NEW') else 'append', path, body))
             i = j + 1
+        elif up.startswith('REPLACE ALL IN:'):
+            paths = [p.strip() for p in re.split(r'[,\s]+', cmd.split(':', 1)[1]) if p.strip()]
+            if not paths:
+                raise ChangeError(f'"@@@ REPLACE ALL IN:" on line {i + 1} lists no files.')
+            if i + 1 >= len(lines) or lines[i + 1].strip().upper() != MARK + ' FIND':
+                raise ChangeError(f'"@@@ REPLACE ALL IN:" on line {i + 1} must be followed by "@@@ FIND".')
+            find, j = block(i + 2)
+            if j >= len(lines) or lines[j].strip().upper() != MARK + ' REPLACE':
+                raise ChangeError(f'The FIND after "@@@ REPLACE ALL IN:" (line {i + 2}) must be followed by "@@@ REPLACE".')
+            repl, k = block(j + 1)
+            if k >= len(lines) or lines[k].strip().upper() != MARK + ' END':
+                raise ChangeError(f'"@@@ REPLACE" on line {j + 1} must end with a line "@@@ END".')
+            if not find.strip() or '\n' in find.strip():
+                raise ChangeError(f'REPLACE ALL needs one short value on one line (line {i + 3}), like $65 or 514-250-8491.')
+            ops.append(('all', paths, find.strip(), repl.strip()))
+            i = k + 1
         elif up == 'FIND':
             if not current_file:
                 raise ChangeError(f'"@@@ FIND" on line {i + 1} comes before any "@@@ FILE: path" line.')
@@ -131,7 +160,36 @@ def locate(content, find):
 def apply_ops(root, ops):
     """Applies in memory first; writes only if every operation succeeds. Returns {path: original or None}."""
     new_content, originals = {}, {}
+    expanded = []
     for op in ops:
+        if op[0] == 'all':
+            total = 0
+            pattern = ('(?<![A-Za-z0-9])' if op[2][0].isalnum() else '') + re.escape(op[2]) + ('(?![A-Za-z0-9])' if op[2][-1].isalnum() else '')
+            paths = []
+            for path in op[1]:
+                if any(c in path for c in '*?['):  # wildcard, e.g. scripts/*.py or docs/guide/*.md
+                    hits = sorted(os.path.relpath(h, root) for h in glob.glob(os.path.join(root, path)) if os.path.isfile(h))
+                    if not hits:
+                        raise ChangeError(f'REPLACE ALL IN: "{path}" matches no file in this repo.')
+                    paths.extend(h.replace(os.sep, '/') for h in hits)
+                else:
+                    paths.append(path)
+            for path in paths:
+                full, rel = safe_path(root, path)
+                if rel not in new_content:
+                    if not os.path.exists(full):
+                        raise ChangeError(f'REPLACE ALL IN: {rel} does not exist in this repo. Check the path (it is case-sensitive).')
+                    with open(full, encoding='utf-8', newline='') as f:
+                        originals[rel] = new_content[rel] = f.read()
+                new_content[rel], n = re.subn(pattern, lambda m: op[3], new_content[rel])
+                total += n
+                if n or not any(c in p for p in op[1] for c in '*?['):
+                    REPORT.append(f'  {n} x "{op[2]}" -> "{op[3]}" in {rel}')
+            if total == 0:
+                raise ChangeError(f'REPLACE ALL found "{op[2]}" nowhere in {", ".join(op[1])}. Check the exact form (for example $65 vs 65 $).')
+            continue
+        expanded.append(op)
+    for op in expanded:
         full, rel = safe_path(root, op[1])
         if rel not in new_content:
             if os.path.exists(full):
@@ -159,6 +217,8 @@ def apply_ops(root, ops):
                 raise ChangeError(f'APPEND: {rel} does not exist in this repo. Use NEW FILE to create it.')
             sep = '' if cur.endswith('\n') or not cur else '\n'
             new_content[rel] = cur + sep + (op[2] if op[2].endswith('\n') else op[2] + '\n')
+    for rel in [r for r in new_content if new_content[r] == originals.get(r)]:
+        del new_content[rel], originals[rel]  # untouched (e.g. a wildcard file without the text)
     for rel, text in new_content.items():
         full = os.path.join(root, rel)
         os.makedirs(os.path.dirname(full) or '.', exist_ok=True)
@@ -195,6 +255,7 @@ def main():
         with open(src, encoding='utf-8', errors='replace') as f:
             text = f.read()
         originals = {}
+        REPORT.clear()
         try:
             ops = parse(text)
             originals = apply_ops(root, ops)
@@ -209,6 +270,7 @@ def main():
             touched = sorted(originals)
             changed.extend(touched)
             summary.append(f'APPLIED {name}: ' + ', '.join(touched))
+            summary.extend(REPORT)
         except (ChangeError, subprocess.TimeoutExpired) as err:
             restore(root, originals)
             failed += 1

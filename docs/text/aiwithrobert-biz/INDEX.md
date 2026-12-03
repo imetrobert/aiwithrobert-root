@@ -1,0 +1,44 @@
+# Business site wording (imetrobert/aiwithrobert-biz): pick the section, open its page
+
+- about- (8 keys: about-title, about-subtitle, about-heading, about-p1, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/about.md
+- ba- (8 keys: ba-title, ba-subtitle, ba-before-label, ba-after-label, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/ba.md
+- ba1- (4 keys: ba1-title, ba1-before, ba1-after, ba1-worth): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/ba1.md
+- ba2- (4 keys: ba2-title, ba2-before, ba2-after, ba2-worth): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/ba2.md
+- ba3- (4 keys: ba3-title, ba3-before, ba3-after, ba3-worth): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/ba3.md
+- ba4- (5 keys: ba4-title, ba4-before, ba4-after, ba4-worth, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/ba4.md
+- ba5- (5 keys: ba5-title, ba5-before, ba5-after, ba5-worth, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/ba5.md
+- ba6- (5 keys: ba6-title, ba6-before, ba6-after, ba6-worth, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/ba6.md
+- brand- (1 keys: brand-tagline): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/brand.md
+- contact- (3 keys: contact-title, contact-subtitle, contact-other): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/contact.md
+- entity- (1 keys: entity-aside): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/entity.md
+- exp- (4 keys: exp-years, exp-bell, exp-bilingual, exp-workshops): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/exp.md
+- faq- (28 keys: faq-title, faq-subtitle, faq-q-what, faq-a-what, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/faq.md
+- feas- (3 keys: feas-title, feas-intro, feas-noscript): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/feas.md
+- footer- (7 keys: footer-tagline, footer-services, footer-serving, footer-pages, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/footer.md
+- geo- (1 keys: geo-summary): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/geo.md
+- guides- (5 keys: guides-title, guides-intro, guides-item1, guides-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/guides.md
+- hero- (4 keys: hero-title, hero-tagline, hero-area-note, hero-cta): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/hero.md
+- insights- (5 keys: insights-title, insights-subtitle, insights-latest, insights-note, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/insights.md
+- keep- (7 keys: keep-title, keep-intro, keep-1-title, keep-1-desc, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/keep.md
+- nav- (11 keys: nav-home, nav-examples, nav-services, nav-process, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/nav.md
+- opp- (22 keys: opp-title, opp-subtitle, opp-platforms-label, opp-today-title, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/opp.md
+- price1- (7 keys: price1-title, price1-amt, price1-unit, price1-i1, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/price1.md
+- price2- (7 keys: price2-title, price2-amt, price2-unit, price2-i1, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/price2.md
+- price3- (7 keys: price3-title, price3-amt, price3-unit, price3-i1, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/price3.md
+- price4- (7 keys: price4-title, price4-amt, price4-unit, price4-i1, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/price4.md
+- pricing- (5 keys: pricing-title, pricing-subtitle, pricing-also, pricing-note, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/pricing.md
+- process- (2 keys: process-title, process-subtitle): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/process.md
+- service1- (7 keys: service1-title, service1-desc, service1-item1, service1-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/service1.md
+- service2- (8 keys: service2-title, service2-desc, service2-item1, service2-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/service2.md
+- service3- (7 keys: service3-title, service3-desc, service3-item1, service3-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/service3.md
+- service4- (7 keys: service4-title, service4-desc, service4-item1, service4-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/service4.md
+- service5- (7 keys: service5-title, service5-desc, service5-item1, service5-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/service5.md
+- services- (2 keys: services-title, services-subtitle): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/services.md
+- speaking- (4 keys: speaking-title, speaking-subtitle, speaking-p1, speaking-cta): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/speaking.md
+- stat- (8 keys: stat-years, stat-years-label, stat-bilingual, stat-bilingual-label, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/stat.md
+- step1- (2 keys: step1-title, step1-desc): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/step1.md
+- step2- (2 keys: step2-title, step2-desc): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/step2.md
+- step3- (2 keys: step3-title, step3-desc): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/step3.md
+- step4- (2 keys: step4-title, step4-desc): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/step4.md
+- testimonials- (2 keys: testimonials-title, testimonials-subtitle): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/testimonials.md
+- video- (3 keys: video-title, video-subtitle, video-channel): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/video.md

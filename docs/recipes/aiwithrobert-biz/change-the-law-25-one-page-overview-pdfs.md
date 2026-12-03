@@ -1,0 +1,6 @@
+<!-- Recipe from imetrobert/aiwithrobert-biz docs/common-edits.md. Generated daily from https://raw.githubusercontent.com/imetrobert/aiwithrobert-biz/main/docs/common-edits.md ; edit the source, not this page. -->
+Repo: imetrobert/aiwithrobert-biz (Business site biz.aiwithrobert.com). Repo guide if needed: https://raw.githubusercontent.com/imetrobert/aiwithrobert-biz/main/CLAUDE.md
+Answer with ONE change file for imetrobert/aiwithrobert-biz (format: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md).
+
+## Change the Law 25 one-page overview (PDFs)
+The two PDFs (`downloads/law-25-overview-en.pdf`, `downloads/law-25-apercu-fr.pdf`) are built from `scripts/build_law25_pdfs.py`. Edit the wording in the dict `C` at the top of that file (English and French side by side: `intro`, the six `boxes`, `band`, `cta`, `fine`). Commit to main: the workflow **Build Law 25 PDFs** rebuilds both PDFs and commits them (about 2 minutes; or Actions > Build Law 25 PDFs > Run workflow). Each PDF must stay ONE page: if the text is too long the workflow fails with "page is ... px tall"; shorten the text. Keep it general information, not legal advice, no compliance claim, and check wording against cai.gouv.qc.ca. The guide links to the PDFs from `scripts/pages_data.py` (id `law25`). The logo comes from `logo.PNG`.

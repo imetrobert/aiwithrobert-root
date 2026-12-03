@@ -1,0 +1,71 @@
+<!-- Recipe from imetrobert/aiwithrobert-toolkit docs/common-edits.md. Generated daily from https://raw.githubusercontent.com/imetrobert/aiwithrobert-toolkit/main/docs/common-edits.md ; edit the source, not this page. -->
+Repo: imetrobert/aiwithrobert-toolkit (Toolkit (admin) toolkit.aiwithrobert.com). Repo guide if needed: https://raw.githubusercontent.com/imetrobert/aiwithrobert-toolkit/main/CLAUDE.md
+Answer with ONE change file for imetrobert/aiwithrobert-toolkit (format: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md).
+
+## Looker Studio report (built 2026-11-16)
+
+The owner built the "Website results" report in Looker Studio (Google Analytics property 539541576, Hostname splits the sites; tables for views and for the key events
+feasibility_submit, generate_lead, email_click, phone_click, booking_click). Its link is saved in the "Your saved view" boxes on the Website analytics screen. Those boxes are
+kept per device (localStorage `tk-ga-saved`), so on a new phone or browser they are empty until the link is pasted again: that is normal, not a bug. The box accepts
+analytics.google.com and lookerstudio.google.com links (datastudio.google.com links are rewritten to lookerstudio). An event missing from the report simply has no data in
+the date range yet; it is not an error.
+
+### Own visit counters (Website metrics, top of that screen)
+
+`js/hits.js` (identical file on the Business, Seniors and Hub sites; only `CONFIG.site` differs) adds anonymous counters to Supabase table `site_hits` through the public
+RPC `track_hit` (migration/site_hits.sql, run by hand in the Supabase SQL editor first). It counts visit (first page of the day on a device), view (path), event (the same
+events GA gets; it wraps `gtag`) and source (utm_source, else referrer host). `metLoad()` / `metricsBlock()` in index.html read the last 95 days and sum per site for 7/30/90 days.
+No cookies, no IP. Bots and devices that opened any site with `?countme=1` are skipped (`?countme=0` undoes it). The same switch also turns Google Analytics off on that device (an inline `ga-disable-G-DM4EY880K2` line before the gtag script, in each site's index.html and the page generators build_pages.py, build_articles.py, build_hub.py). Numbers will differ a little from GA. New event to count:
+add its name to `EVENTS` in all three hits.js files, to the regex-compatible names in `track_hit` (letters and underscores) and to `MET_EVENTS` for its label.
+If the screen says "Run migration/site_hits.sql in Supabase first", the SQL has not been run yet.
+
+### Today card (top of the home screen)
+`todayCard()` / `todayLoad()` in index.html (just above `homeScreen()`). Shows: follow-ups due (lead.follow on or before today, open and not archived), new leads still at status "new",
+unpaid invoices (invoicing table `invoices`, status "sent", read only through the same login; "over 30 days" turns the box orange), and visits for the last 7 days (table `site_hits`, loaded by
+`metLoad()`). Tapping a row opens Leads on that filter (`S.lFilter`). "Refresh" reloads invoices and visits. Leads come from this device's saved sessions, so a fresh device shows them after the cloud sync.
+To count a different invoice status, change `status=eq.sent` in `todayLoad()`. If the card says "Invoices could not be read", the signed-in user lacks access to the invoices table (its policy is "Authenticated users only").
+
+### After-session follow-up (pipeline step 7 / Seniors step 5)
+Stage id `after` ("After-session follow-up") sits after `won` in `LEAD_ST`, `LEAD_FLOW` and `leadFlow()`. Emails: `LEAD_MAIL.thanks|review|rebook` and `...Seniors` variants (EN/FR, just above `mailFrom`); `mailKind()` picks the Seniors variant automatically.
+Timing (0, 3 and 30 days) lives in `AFTER_KINDS`; `afterDue()` says what is due; `leadNext()` draws the three rows (`afterRows`); the Today card counts what is due. Sent dates are `lead.after.thanks|review|rebook` (validated in `cleanLead`).
+Change wording or the review link (`REVIEW_URL`) there. Moving a lead from Won forward to this stage needs no prompt; moving back asks as usual.
+
+### Speaking engagements (home button "Speaking engagements")
+Table `toolkit_talks` (migration/toolkit_talks.sql, run once by hand in the Supabase SQL editor; until then the screen says "Run migration/toolkit_talks.sql in Supabase first."). One row per talk, details in the jsonb `data`
+(validated by `cleanTalk()` in index.html: title, org, contact, date, place, size, fee, site seniors|business, lang, status, note, slug). Statuses: `TALK_ST` (Idea, Pitched, Confirmed, Delivered, Follow-up done, Declined).
+Functions: `talksScreen()`, `talkLoad/talkSave/talkDelete`, `talkUrl()`, `talkResults()`, `talkMail()` (thank-you and testimonial request to the organizer, EN/FR, `TALK_MAIL`), `talkPng()`.
+**QR code:** each talk gets a fixed slug (`yyyy-mm-organizer`, kept when the title changes) and the link `https://<site>/?utm_source=qr&utm_campaign=talk-<slug>` (Business adds `#feas-check`; French talks use `/fr/`).
+The QR image is drawn by the MIT-licensed qrcode-generator library, minified and inlined at the top of the talks block (no network needed). "Make QR picture" builds a PNG to press-and-hold save.
+**Attribution:** Business feasibility checks save `qr/talk-<slug>` as their source (biz js/feascheck.js); Seniors contact messages do the same (seniors js/form.js, `extra.source`). `talkResults()` counts them per talk and how far each got in the
+pipeline; "Where leads come from" shows them as "Talk QR: <title>". Visits per talk are in Google Analytics (campaign `talk-<slug>`). The Today card shows the next confirmed talk and delivered talks still needing a thank-you.
+
+### Lead to invoice handoff
+On a Won lead, "Create invoice" (in `leadNext()`, constant `invoiceUrl`) opens `https://invoices.aiwithrobert.com/#/invoice/new?brand=&lead_name=&lead_email=&lead_org=&lead_lang=`; the invoicing app's `applyLeadParams()` fills the client, address and usual services.
+Keep the parameter names equal in both repos. The details stay in the part after `#`, which the browser does not send to any server.
+
+### Referrals ("Referred by" and a referral link per client)
+On a lead card: a "Referred by" box, and for Won or After-session leads a "Referral link for this client" box (`referralBox()`). The link is `?utm_source=referral&utm_campaign=<code>` on the client's site and language (`refUrl()`, code from `refCodeFor()`, saved as `lead.code`).
+The sites already save utm_source/utm_campaign as the message's source, so no site change is needed. `leadReferrer()` shows who referred a lead (typed name, else the client whose code they used); `referralSummary()` is the "Referrals" card on the Leads screen;
+"Where leads come from" lists them as "Referral: <name>". The email with the link is `REF_MAIL` (EN/FR). `lead.ref` and `lead.code` are validated in `cleanLead()`.
+
+### Toolkit logo (red) and header logos
+The toolkit's own mark is the standard logo in red: `icon-192.png` (tab icon), `icon-512.png`, `apple-touch-icon.png` (Home Screen) and `LOGO_TK` (small copy inside index.html) shown top-left of every header.
+The Seniors or Business logo (`BRANDING.brands[x].logo`) shows on the right of the header and follows the brand toggle. To recolour or replace: re-export the three PNGs and replace the `LOGO_TK` data URI. A phone may keep the old Home Screen icon until the app is removed and added again.
+
+### Testimonials (home button "Testimonials")
+Table `site_testimonials` (migration/site_testimonials.sql, run once by hand; until then the screen says "Run migration/site_testimonials.sql in Supabase first."). Private working copy (their reply, consent record) plus `data.shown` = the only text websites can read.
+Flow: save their reply (or "Save a testimonial reply" on an After-session lead) > write the approved wording > "Copy approval email" (`TM_MAIL`, EN/FR) > when they agree, set how they agreed to be credited (full / first name / anonymous) and the date > "Publish to website".
+The database refuses to publish without a consent date, a credit choice and approved wording (constraint `site_testimonials_consent`). Functions in index.html: `tmScreen`, `tmLoad/tmSave/tmDelete`, `tmShown` (what visitors see), `tmMail`, `tmStart`.
+Sites read it through the public RPC `public_testimonials(site)` in `js/testimonials.js` (Seniors and Business repos), which adds the cards to the existing testimonials container.
+
+### Google review link and the Google review ask (Seniors)
+A Seniors testimonial can carry an optional Google review link (`review_url`, checked by `gUrl()`; part of `data.shown`, returned by `public_testimonials`). The Seniors site shows it as a "See this review on Google" button; Business has no Google profile, so the field only appears for Seniors.
+For Seniors, the approval email (`tmMail`), the talk testimonial email (`talkMail`) and the after-session review email (`LEAD_MAIL.reviewSeniors`) also ask for a short Google review using `REVIEW_URL` (the business page link, edit the constant to change it).
+After adding the field, the `public_testimonials` function must be re-created (the migration file has the current version).
+
+### Testimonial language and translation (2026-11-17)
+On the Testimonials screen each testimonial has "Language of the quote" plus an optional "Translation" (and translated "What it is about") with a "They approved the translation" box. `tmShown()` only sends `text_alt`/`context_alt` to the websites when that box is ticked; `lang` is always sent. The English page shows English wording and /fr/ shows French; with no approved translation the other-language page shows the original with a small label. The approval email (`tmMail`) appends the translation for them to approve. The public function `public_testimonials` in `migration/site_testimonials.sql` returns `lang`, `text_alt`, `context_alt`: re-run its `create or replace function` block after changing it. Site side: `js/testimonials.js` `wording()` and `scripts/sync_testimonials.py` `pick()` in both site repos.
+Update 2026-11-17: the language is now chosen explicitly (no silent English default; publishing is blocked until it is set, `tmReady`). The translation fields only appear once a language is chosen, with a "Copy a translation request for an AI chat" button. The site shows the original-language note at the top of the card when no approved translation exists.
+
+### Feasibility check "Other" answers (2026-11-17)
+The Business site's check has "Other (tell me which)" on the plan question (`extra.plan` = other, `extra.plan_other_text`) and "Something else" on the needs question (`extra.need_other`, `extra.need_other_text`). The lead note (`feasNote`) shows both, and the "Results by website" card on Leads lists what was typed in the last 30 days (`typed` in `siteResults`). Review it monthly: repeated answers are candidates for a new row in the capability table.

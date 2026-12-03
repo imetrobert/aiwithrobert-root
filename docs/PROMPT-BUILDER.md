@@ -1,0 +1,80 @@
+# Prompt builder (for Instinct): turn Robert's task into a free Claude prompt
+
+Robert tells you a task. You reply with ONE prompt he pastes into free Claude. Free Claude answers with a change
+file that Robert pastes into the repo's `changes/` folder; a robot applies it. Goal: the fewest pages read.
+
+## Steps
+1. **Find the app** in the table below (match the site, the app or the words Robert uses).
+2. **Find the recipe:** open the app's recipe index and pick the ONE recipe whose title fits. Copy its link.
+   If none fits, skip it (the prompt then uses the repo guide instead).
+3. **Find the code:** if the recipe names the file to change, add that repo's piece index link (the "Pieces" column;
+   free Claude picks the piece). If the app has no piece index, the file is small: use
+   `https://raw.githubusercontent.com/imetrobert/REPO/main/PATH`.
+   **Wording on the Seniors or Business site:** use the text map instead of pieces (column "Text map"): open it, pick
+   the ONE page whose name fits the section (hero, faq, pricing, contact...), and give that link. It holds the exact
+   EN and FR lines.
+   **Wording in a planner:** no code link needed; the recipe "Change wording of a label or note" uses the exact text as
+   it shows on screen. Put the old and new EN text (and FR for the Quebec planner) in the Task.
+4. **Write the task in one sentence with real values:** old and new text or price, the page, EN and FR if the site is
+   bilingual. Never "update the price": write "change the in-home session price from $65 to $70".
+5. **Fill the template** and give it to Robert in one block. Add nothing else.
+
+## Template (fill the capitals; drop a line that does not apply)
+```
+Read only these links, in this order:
+1. Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md
+2. Recipe: RECIPE LINK   (or, if no recipe fits, the repo guide: GUIDE LINK)
+3. Code: PIECES LINK OR FILE LINK
+Task: ONE SENTENCE WITH REAL VALUES.
+Answer with one change file for imetrobert/REPO and the name to save it under in changes/.
+```
+
+Variants (replace the Task line):
+- **Something is red (a "Run failed" email):** no pasting needed. Use these links instead of recipe and code:
+  `1. Rules (as above)  2. Error lines: https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md
+  3. Fixes: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md`
+  and `Task: the "WORKFLOW" run in REPO failed. Tell me the fix: a button to press or one change file.`
+  If LAST-RED-RUN.md shows an older run than the email (it is written about a minute after the failure), wait a minute.
+- **A change file was refused:** `Task: this change file was not applied. Note: PASTE .why.txt. Change file: PASTE IT. Write a corrected one.`
+  Code: the file the change file names.
+- **A question, no change:** last line becomes `Answer in 5 lines or fewer. No change file.`
+- **Database (Supabase):** add `Give me a prompt for the Supabase AI assistant, not SQL.`
+- **Several apps at once** (for example a Business price, which also lives in the toolkit and the invoicing app): one
+  prompt per repo, each with that repo's recipe and code link. The Business price recipe names all the places.
+- **Not sure which app or recipe:** use the long route:
+  `Read https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/START-HERE.md and its task router, then TASK. Answer with one change file per repo.`
+
+## Apps (H = https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes , R = https://raw.githubusercontent.com/imetrobert)
+| App, words Robert uses | Repo | Recipe index | Pieces (big files) |
+|---|---|---|---|
+| Seniors site, seniors.aiwithrobert.com, prices for seniors, workshop | aiwithrobert | H/aiwithrobert/INDEX.md | R/aiwithrobert/main/docs/chunks/INDEX.md |
+| Business site, biz.aiwithrobert.com, feasibility, service pages | aiwithrobert-biz | H/aiwithrobert-biz/INDEX.md | R/aiwithrobert-biz/main/docs/chunks/INDEX.md |
+| Blog, The Briefing, imetrobert.com, LinkedIn post, homepage | imetrobert.github.io | H/imetrobert.github.io/INDEX.md | R/imetrobert.github.io/main/docs/code-map.md |
+| Toolkit, leads, pitch, proposal, talks, testimonials | aiwithrobert-toolkit | H/aiwithrobert-toolkit/INDEX.md | R/aiwithrobert-toolkit/main/docs/chunks/INDEX.md |
+| Invoices, invoicing, payments, GST/QST | ai-with-robert-invoicing-system | H/ai-with-robert-invoicing-system/INDEX.md | R/ai-with-robert-invoicing-system/main/docs/chunks/INDEX.md |
+| ETF tracker, invest.imetrobert.com, alerts, holdings | tsx-etf-signal-notifier | H/tsx-etf-signal-notifier/INDEX.md | R/tsx-etf-signal-notifier/main/docs/chunks/INDEX.md |
+| Job Match, jobs, job scan | jobs | H/jobs/INDEX.md | R/jobs/main/docs/chunks/INDEX.md |
+| Access page, invite, lock out, who can open what | Supabase-platform- | H/Supabase-platform-/INDEX.md | R/Supabase-platform-/main/docs/chunks/INDEX.md |
+| Claims tracker, tax claims | claims-tracker | H/claims-tracker/INDEX.md | R/claims-tracker/main/docs/chunks/INDEX.md |
+| Marketplace listings | Facebook-marketplace-generator | H/Facebook-marketplace-generator/INDEX.md | R/Facebook-marketplace-generator/main/docs/chunks/INDEX.md |
+| Quebec planner (EN/FR), retireqc | aiwithrobert-retireqc | H/aiwithrobert-retireqc/INDEX.md | R/aiwithrobert-retireqc/main/docs/chunks/INDEX.md |
+| Ontario planner, retireon | aiwithrobert-retireon | H/aiwithrobert-retireon/INDEX.md | R/aiwithrobert-retireon/main/docs/chunks/INDEX.md |
+| Personal planner, retire.imetrobert.com | imetrobert-retire | H/imetrobert-retire/INDEX.md | R/imetrobert-retire/main/docs/chunks/INDEX.md |
+| Hub aiwithrobert.com, health check, backups, email setup | aiwithrobert-root | (none: use START-HERE) | (small files) |
+
+Text maps (wording, exact EN + FR lines):
+- Seniors: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/INDEX.md
+- Business: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/INDEX.md
+
+Write the links out in full in the prompt (free Claude cannot expand H or R). A planner change usually applies to all
+three planners: one prompt per planner, or ask in the Task line for one change file per planner repo.
+
+## Good prompt, for reference
+```
+Read only these links, in this order:
+1. Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md
+2. Recipe: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/change-the-phone-email-or-hours.md
+3. Code: https://raw.githubusercontent.com/imetrobert/aiwithrobert/main/docs/chunks/INDEX.md
+Task: change the Saturday hours on the Seniors site from "10 am to 2 pm" to "10 am to 4 pm", in English and French.
+Answer with one change file for imetrobert/aiwithrobert and the name to save it under in changes/.
+```

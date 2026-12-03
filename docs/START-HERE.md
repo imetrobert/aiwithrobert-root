@@ -4,6 +4,11 @@
 then only the one doc it points to for the task. Last reviewed: 2026-12-02 (the weekly health check goes red after 150 days; re-read this page, fix anything stale, then change the date. `docs/EMAIL-SETUP.md` carries its own "Last reviewed" date and goes red the same way: check addresses, repo names and counts against reality, then update both dates. The red row reads "START-HERE last reviewed N days ago" under "Docs for free Claude".). Claude's memory is a backup copy of the same facts: if memory and a repo file
 disagree, the repo file wins.
 
+**Fast route (use this first, it reads ~6 KB instead of this whole page):** the prompt Robert pastes normally names three
+links: the rules (`docs/FREE-CLAUDE-RULES.md`), ONE recipe page (`docs/recipes/REPO/...`) and ONE code piece or text map.
+Read only those. Instinct builds that prompt with `docs/PROMPT-BUILDER.md`. A red run: the repo's `docs/LAST-RED-RUN.md`
+holds the error lines. Come back to this page only when the task fits no recipe.
+
 One page for the whole estate. Each repo has its own `CLAUDE.md` (a short map). Free Claude has small limits, so the rule
 is always: **name the repo, name the one file, paste the error. Never ask it to explore.**
 

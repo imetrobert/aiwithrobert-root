@@ -1,0 +1,9 @@
+<!-- Recipe from imetrobert/imetrobert-retire docs/common-edits.md. Generated daily from https://raw.githubusercontent.com/imetrobert/imetrobert-retire/main/docs/common-edits.md ; edit the source, not this page. -->
+Repo: imetrobert/imetrobert-retire (Personal retirement planner retire.imetrobert.com (Quebec)). Repo guide if needed: https://raw.githubusercontent.com/imetrobert/imetrobert-retire/main/CLAUDE.md
+Answer with ONE change file for imetrobert/imetrobert-retire (format: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md).
+
+## 19. Wording: "Everyday spending" (one name for the same money)
+The Step 2 field, the year cards and the help note use ONE phrase so the labels reconcile: **Everyday spending** = the money for normal day-to-day life, after tax, excluding special year-specific costs (those are Life events in the Menu).
+- Where the words live (grep them): the label `spendAmountLabel` in the HTML and again in the JS that rewrites it when the frequency changes ("Everyday spending you want each month, after tax ($)"); the `note-text` just under the field (it becomes the blue "Why this matters" button; its text is the definition); the year-card lines `R('Everyday spending', ...)` and "Goes to everyday spending" (also used for pension income that pays everyday spending); the Step 2 heading sentence "Everyday spending, accounts and pensions."; the audit text "pension income above everyday spending".
+- Change it in all of those places in all three planners, plus the guide (Step 2 chapter and the glossary row) and, in Quebec, the French entries. This planner has no French layer.
+- Test: `python3 scripts/test_home_sale.py` ends with a check that the Step 2 label says Everyday spending and the year cards no longer say living costs.

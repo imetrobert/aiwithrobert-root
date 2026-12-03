@@ -4,14 +4,12 @@ For free Claude, written to be read once from its raw link. Do not explore any r
 the email, read only the matching row, then follow it. Every fix goes to Robert as ONE change file
 (`docs/CHANGE-FILES.md` here) or as a button to press. Never suggest paid Claude.
 
-## Step 0: what Robert pastes (and why)
+## Step 0: where the error lines are
 The email alone does not contain the error. Its subject reads
-`[imetrobert/REPO] Run failed: WORKFLOW NAME - main (abc1234)`. Robert also pastes the error lines:
-email "View workflow run" > tap the red job > tap the red step > press and hold the last lines > Copy (about 20 lines).
-If he pasted only the email, ask for those lines once (free Claude cannot open Actions logs).
-
-Instinct prompt (Robert pastes this, then the email and the lines):
-> Read docs/START-HERE.md in imetrobert/aiwithrobert-root first, then docs/WORKFLOW-ERRORS.md there (https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md). Find the row for the repo and workflow in this GitHub email and follow it; open only the one file it names. Tell me in one sentence what failed, then give me either the button to press or ONE change file. Email and error lines: ...
+`[imetrobert/REPO] Run failed: WORKFLOW NAME - main (abc1234)`. The error lines are saved automatically about a minute
+after the failure at `https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md` (workflow name, failed
+step, last ~40 lines). Open that first. Only if it shows an older run, or the repo has none, ask Robert to paste the
+lines: email "View workflow run" > red job > red step > press and hold the last lines > Copy.
 
 ## Step 1: errors that mean the same thing in every repo (check these first)
 | Text in the error lines | Meaning | Fix |

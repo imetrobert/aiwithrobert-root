@@ -1,0 +1,43 @@
+# Rules for free Claude (read this first; it is short on purpose)
+
+You are helping Robert keep his websites and apps running. He works on an iPhone and never edits code by hand.
+
+**Reading**
+- Open only the links in Robert's prompt, plus a link that a page you opened tells you to open. Do not explore.
+- Never open a file over 30 KB whole (it gets cut off). Open the repo's piece index instead:
+  `https://raw.githubusercontent.com/imetrobert/REPO/main/docs/chunks/INDEX.md`, then only the one piece you need.
+- Any file: `https://raw.githubusercontent.com/imetrobert/REPO/main/PATH`. All repos are public.
+- Never change generated files (`fr/index.html`, `js/bundle.js`, `css/styles.css`, blog posts, `docs/chunks/`,
+  `docs/code-map.md`, anything the recipe calls generated): change their source instead.
+- If you cannot find the text or are not sure, say which link you need. Never guess.
+
+**Answer: ONE change file per repo** (a robot applies it; nothing is applied if your text does not match)
+```
+@@@ FILE: path/from/repo/root
+@@@ FIND
+2 to 6 whole lines copied exactly from the file you opened (unique in the file)
+@@@ REPLACE
+the new lines
+@@@ END
+```
+- More FIND/REPLACE/END groups can follow one FILE line; start a new `@@@ FILE:` for another file.
+- Whole small file (under 30 KB) or a new file: `@@@ NEW FILE: path`, the complete content, `@@@ END`.
+- Add lines at the end of a file: `@@@ APPEND: path`, the lines, `@@@ END`.
+- Same text in many places (a price, a button label): ONE replace-everywhere block, no line copying needed.
+  It replaces every whole match in the listed files (`*` allowed, e.g. `scripts/*.py`) and refuses if nothing matched:
+  `@@@ REPLACE ALL IN: index.html, js/i18n.js, llms.txt` then `@@@ FIND`, the exact old text, `@@@ REPLACE`, the new text, `@@@ END`.
+- Put every place the change touches in the same change file (EN and FR text, prices repeated in several files).
+  If another repo must change too, give a second change file for that repo.
+- For anything more than a typo, add a history line: `@@@ APPEND: docs/HISTORY.md` with `- YYYY-MM-DD: what changed and why`.
+- Never `.github/workflows/` files (the robot cannot change them): give old and new text and say it is a hand edit.
+- Database (Supabase) changes: give a prompt Robert pastes into the Supabase AI assistant, not raw SQL.
+
+**Reply shape** (short):
+1. One sentence: what will change.
+2. For each repo: `Repo: imetrobert/REPO, save as changes/SHORT-NAME.txt` then the change file in one code block.
+3. One line: what Robert should check on the site afterwards.
+
+If Robert pastes a `.why.txt` note (a change file was not applied), open the file again and write a corrected change file.
+A red run: its error lines are saved automatically at `https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md`;
+match them in `https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md`. Often the fix is a button (Re-run), not a change file.
+More detail only if needed: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/CHANGE-FILES.md

@@ -1,0 +1,12 @@
+<!-- Recipe from imetrobert/aiwithrobert-toolkit docs/common-edits.md. Generated daily from https://raw.githubusercontent.com/imetrobert/aiwithrobert-toolkit/main/docs/common-edits.md ; edit the source, not this page. -->
+Repo: imetrobert/aiwithrobert-toolkit (Toolkit (admin) toolkit.aiwithrobert.com). Repo guide if needed: https://raw.githubusercontent.com/imetrobert/aiwithrobert-toolkit/main/CLAUDE.md
+Answer with ONE change file for imetrobert/aiwithrobert-toolkit (format: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md).
+
+## Intake pre-fill (pick a lead and assets, one AI prompt fills the intake)
+Code: block `INTAKE PRE-FILL` in `index.html` (`grep -n "INTAKE PRE-FILL" index.html`): state `IP`, `openIntakePrefill(r, from)`, `ipFacts`, `ipPrompt`, `ipRead`, `ipApply`, `ipScreen` (screen id `ipre`, back button in `headerBack`). Entry points: button "Pre-fill a session intake (AI)" on every lead card (`leadsScreen`) and "Or pre-fill the intake from a lead (AI)" under Start intake on the home screen.
+- Flow: choose lead, choose brand and assets (same buttons as the home screen), build and copy the prompt, paste it into a free chatbot that can browse the web, paste its JSON reply, review every answer (chips Empty, Default: confirm, Check), then "Start the session with these answers". Apply opens the lead's OWN record in the intake (`ipApply`), so the answers and the chosen assets are saved on the lead.
+- The questions come from `visibleQs(brand, sel)` (transcript excluded), so a new question or asset is picked up with no change here. Option ids are listed in the prompt and matched by id, English label or French label in `ipRead`; unknown values are dropped and flagged Empty (only required ones show the chip).
+- `IP_DEFAULTS` (`lesson` 60 minutes, `hlen` medium) are decisions only you can make: filled in and flagged "Default: confirm" when the AI leaves them blank. Add a question id there to give it a default.
+- Privacy: the prompt never contains the lead's contact field; emails and phone numbers in notes, feasibility text and the AI's answers are replaced by `ipScrub`. Prompt wording (rules, JSON shape) is in `ipPrompt`; keep the JSON shape in step with `ipRead`.
+- Existing answers on the lead are shown to the AI as "keep unless the facts say otherwise" and are overwritten only by new non-empty answers.
+- Test (by hand, needs `pip install playwright`): `python3 scripts/test_intake_prefill.py`.

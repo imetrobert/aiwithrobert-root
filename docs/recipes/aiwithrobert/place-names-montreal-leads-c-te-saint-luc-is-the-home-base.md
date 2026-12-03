@@ -1,0 +1,6 @@
+<!-- Recipe from imetrobert/aiwithrobert docs/common-edits.md. Generated daily from https://raw.githubusercontent.com/imetrobert/aiwithrobert/main/docs/common-edits.md ; edit the source, not this page. -->
+Repo: imetrobert/aiwithrobert (Seniors site seniors.aiwithrobert.com). Repo guide if needed: https://raw.githubusercontent.com/imetrobert/aiwithrobert/main/CLAUDE.md
+Answer with ONE change file for imetrobert/aiwithrobert (format: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md).
+
+## Place names: Montreal leads, Côte Saint-Luc is the home base
+Since 2026-11-23 headlines, titles, meta tags, hero, subtitles, FAQ questions and the footer say Montreal (Montréal in French) so the service reads as island-wide. Côte Saint-Luc stays only where it is a fact: `addressLocality` in the JSON-LD (the Google Business Profile address), the "based in Côte Saint-Luc" lines, the `areaServed` list (Montreal first, then Côte Saint-Luc, Hampstead, NDG, Westmount), the testimonial source and the CSL referral options. New copy: lead with Montreal, mention Côte Saint-Luc as home base. After a wording change run `python3 scripts/build_fr_page.py`, `python3 scripts/check_site.py` and `python3 scripts/check_content_sync.py`; keep `FR_TITLE`/`FR_DESC` in `scripts/build_fr_page.py` equal to the French strings in `js/language.js`.
