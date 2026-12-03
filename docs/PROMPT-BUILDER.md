@@ -1,5 +1,9 @@
 # Prompt builder (for Instinct): turn Robert's task into a free Claude prompt
 
+Version: 2026-12-03 #3 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
+version is lower than Robert says, open the link again with `?r=` and any number added (for example `PROMPT-BUILDER.md?r=7`).
+The same trick works for every raw link in a prompt you write right after a change.
+
 Robert tells you a task. You reply with ONE prompt he pastes into free Claude. Free Claude answers with a change
 file that Robert pastes into the repo's `changes/` folder; a robot applies it. Goal: the fewest pages read.
 
@@ -27,7 +31,7 @@ file that Robert pastes into the repo's `changes/` folder; a robot applies it. G
 ```
 Read only these links, in this order:
 1. Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md
-2. Recipe: RECIPE LINK   (or, if no recipe fits, the repo guide: GUIDE LINK)
+2. Recipe: RECIPE LINK   (or, if no recipe fits, the repo guide: https://raw.githubusercontent.com/imetrobert/REPO/main/CLAUDE.md)
 3. Code or text map: PIECE INDEX LINK, FILE LINK OR TEXT MAP PAGE LINK
 Task: ONE SENTENCE WITH REAL VALUES.
 Answer with one change file for imetrobert/REPO and the name to save it under in changes/.
@@ -41,12 +45,32 @@ Variants (replace the Task line):
   3. Fixes: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md`
   and `Task: the "WORKFLOW" run in REPO failed. Tell me the fix: a button to press or one change file.`
   If LAST-RED-RUN.md shows an older run than the email (it is written about a minute after the failure), wait a minute.
+  If it is still old, empty or missing, send the prompt anyway: free Claude will tell Robert which lines to paste.
 - **A change file was refused:** `Task: this change file was not applied. Note: PASTE .why.txt. Change file: PASTE IT. Write a corrected one.`
   Code: the file the change file names.
 - **A question, no change:** last line becomes `Answer in 5 lines or fewer. No change file.`
 - **Database (Supabase):** add `Give me a prompt for the Supabase AI assistant, not SQL.`
-- **Several apps at once** (for example a Business price, which also lives in the toolkit and the invoicing app): one
-  block per repo as in step 5, each with that repo's recipe and code link. The Business price recipe names all the places.
+- **Several apps at once:** one block per repo as in step 5, each with that repo's recipe and code link.
+
+## Price changes (always more than one repo)
+Line 3 for a price is the text map page, not the pieces: the recipe tells free Claude to use replace-everywhere blocks,
+and the text map lets it check the exact EN and FR wording. Put old and new price in the Task.
+- **Business price** (biz.aiwithrobert.com): 3 prompts.
+  1. aiwithrobert-biz, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-biz/change-a-price.md ,
+     text map https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/pricing.md
+     (or `price1.md` to `price4.md` for one card: Assessment, Workflow Setup, Team Training, Starter Bundle).
+  2. aiwithrobert-toolkit, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-toolkit/change-a-price-proposal-builder-and-quotes.md
+  3. ai-with-robert-invoicing-system, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/change-a-business-price.md
+  Order: site first, then toolkit and invoicing (their weekly checks compare against the live site).
+- **Seniors price** (seniors.aiwithrobert.com): 2 prompts.
+  1. aiwithrobert, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/change-a-price-60-online-65-in-home-275-starter-500-complete.md ,
+     text map https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/pricing.md
+  2. ai-with-robert-invoicing-system, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/change-a-seniors-price.md
+
+## After Robert saves the change file (tell him this in one line under the prompt)
+About 1 to 3 minutes later, in that repo's Actions tab, "Apply change file" turns green and the file is in
+`changes/applied/`; the site shows the change a few minutes later (force-reload). Red, or the file is in `changes/failed/`:
+nothing changed; use the "A change file was refused" variant with the `.why.txt` note (or the red-run variant).
 - **Not sure which app or recipe:** use the long route:
   `Read https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/START-HERE.md and its task router, then TASK. Answer with one change file per repo.`
 
