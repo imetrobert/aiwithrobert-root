@@ -1,6 +1,6 @@
 # Prompt builder (for Instinct): turn Robert's task into a free Claude prompt
 
-Version: 2026-12-03 #5 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
+Version: 2026-12-03 #6 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
 version is lower than Robert says, open the link again with `?r=` and any number added (for example `PROMPT-BUILDER.md?r=7`).
 The same trick works for every raw link in a prompt you write right after a change.
 
@@ -43,7 +43,10 @@ Variants (replace the Task line):
   `[imetrobert/REPO] Run failed: WORKFLOW NAME - main (abc1234)` (WORKFLOW NAME between "Run failed:" and " - main"), or
   `[imetrobert/REPO] WORKFLOW NAME workflow run` with "All jobs have failed" in the body (seen for real on 2026-12-03:
   "[imetrobert/Facebook-marketplace-generator] Deploy to GitHub Pages workflow run"; no "main" or run number in it).
-  REPO is after "imetrobert/". Use these links instead of recipe and code:
+  REPO is after "imetrobert/".
+  Any other GitHub email about a problem (a schedule was disabled, a Dependabot pull request, a red check on a pull
+  request): same red-run prompt, REPO from the subject, WORKFLOW = the workflow the email names (for a pull request,
+  write "the check on pull request #N"). WORKFLOW-ERRORS step 1 has a row for each. Use these links instead of recipe and code:
   `1. Rules (as above)  2. Error lines: https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md
   3. Fixes: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md`
   and `Task: the "WORKFLOW" run in REPO failed. Tell me the fix: a button to press or one change file.`
@@ -76,7 +79,9 @@ https://raw.githubusercontent.com/imetrobert/ai-with-robert-invoicing-system/mai
 ## Planner tasks: which planners?
 There are three planners: Quebec (EN + FR), Ontario (EN), personal (EN). A feature or wording change usually belongs in
 all three. If Robert names one, do that one; if not, ask "Quebec only, or all three?" before writing. All three = three
-blocks (one per repo, same recipe name in each repo's recipe index). The French for a Quebec wording change: look it up in
+blocks (one per repo, same recipe name in each repo's recipe index). Ontario and personal are English only: their blocks
+carry the English change alone, no French and no lookup. If a label differs between planners, the robot refuses the
+block that matches nothing and says so; nothing changes in that repo. The French for a Quebec wording change: look it up in
 https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-retireqc/INDEX.md (by first letter
 of the English) and put old and new French in the Task; if Robert gave no new French, write "suggest the French" instead.
 Free Claude then shows its suggestion first ("Suggested French: ...") so Robert reads it before saving the file.
@@ -123,8 +128,10 @@ three planners: one prompt per planner, or ask in the Task line for one change f
 ```
 Read only these links, in this order:
 1. Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md
-2. Recipe: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/change-the-phone-email-or-hours.md
-3. Code: https://raw.githubusercontent.com/imetrobert/aiwithrobert/main/docs/chunks/INDEX.md
-Task: change the Saturday hours on the Seniors site from "10 am to 2 pm" to "10 am to 4 pm", in English and French.
+2. Recipe: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/reword-the-hero-a-title-or-a-button.md
+3. Code or text map: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/hero.md
+Task: change the Seniors site main headline (key hero-title) from "AI & Technology Training for Seniors in Montreal" to "AI and Technology Help for Seniors in Montreal", in English; suggest the French.
 Answer with one change file for imetrobert/aiwithrobert and the name to save it under in changes/.
 ```
+Opening hours are the exception: they live only in the search-engine data of index.html, not in the wording, so an hours
+change uses the pieces link (https://raw.githubusercontent.com/imetrobert/aiwithrobert/main/docs/chunks/INDEX.md) on line 3.

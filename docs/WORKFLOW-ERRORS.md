@@ -1,4 +1,5 @@
 # GitHub "Run failed" emails: what each one means and how to fix it
+Last changed: 2026-12-03 (if Robert says a newer date, open this link again with ?r= and any number added)
 
 For free Claude, written to be read once from its raw link. Do not explore any repo. Find the repo and workflow name in
 the email, read only the matching row, then follow it. Every fix goes to Robert as ONE change file

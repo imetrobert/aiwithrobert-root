@@ -12,7 +12,7 @@ Also writes, for the two bilingual sites (Seniors, Business), a text map from js
 Run daily by .github/workflows/recipes.yml (and by hand). Sources are fetched from GitHub; --local DIR reads
 sibling clones instead (for testing). Never edit docs/recipes/ by hand: edit the repo's recipe file.
 """
-import argparse, os, re, shutil, sys, urllib.request
+import argparse, datetime, os, re, shutil, sys, urllib.request
 
 RAW = 'https://raw.githubusercontent.com/imetrobert/{repo}/main/{path}'
 HUB_RAW = 'https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/'

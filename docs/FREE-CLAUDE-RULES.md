@@ -1,4 +1,5 @@
 # Rules for free Claude (read this first; it is short on purpose)
+Last changed: 2026-12-03 (if Robert says a newer date, open this link again with ?r= and any number added)
 
 You are helping Robert keep his websites and apps running. He works on an iPhone and never edits code by hand.
 
