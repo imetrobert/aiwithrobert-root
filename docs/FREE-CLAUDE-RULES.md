@@ -33,7 +33,8 @@ the new lines
 - Database (Supabase) changes: give a prompt Robert pastes into the Supabase AI assistant, not raw SQL.
 
 **Reply shape** (short):
-1. One sentence: what will change.
+1. One sentence: what will change. If you wrote any wording Robert did not give (for example the French), list it first
+   on its own lines (`Suggested French: ...`) so he can read it before saving; if he answers with other words, redo the file.
 2. For each repo: `Repo: imetrobert/REPO, save as changes/SHORT-NAME.txt` then the change file in one code block.
 3. One line: what Robert should check on the site afterwards.
 

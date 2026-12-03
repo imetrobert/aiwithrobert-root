@@ -1,6 +1,6 @@
 # Prompt builder (for Instinct): turn Robert's task into a free Claude prompt
 
-Version: 2026-12-03 #4 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
+Version: 2026-12-03 #5 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
 version is lower than Robert says, open the link again with `?r=` and any number added (for example `PROMPT-BUILDER.md?r=7`).
 The same trick works for every raw link in a prompt you write right after a change.
 
@@ -41,7 +41,9 @@ Answer with one change file for imetrobert/REPO and the name to save it under in
 Variants (replace the Task line):
 - **Something is red (a failure email):** no pasting needed. The subject has two forms; both give the names:
   `[imetrobert/REPO] Run failed: WORKFLOW NAME - main (abc1234)` (WORKFLOW NAME between "Run failed:" and " - main"), or
-  `[imetrobert/REPO] WORKFLOW NAME workflow run` with "All jobs have failed" in the body. REPO is after "imetrobert/". Use these links instead of recipe and code:
+  `[imetrobert/REPO] WORKFLOW NAME workflow run` with "All jobs have failed" in the body (seen for real on 2026-12-03:
+  "[imetrobert/Facebook-marketplace-generator] Deploy to GitHub Pages workflow run"; no "main" or run number in it).
+  REPO is after "imetrobert/". Use these links instead of recipe and code:
   `1. Rules (as above)  2. Error lines: https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md
   3. Fixes: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md`
   and `Task: the "WORKFLOW" run in REPO failed. Tell me the fix: a button to press or one change file.`
@@ -77,9 +79,16 @@ all three. If Robert names one, do that one; if not, ask "Quebec only, or all th
 blocks (one per repo, same recipe name in each repo's recipe index). The French for a Quebec wording change: look it up in
 https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-retireqc/INDEX.md (by first letter
 of the English) and put old and new French in the Task; if Robert gave no new French, write "suggest the French" instead.
+Free Claude then shows its suggestion first ("Suggested French: ...") so Robert reads it before saving the file.
+Line 3 for planner wording: none. The Task carries the exact English and French, so free Claude needs only rules and recipe.
+Lookup pages: one per first letter of the English (accented letters like É have their own page); text starting with a
+digit, quote or symbol is on `0-9.md`. No page for a letter, or the text is not on its page: it is built from a pattern
+(numbers, ages) and not in the table; then write "find the French in the code" in the Task and add line 3:
+https://raw.githubusercontent.com/imetrobert/aiwithrobert-retireqc/main/docs/chunks/INDEX.md
 
 ## After Robert saves the change file (tell him this in one line under the prompt)
-About 1 to 3 minutes later, in that repo's Actions tab, "Apply change file" turns green and the file is in
+About 1 to 3 minutes later (2 to 4 for a planner: the robot runs every test first, so a change that also renames text in
+tests or guides is checked too), in that repo's Actions tab, "Apply change file" turns green and the file is in
 `changes/applied/`; the site shows the change a few minutes later (force-reload). Red, or the file is in `changes/failed/`:
 nothing changed; use the "A change file was refused" variant with the `.why.txt` note (or the red-run variant).
 - **Not sure which app or recipe:** use the long route:
