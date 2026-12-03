@@ -42,6 +42,7 @@ file" run means nothing changed: the note in `changes/failed/*.why.txt` says why
 ## Task router (the common jobs: go straight to the file)
 | Job | Repo and file to read | Note |
 |---|---|---|
+| An email from GitHub says "Run failed" (any repo, any workflow) | this repo: `docs/WORKFLOW-ERRORS.md` | Paste the email AND the last ~20 lines of the red step; follow only the matching row |
 | Change a Seniors price or wording | `aiwithrobert`: CLAUDE.md, `docs/common-edits.md` "Change a price" | Seniors prices: $60 online session, $65 in-home session, $275 Starter (5 hours), $500 Complete, $35 per person group workshop. Confirm which one before editing |
 | Swap a photo (seniors, Business or personal homepage) | the site's `CLAUDE.md` (a Photos line) | Upload the new photo with the SAME file name; seniors and Business rebuild the .webp copies by themselves. Alt text is in `index.html` |
 | Change a Business price or wording | `aiwithrobert-biz`: CLAUDE.md, `docs/common-edits.md` | Also toolkit `FX_PRICE` and invoicing `BUSINESS_SERVICES` |
