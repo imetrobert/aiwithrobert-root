@@ -165,7 +165,9 @@ def write_planner_french(out_root, local):
             'text exactly as here. Text built from a pattern (numbers, ages, names) is in the P.push list instead and is not here.\n'
             f'Rules: {RULES}\n\n')
     idx = ['# Quebec planner: English to French screen text, by first letter of the English', '',
-           'Open the page for the first letter of the English text (ignore quotes; "Show my plan" is on S).', '']
+           'Open the page for the first letter of the English ("Show my plan" is on S). Accented letters have their own page;',
+           'text starting with a digit, quote or symbol is on 0-9. No page for a letter, or not on the page: the text is built',
+           'from a pattern (numbers, ages) and is not in this table.', '']
     for g in sorted(groups):
         lines = [head, f'## English starting with {g}', '']
         for en in groups[g]:

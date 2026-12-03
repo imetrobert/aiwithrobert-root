@@ -1,6 +1,8 @@
 # Quebec planner: English to French screen text, by first letter of the English
 
-Open the page for the first letter of the English text (ignore quotes; "Show my plan" is on S).
+Open the page for the first letter of the English ("Show my plan" is on S). Accented letters have their own page;
+text starting with a digit, quote or symbol is on 0-9. No page for a letter, or not on the page: the text is built
+from a pattern (numbers, ages) and is not in this table.
 
 - 0-9 (63): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-retireqc/0-9.md
 - A (85): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-retireqc/a.md
