@@ -39,7 +39,11 @@ def main():
         for e in ends[-3:]:  # the output before each of the last few errors
             picked += lines[max(prev + 1, e - 15): e + 1] + ['...']
             prev = e
-        out += ['```', *(l[:300] for l in picked[:-1]), '```', '']
+        ann = json.loads(gh(f'repos/{repo}/check-runs/{job["id"]}/annotations') or '[]')
+        msgs = [x.get('message', '').strip() for x in ann if x.get('annotation_level') == 'failure' and x.get('message')]
+        if msgs:  # GitHub's own error summary for the job: the most reliable lines
+            out += ['Errors reported by GitHub:', '```', *dict.fromkeys(m[:500] for m in msgs), '```']
+        out += ['Output before the error:', '```', *(l[:300] for l in picked[:-1]), '```', '']
     if (run.get('path') or '').endswith('apply-changes.yml'):
         import glob
         notes = sorted(glob.glob('changes/failed/*.why.txt'), key=os.path.getmtime)[-2:]

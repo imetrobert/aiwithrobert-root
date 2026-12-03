@@ -5,10 +5,12 @@ the email, read only the matching row, then follow it. Every fix goes to Robert 
 (`docs/CHANGE-FILES.md` here) or as a button to press. Never suggest paid Claude.
 
 ## Step 0: where the error lines are
-The email alone does not contain the error. Its subject reads
-`[imetrobert/REPO] Run failed: WORKFLOW NAME - main (abc1234)`. The error lines are saved automatically about a minute
+The email alone does not contain the error. Its subject reads either
+`[imetrobert/REPO] Run failed: WORKFLOW NAME - main (abc1234)` or `[imetrobert/REPO] WORKFLOW NAME workflow run`
+(the email body then says "WORKFLOW NAME: All jobs have failed"). The error lines are saved automatically about a minute
 after the failure at `https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md` (workflow name, failed
-step, last ~40 lines). Open that first. Only if it shows an older run, or the repo has none, ask Robert to paste the
+step, last ~40 lines). Open that first. The file does not exist until a repo's first failure after 2026-12-03 ("404: Not Found" is normal then).
+Only if it shows an older run, or the repo has none, ask Robert to paste the
 lines: email "View workflow run" > red job > red step > press and hold the last lines > Copy.
 
 ## Step 1: errors that mean the same thing in every repo (check these first)
@@ -21,6 +23,7 @@ lines: email "View workflow run" > red job > red step > press and hold the last 
 | `RESOURCE_EXHAUSTED`, `quota`, `rate limit` with Gemini | Free Gemini daily limit used up | Wait until 3 am Eastern, then re-run. Never change code for this |
 | Email subject "scheduled workflow ... disabled" (not "Run failed") | GitHub paused a schedule after 60 days without commits | Actions > that workflow > "Enable workflow". The Keepalive commit workflows normally prevent it |
 | Email about a Dependabot pull request, or a red check on a PR | The PR's check failed; nothing reached the live site | Do not merge it. Close it, or paste its failing lines to fix the PR branch |
+| `No artifacts named "github-pages" were found`, `Fetching artifact metadata failed`, deploy-pages failing in seconds | GitHub Pages hiccup (the upload worked, the deploy could not see it) | Re-run failed jobs. Nothing to change. Seen 2026-12-03 in the marketplace repo; re-run went green |
 | `Process completed with exit code 1` and nothing else useful | The real message is a few lines higher | Ask Robert for 20 more lines above it |
 
 ## Step 2: workflows that exist in many repos

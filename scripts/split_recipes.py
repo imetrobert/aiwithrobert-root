@@ -122,8 +122,61 @@ def write_text_maps(out_root, local):
         with open(os.path.join(d, 'INDEX.md'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(idx) + '\n')
         top.append(f'- {what}: {HUB_RAW}{out_root}/{repo}/INDEX.md ({len(keys)} keys)')
+    try:
+        n = write_planner_french(out_root, local)
+        top.append(f'- Quebec planner, English to French: {HUB_RAW}{out_root}/aiwithrobert-retireqc/INDEX.md ({n} entries)')
+    except Exception as e:
+        print(f'COULD NOT READ Quebec planner French: {e}')
     with open(os.path.join(out_root, 'INDEX.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(top) + '\n')
+
+
+def planner_pairs(html):
+    """English -> French pairs of the Quebec planner's EXACT table (var EXACT = {...} and Object.assign(EXACT, {...}))."""
+    pairs = {}
+    for m in re.finditer(r'(?:EXACT\s*=\s*\{|Object\.assign\(EXACT,\s*\{)', html):
+        i = j = m.end(); depth, q = 1, None
+        while depth and j < len(html):
+            c = html[j]
+            if q:
+                if c == '\\': j += 1
+                elif c == q: q = None
+            elif c in '"\'': q = c
+            elif c == '{': depth += 1
+            elif c == '}': depth -= 1
+            j += 1
+        body = html[i:j - 1]
+        for en, fr in re.findall(r'"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"', body):
+            pairs[en] = fr
+    return pairs
+
+
+def write_planner_french(out_root, local):
+    repo = 'aiwithrobert-retireqc'
+    pairs = planner_pairs(fetch(repo, 'index.html', local))
+    d = os.path.join(out_root, repo); os.makedirs(d, exist_ok=True)
+    groups = {}
+    for en in sorted(pairs, key=str.lower):
+        c = en[:1].upper()
+        groups.setdefault(c if c.isalpha() else '0-9', []).append(en)
+    head = (f'<!-- Generated daily from imetrobert/{repo} index.html (the EXACT table); never edit. -->\n'
+            'Quebec planner screen text: English as it shows on screen, then the French shown on the French screen.\n'
+            'Use it to fill in the French for a wording change (recipe "Change wording of a label or note"): FIND the French\n'
+            'text exactly as here. Text built from a pattern (numbers, ages, names) is in the P.push list instead and is not here.\n'
+            f'Rules: {RULES}\n\n')
+    idx = ['# Quebec planner: English to French screen text, by first letter of the English', '',
+           'Open the page for the first letter of the English text (ignore quotes; "Show my plan" is on S).', '']
+    for g in sorted(groups):
+        lines = [head, f'## English starting with {g}', '']
+        for en in groups[g]:
+            lines += [f'- EN: {en}', f'  FR: {pairs[en]}']
+        name = g.lower() + '.md'
+        with open(os.path.join(d, name), 'w', encoding='utf-8') as f:
+            f.write('\n'.join(lines) + '\n')
+        idx.append(f'- {g} ({len(groups[g])}): {HUB_RAW}{out_root}/{repo}/{name}')
+    with open(os.path.join(d, 'INDEX.md'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(idx) + '\n')
+    return len(pairs)
 
 
 def fetch(repo, path, local):

@@ -1,6 +1,6 @@
 # Prompt builder (for Instinct): turn Robert's task into a free Claude prompt
 
-Version: 2026-12-03 #3 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
+Version: 2026-12-03 #4 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
 version is lower than Robert says, open the link again with `?r=` and any number added (for example `PROMPT-BUILDER.md?r=7`).
 The same trick works for every raw link in a prompt you write right after a change.
 
@@ -23,7 +23,8 @@ file that Robert pastes into the repo's `changes/` folder; a robot applies it. G
    it shows on screen. Put the old and new EN text (and FR for the Quebec planner) in the Task.
 4. **Write the task in one sentence with real values:** old and new text or price, the page, EN and FR if the site is
    bilingual. Never "update the price": write "change the in-home session price from $65 to $70".
-5. **Fill the template** and give it to Robert in one block. Add nothing else.
+5. **Fill the template** and give it to Robert in one block. Add nothing else, except the one-line result check
+   (section "After Robert saves the change file") under each block.
    A task touching several repos: one block PER REPO, numbered ("Prompt 1 of 2: imetrobert/REPO"), all in the same
    reply. Robert pastes them into free Claude one at a time, each in a new chat.
 
@@ -38,14 +39,15 @@ Answer with one change file for imetrobert/REPO and the name to save it under in
 ```
 
 Variants (replace the Task line):
-- **Something is red (a "Run failed" email):** no pasting needed. The email subject gives both names:
-  `[imetrobert/REPO] Run failed: WORKFLOW NAME - main (abc1234)` (REPO is after "imetrobert/", WORKFLOW NAME is between
-  "Run failed:" and " - main"). Use these links instead of recipe and code:
+- **Something is red (a failure email):** no pasting needed. The subject has two forms; both give the names:
+  `[imetrobert/REPO] Run failed: WORKFLOW NAME - main (abc1234)` (WORKFLOW NAME between "Run failed:" and " - main"), or
+  `[imetrobert/REPO] WORKFLOW NAME workflow run` with "All jobs have failed" in the body. REPO is after "imetrobert/". Use these links instead of recipe and code:
   `1. Rules (as above)  2. Error lines: https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md
   3. Fixes: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md`
   and `Task: the "WORKFLOW" run in REPO failed. Tell me the fix: a button to press or one change file.`
   If LAST-RED-RUN.md shows an older run than the email (it is written about a minute after the failure), wait a minute.
   If it is still old, empty or missing, send the prompt anyway: free Claude will tell Robert which lines to paste.
+  "404: Not Found" is normal for a repo that has had no failure since 2026-12-03.
 - **A change file was refused:** `Task: this change file was not applied. Note: PASTE .why.txt. Change file: PASTE IT. Write a corrected one.`
   Code: the file the change file names.
 - **A question, no change:** last line becomes `Answer in 5 lines or fewer. No change file.`
@@ -53,12 +55,14 @@ Variants (replace the Task line):
 - **Several apps at once:** one block per repo as in step 5, each with that repo's recipe and code link.
 
 ## Price changes (always more than one repo)
-Line 3 for a price is the text map page, not the pieces: the recipe tells free Claude to use replace-everywhere blocks,
-and the text map lets it check the exact EN and FR wording. Put old and new price in the Task.
+Line 3 for a price: on the two websites, the text map page of that price (exact EN and FR wording); in the toolkit,
+no line 3 (its recipe holds the exact one-line change); in invoicing, the file link
+https://raw.githubusercontent.com/imetrobert/ai-with-robert-invoicing-system/main/src/lib/services.js (4 KB). Put old and new price in the Task.
 - **Business price** (biz.aiwithrobert.com): 3 prompts.
   1. aiwithrobert-biz, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-biz/change-a-price.md ,
      text map https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/pricing.md
-     (or `price1.md` to `price4.md` for one card: Assessment, Workflow Setup, Team Training, Starter Bundle).
+     or one card: `price1.md` = Assessment, `price2.md` = Workflow Setup, `price3.md` = Team Training,
+     `price4.md` = Starter Bundle. Talks, monthly support and extra help are on `pricing.md`.
   2. aiwithrobert-toolkit, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-toolkit/change-a-price-proposal-builder-and-quotes.md
   3. ai-with-robert-invoicing-system, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/change-a-business-price.md
   Order: site first, then toolkit and invoicing (their weekly checks compare against the live site).
@@ -66,6 +70,13 @@ and the text map lets it check the exact EN and FR wording. Put old and new pric
   1. aiwithrobert, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/change-a-price-60-online-65-in-home-275-starter-500-complete.md ,
      text map https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/pricing.md
   2. ai-with-robert-invoicing-system, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/change-a-seniors-price.md
+
+## Planner tasks: which planners?
+There are three planners: Quebec (EN + FR), Ontario (EN), personal (EN). A feature or wording change usually belongs in
+all three. If Robert names one, do that one; if not, ask "Quebec only, or all three?" before writing. All three = three
+blocks (one per repo, same recipe name in each repo's recipe index). The French for a Quebec wording change: look it up in
+https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-retireqc/INDEX.md (by first letter
+of the English) and put old and new French in the Task; if Robert gave no new French, write "suggest the French" instead.
 
 ## After Robert saves the change file (tell him this in one line under the prompt)
 About 1 to 3 minutes later, in that repo's Actions tab, "Apply change file" turns green and the file is in
