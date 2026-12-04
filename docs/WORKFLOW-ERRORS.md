@@ -31,6 +31,7 @@ lines: email "View workflow run" > red job > red step > press and hold the last 
 | Workflow name in the email | What it does | Usual cause | Fix |
 |---|---|---|---|
 | Apply change file | Applies a `changes/*.txt` file, runs the repo's checks, commits | A FIND text did not match the current file, or the repo's checks failed after applying | Nothing was changed. Read `changes/failed/NAME.why.txt` in that repo, then `docs/CHANGE-FILES.md` here; write a corrected change file with FIND copied from the current file (or its `docs/chunks` piece) |
+| Apply change file | (same) | `Could not push after 5 tries` (no `.why.txt`) | Five other commits landed while it ran (rare; it already re-applies once main moves). The change file is still in `changes/`: Re-run the failed run, or re-save the same file under a new name |
 | Chunks for free Claude | Cuts big files into `docs/chunks/` | Push race | Re-run. Harmless: only the pieces are stale until the next push |
 | Clean merged branches | Deletes branches of merged PRs (pressed by hand) | Permission or a branch already gone | Re-run once; harmless if it keeps failing (branches just stay) |
 | Keepalive commit (or Keepalive) | Tiny commit on the 1st and 15th so schedules keep running | Push race or permission | Re-run. If permission: Step 1 "Resource not accessible" row |
