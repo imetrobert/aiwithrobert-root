@@ -4,7 +4,7 @@ name: Save red run lines
 # Add a new workflow's name to this list when you add a workflow.
 on:
   workflow_run:
-    workflows: ["Apply change file", "Weekly Supabase backup", "Build Hub", "Clean merged branches", "Weekly health check", "Keepalive commit (stops GitHub pausing scheduled workflows)", "Restore from a Supabase backup"]
+    workflows: ["Apply change file", "Weekly Supabase backup", "Build Hub", "Clean merged branches", "Weekly health check", "Keepalive commit (stops GitHub pausing scheduled workflows)", "Recipe pages for free Claude", "Restore from a Supabase backup"]
     types: [completed]
 permissions:
   contents: write

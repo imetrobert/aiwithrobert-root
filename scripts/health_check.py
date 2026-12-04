@@ -396,6 +396,37 @@ def check_workflows(today):
     return rows
 
 
+def check_workflow_lists(h=None):
+    """Every workflow is listed in that repo's red-log.yml (else its failures are not saved for free Claude), and no
+    scheduled workflow was switched off by GitHub for inactivity."""
+    if h is None:
+        h = {"Accept": "application/vnd.github+json"}
+        if os.environ.get("GITHUB_TOKEN"):
+            h["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    missing, off = [], []
+    for repo in REPOS:
+        code, body, _ = fetch(f"https://api.github.com/repos/{OWNER}/{repo}/actions/workflows?per_page=100", h, limit=2000000)
+        if code != 200:
+            continue
+        flows = json.loads(body).get("workflows", [])
+        off += [f"{repo}: {w['name']}" for w in flows if w.get("state") == "disabled_inactivity"]
+        c2, red, _ = fetch(f"https://raw.githubusercontent.com/{OWNER}/{repo}/main/.github/workflows/red-log.yml", tries=2, limit=200000)
+        if c2 != 200:
+            missing.append(f"{repo}: no red-log.yml")
+            continue
+        for w in flows:
+            path = w.get("path", "")
+            if not path.startswith(".github/workflows/") or path.endswith(("red-log.yml", "-reusable.yml")):
+                continue  # GitHub's own (Dependabot, Pages) or the red-log robot itself
+            if f'"{w["name"]}"' not in red and w.get("state") == "active":
+                missing.append(f"{repo}: {w['name']}")
+    rows = [(not missing, "Red-run lists (red-log.yml) name every workflow",
+             ("not listed: " + ", ".join(missing[:8]) + ". Add the name to that repo's .github/workflows/red-log.yml (hand edit on GitHub), or its failures are not saved to docs/LAST-RED-RUN.md") if missing else "all listed")]
+    rows.append((not off, "No schedule switched off by GitHub",
+                 ("switched off: " + ", ".join(off[:6]) + ". Open that repo's Actions tab, pick the workflow, tap Enable workflow") if off else "none"))
+    return rows
+
+
 def tls_days_left(host):
     ctx = ssl.create_default_context()
     with socket.create_connection((host, 443), timeout=15) as s:
@@ -492,7 +523,7 @@ def main():
                 ("Content and search visibility", safe("content", check_content, today)),
                 ("Page quality and links", safe("quality", check_page_quality) + safe("links", check_outbound_links) + safe("ai", check_ai_answers, today)),
                 ("Docs for free Claude", safe("docs", check_docs, today)),
-                ("Latest automated runs in every repo", safe("workflows", check_workflows, today)),
+                ("Latest automated runs in every repo", safe("workflows", check_workflows, today) + safe("workflow lists", check_workflow_lists)),
                 ("TLS certificates", safe("tls", check_tls)), ("Domain registration", dom_rows), ("Renewals you track", item_rows)]
     text, failed = render(sections, dom_notes + item_notes)
     print(text)
