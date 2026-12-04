@@ -372,12 +372,14 @@ def check_workflows(today):
     if token:
         h["Authorization"] = "Bearer " + token
     for repo in REPOS:
-        code, body, err = fetch(f"https://api.github.com/repos/{OWNER}/{repo}/actions/runs?per_page=40&status=completed", h, limit=8000000)
+        code, body, err = fetch(f"https://api.github.com/repos/{OWNER}/{repo}/actions/runs?per_page=60", h, limit=8000000)
         if code != 200:
             rows.append((False, repo, f"could not read Actions ({err or code})"))
             continue
         latest = {}
         for run in json.loads(body).get("workflow_runs", []):
+            if run.get("status", "completed") != "completed":  # (the API's status filter can miss newer runs, so filter here)
+                continue
             # only real runs on the main branch count: a red pull request (e.g. a Dependabot update that fails its
             # Build check) or a test run on a side branch is not an outage and must not email you
             if run["name"] == "Weekly health check":     # its own earlier red would keep it red forever; a failed run already emails you
@@ -389,6 +391,14 @@ def check_workflows(today):
         for name, run in latest.items():
             if run["conclusion"] != "failure":
                 continue
+            # the repo-wide list can miss a newer run; ask that one workflow for its newest main run before flagging
+            wf = (run.get("path") or "").split("/")[-1]
+            if wf:
+                c3, b3, _ = fetch(f"https://api.github.com/repos/{OWNER}/{repo}/actions/workflows/{wf}/runs?branch=main&per_page=5", h, limit=2000000)
+                if c3 == 200:
+                    newer = [x for x in json.loads(b3).get("workflow_runs", []) if x.get("status", "completed") == "completed" and not x.get("event", "").startswith("pull_request")]
+                    if newer and newer[0]["conclusion"] != "failure":
+                        continue
             age = (today - dt.datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))).days
             if age <= RUN_MAX_AGE_DAYS:
                 bad.append(f"{name} (failed {age}d ago: {run['html_url']})")
