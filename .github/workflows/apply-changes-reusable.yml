@@ -42,15 +42,30 @@ jobs:
           CHECK: ${{ inputs.check }}
         run: python3 /tmp/apply_changes.py --check "$CHECK"
       - name: Commit
+        env:
+          CHECK: ${{ inputs.check }}
         run: |
           git config user.name "change-file robot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          cp .robot-changed /tmp/robot-changed 2>/dev/null || touch /tmp/robot-changed
-          rm -f .robot-changed
-          git add -A changes $(cat /tmp/robot-changed) 2>/dev/null || git add -A changes
-          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
-          git commit -m "Apply change file(s) [robot]"
-          for i in 1 2 3 4 5; do git push && exit 0; git pull --rebase -q && continue; done
+          stage() {
+            cp .robot-changed /tmp/robot-changed 2>/dev/null || touch /tmp/robot-changed
+            rm -f .robot-changed
+            git add -A changes $(cat /tmp/robot-changed) 2>/dev/null || git add -A changes
+            if git diff --cached --quiet; then return 1; fi
+            git commit -qm "Apply change file(s) [robot]"
+          }
+          stage || { echo "Nothing to commit."; exit 0; }
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase -q && continue
+            # someone changed the same lines meanwhile: start again from the newest main and apply the files again
+            echo "::notice::main changed meanwhile; applying the change files again on the newest version"
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME"
+            ls changes/*.txt >/dev/null 2>&1 || { echo "Change files were already handled."; exit 0; }
+            python3 /tmp/apply_changes.py --check "$CHECK" || touch /tmp/robot-refused
+            stage || { echo "Nothing to commit."; exit 0; }
+          done
           echo "::error::Could not push after 5 tries"; exit 1
       - name: Start the build and deploy workflows
         if: steps.apply.outcome == 'success'
@@ -68,7 +83,7 @@ jobs:
         if: always()
         run: |
           cat "$GITHUB_STEP_SUMMARY" 2>/dev/null | tail -20 || true
-          if [ "${{ steps.apply.outcome }}" != "success" ]; then
+          if [ "${{ steps.apply.outcome }}" != "success" ] || [ -f /tmp/robot-refused ]; then
             echo "::error::A change file was NOT applied. Open the changes/failed folder in the repo: the .why.txt note says what to fix."
             exit 1
           fi
