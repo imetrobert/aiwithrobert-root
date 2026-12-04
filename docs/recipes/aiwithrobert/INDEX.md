@@ -14,3 +14,4 @@ Source: https://raw.githubusercontent.com/imetrobert/aiwithrobert/main/docs/comm
 - Logo / favicons: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/logo-favicons.md
 - After any content change: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/after-any-content-change.md
 - Place names: Montreal leads, Côte Saint-Luc is the home base: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/place-names-montreal-leads-c-te-saint-luc-is-the-home-base.md
+- Fix how a page looks on a phone: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/fix-how-a-page-looks-on-a-phone.md

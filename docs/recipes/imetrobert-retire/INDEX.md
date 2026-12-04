@@ -39,3 +39,4 @@ Source: https://raw.githubusercontent.com/imetrobert/imetrobert-retire/main/docs
 - 22. Back button in the header and Save scenario at the top of the results: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/back-button-in-the-header-and-save-scenario-at-the-top-of-th.md
 - 23. Results cards fold; health and care credit worked out from Step 2: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/results-cards-fold-health-and-care-credit-worked-out-from-st.md
 - Yearly figures to refresh (December to January): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/yearly-figures-to-refresh-december-to-january.md
+- A number in the results looks wrong (calculation bug): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/a-number-in-the-results-looks-wrong-calculation-bug.md

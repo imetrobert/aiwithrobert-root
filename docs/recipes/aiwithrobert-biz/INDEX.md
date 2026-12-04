@@ -17,3 +17,4 @@ Source: https://raw.githubusercontent.com/imetrobert/aiwithrobert-biz/main/docs/
 - Change the Law 25 one-page overview (PDFs): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-biz/change-the-law-25-one-page-overview-pdfs.md
 - After any content change: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-biz/after-any-content-change.md
 - Place names: Montréal leads, Côte Saint-Luc is the home base: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-biz/place-names-montr-al-leads-c-te-saint-luc-is-the-home-base.md
+- Fix how a page looks on a phone: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-biz/fix-how-a-page-looks-on-a-phone.md
