@@ -161,8 +161,8 @@ Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/
   FR: Âges de début
 - EN: Start OAS at age (65–70)
   FR: Commencer la PSV à l’âge de (65–70)
-- EN: Start QPP at age (60–70)
-  FR: Commencer la RRQ à l’âge de (60–70)
+- EN: Start QPP at age (60–72)
+  FR: Commencer la RRQ à l’âge de (60–72)
 - EN: Starting At Your Age:
   FR: À partir de votre âge de :
 - EN: Starts at age
