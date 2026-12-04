@@ -1,7 +1,7 @@
 # START HERE: running all the AI with Robert / imetrobert apps on the free Claude plan
 
 **Single source of truth for Claude (any plan): this file, `docs/START-HERE.md` in `imetrobert/aiwithrobert-root`.** Read it first,
-then only the one doc it points to for the task. Last reviewed: 2026-12-02 (the weekly health check goes red after 150 days; re-read this page, fix anything stale, then change the date. `docs/EMAIL-SETUP.md` carries its own "Last reviewed" date and goes red the same way: check addresses, repo names and counts against reality, then update both dates. The red row reads "START-HERE last reviewed N days ago" under "Docs for free Claude".). Claude's memory is a backup copy of the same facts: if memory and a repo file
+then only the one doc it points to for the task. Last reviewed: 2026-12-03 (the weekly health check goes red after 150 days; re-read this page, fix anything stale, then change the date. `docs/EMAIL-SETUP.md` carries its own "Last reviewed" date and goes red the same way: check addresses, repo names and counts against reality, then update both dates. The red row reads "START-HERE last reviewed N days ago" under "Docs for free Claude".). Claude's memory is a backup copy of the same facts: if memory and a repo file
 disagree, the repo file wins.
 
 **Fast route (use this first, it reads ~6 KB instead of this whole page):** the prompt Robert pastes normally names three
@@ -116,7 +116,7 @@ agent rules and known quirks. Open it for any "I can't send / didn't receive / l
 - **Works on an iPhone only**: edits through GitHub's web pages and Safari. Give phone-friendly steps; never ask him to use a terminal or a desktop.
 - **Analytics**: one shared Google Analytics property (539541576) for the Seniors and Business sites, split by the "Site" dimension; link: https://analytics.google.com/analytics/web/#/p539541576/reports/intelligenthome. His Looker Studio report "Website results" sits in his Google account (https://lookerstudio.google.com/); its link is pasted into the toolkit's Website analytics screen, kept per device in the browser, so a new phone shows empty boxes until he pastes it again. If the link is lost, he re-copies it from Looker Studio (Share, Copy link).
 - **Own-visit opt-out**: opening any of his sites once with `?countme=1` stops counting that device in the toolkit counters and Google Analytics; `?countme=0` counts again. His Home Screen shortcuts carry it.
-- **Agents he uses**: Muse (his email and day-to-day agent; any @aiwithrobert.com mail is business mail and it gives a paste-ready draft; it only needs his GitHub sign-in for on-request code changes, nothing scheduled depends on it) and Instinct (keeps his list of prompts to give free Claude). Both are his; free Claude cannot reach them.
+- **Agents he uses**: Muse (his email and day-to-day agent; any @aiwithrobert.com mail is business mail and it gives a paste-ready draft; it only needs his GitHub sign-in for on-request code changes, nothing scheduled depends on it) and Instinct (writes each free Claude prompt from `docs/PROMPT-BUILDER.md`; if it is unavailable, see "Prompts by hand"). Both are his; free Claude cannot reach them.
 - **GitHub upkeep needs no sign-in**: `keepalive-commit.yml` (1st and 15th) stops GitHub pausing scheduled jobs; the blog uses `keepalive.yml`.
 - **Free-tier rules**: free tools only, no paid services. Quota note: the blog's free Gemini allowance is about four full runs a day.
 - **Public channels**: YouTube channel and intro videos are listed in `docs/APPS.md`. YouTube cannot be edited by Claude; he does that in YouTube Studio.
@@ -124,46 +124,29 @@ agent rules and known quirks. Open it for any "I can't send / didn't receive / l
 ## Keys and secrets
 `docs/KEYS.md` lists every key and secret, what breaks when one dies and the link to replace it.
 
-## Prompts to paste (replace the capitals)
-Add the start link to every prompt (free Claude cannot open a repo by name): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/START-HERE.md . Other files: use their link from `docs/LINKS.md`.
-
-**Something is broken**
-> Repo imetrobert/REPO. Read only CLAUDE.md and FILE. This error appeared: ERROR TEXT. Find the cause and give me the fix as ONE change file
-> (docs/CHANGE-FILES.md) and the name to give it in changes/. Do not read other files unless you must, and say which.
-
-**A health check turned red**
-> Open the failing run of "Weekly health check" in imetrobert/aiwithrobert-root (link in the email). Read docs/START-HERE.md and
-> the line marked FAIL. Tell me what is wrong and the fix. Ask before touching any other repo.
-
-**Change wording or a price** (SENIORS prices live in the Seniors site `index.html`, `js/i18n.js`, `js/language.js`, `llms.txt`, `scripts/articles_data.py` AND the invoicing app `src/lib/services.js` (starter-package, complete-package); derived text such as "save $25" and "$55/hr" must be recomputed. A BUSINESS price lives in FIVE places: the Business site `index.html` + `js/i18n.js` + `llms.txt`, the toolkit
-`FX_PRICE`, and the invoicing app `src/lib/services.js` BUSINESS_SERVICES; the repos' own weekly checks flag any mismatch)
-> I want to change PRICE/WORDING from X to Y. Read CLAUDE.md and docs/common-edits.md in REPO and find every place to
-> change. Then give me ONE change file (docs/CHANGE-FILES.md) that changes all of them, and the name to give it in changes/.
-
-**The blog review page or a monthly run failed**
-> Repo imetrobert/imetrobert.github.io. Read docs/DIAGNOSE.md. The run log says: PASTE THE ONE LINE FROM THE HEALTH PAGE.
-
-**Add a small feature or fix to a retirement planner** (Quebec, Ontario or Personal; each is one `index.html` plus a small `account.js`)
-> Repo imetrobert/REPO (aiwithrobert-retireqc, aiwithrobert-retireon or imetrobert-retire). Read only CLAUDE.md and
-> docs/common-edits.md (recipe 9; for the yearly tax update use recipe 1 and docs/JANUARY-CHECKLIST.md instead). I want: WHAT I SEE AND WHERE. Use grep or docs/code-map.md, never read index.html whole. Give me
-> the fix as ONE change file (docs/CHANGE-FILES.md), FIND text copied from the current file. Quebec: include the French text. Keep index.html free of
-> network calls. After I commit it to changes/, the Apply change file run tells me if something broke.
-
-**Planner sign-in, welcome banner or saved plans** (all in `account.js`, recipe 10 in each planner repo): same prompt, but read
-the "Two files, two jobs" section of CLAUDE.md first. The Quebec and Ontario copies of account.js should stay in step.
-
-**An email problem** (cannot send, did not arrive, spam folder)
-> Repo imetrobert/aiwithrobert-root. Read only docs/EMAIL-SETUP.md. The problem: DESCRIBE IT, WITH THE ADDRESS AND THE APP I USED.
-> Tell me the most likely cause and the one setting to check first (Brevo, Gmail send-as, Apple Mail or the registrar).
-
-**Restore data**: follow `docs/BACKUP-RESTORE.md` (no computer needed).
-
-**Someone new needs access**: access.imetrobert.com > invite. If the invite email shows a wrong app link, the app list is in
-`Supabase-platform-` (docs/index.html, docs/invite.html) and the invite function (migration/invite_user.sql, run by hand).
-A person who never accepted can be sent a fresh invitation from their card ("Resend invitation"); the app list also lives in migration/resend_invite.sql (four copies in all; see COMMON-EDITS.md in that repo). If it says Supabase's email limit was reached, that is Supabase's hourly auth-email cap (nothing was sent): wait an hour and try one person; recipe in the same file.
+## Prompts by hand (only if Instinct is unavailable)
+Instinct normally writes the prompt from `docs/PROMPT-BUILDER.md`. Without it, Robert opens that page himself
+(https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/PROMPT-BUILDER.md) and fills the same template:
+```
+Read only these links, in this order:
+1. Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md
+2. Recipe: ONE RECIPE LINK from https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/INDEX.md (or the repo's CLAUDE.md link from docs/LINKS.md)
+3. Code or text map: the repo's docs/chunks/INDEX.md link, or a wording page from https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/INDEX.md (skip if none)
+Task: ONE SENTENCE WITH REAL VALUES.
+Answer with one change file for imetrobert/REPO and the name to save it under in changes/.
+```
+Shortest fallback when picking links is too much: line 1 as above, line 2 = this page
+(https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/START-HERE.md), then the Task. Free Claude finds the recipe from the task router below (it reads more, so it is slower).
+Special cases (same template, these links on lines 2 and 3):
+- **Something red** (any GitHub problem email): `https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md` and https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md
+- **Blog run or review page**: `https://raw.githubusercontent.com/imetrobert/imetrobert.github.io/main/docs/DIAGNOSE.md`, plus the one line from the health page in the Task
+- **Email problem**: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/EMAIL-SETUP.md (Task: the problem, the address and the app used)
+- **Restore data**: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/BACKUP-RESTORE.md
+- **Someone new needs access**: access.imetrobert.com > invite (no prompt needed). Wrong app link in the invite or the Supabase email cap: `https://raw.githubusercontent.com/imetrobert/Supabase-platform-/main/COMMON-EDITS.md`
+- **Planner**: the planner repo's recipe page; Quebec French from https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-retireqc/INDEX.md
 
 ## What free Claude cannot do (say so quickly instead of trying)
-- It may not remember earlier chats: always open with the START-HERE opener and name the repo, the one file and the error. The opener is: "Read docs/START-HERE.md in imetrobert/aiwithrobert-root first (link: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/START-HERE.md). Then read FILE in imetrobert/REPO. Then TASK. Do not read anything else." (Capitals are what Robert fills in.)
+- It may not remember earlier chats: every prompt starts with the rules link (https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md) and names the repo, the recipe and the task (see "Prompts by hand").
 - It cannot run code or tests; the repo's own CI does ("Checks" or "Build Assets" in Actions). Commit, wait 2-3 minutes, read the run.
 - It can open only web links (see "How to open a file"); it cannot open repo names, Actions logs or anything behind a sign-in. Paste the one section or the failing log lines.
 - It cannot log in anywhere for you: Supabase, Brevo, EmailJS, the registrar, GitHub tokens, YouTube Studio and Search Console are yours to click. KEYS.md has the links.

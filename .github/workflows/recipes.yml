@@ -1,10 +1,10 @@
 name: Recipe pages for free Claude
 # Splits every repo's recipe file (docs/common-edits.md) into one small page per recipe under docs/recipes/, and
 # writes the wording maps of the Seniors and Business sites under docs/text/. Free Claude reads one page instead of
-# a 20-45 KB file. Runs daily, by hand, and when the splitter changes. Never edit docs/recipes or docs/text by hand.
+# a 20-45 KB file. Runs hourly, by hand, and when the splitter changes. Never edit docs/recipes or docs/text by hand.
 on:
   schedule:
-    - cron: '17 6 * * *'
+    - cron: '17 * * * *'
   push:
     branches: [ main ]
     paths: [ 'scripts/split_recipes.py' ]

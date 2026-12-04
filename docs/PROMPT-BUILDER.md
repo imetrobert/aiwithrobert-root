@@ -1,6 +1,6 @@
 # Prompt builder (for Instinct): turn Robert's task into a free Claude prompt
 
-Version: 2026-12-03 #6 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
+Version: 2026-12-03 #7 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
 version is lower than Robert says, open the link again with `?r=` and any number added (for example `PROMPT-BUILDER.md?r=7`).
 The same trick works for every raw link in a prompt you write right after a change.
 
@@ -90,6 +90,11 @@ Lookup pages: one per first letter of the English (accented letters like É have
 digit, quote or symbol is on `0-9.md`. No page for a letter, or the text is not on its page: it is built from a pattern
 (numbers, ages) and not in the table; then write "find the French in the code" in the Task and add line 3:
 https://raw.githubusercontent.com/imetrobert/aiwithrobert-retireqc/main/docs/chunks/INDEX.md
+
+## Pages without a date
+Recipe pages, wording maps and their indexes are rebuilt from the repos every hour, so they carry no date. Right after a
+change to a repo's wording or recipes, wait an hour (a stale FIND is refused by the robot, so nothing breaks), or add
+`?r=` and a number to the link once the hour has passed.
 
 ## After Robert saves the change file (tell him this in one line under the prompt)
 About 1 to 3 minutes later (2 to 4 for a planner: the robot runs every test first, so a change that also renames text in
