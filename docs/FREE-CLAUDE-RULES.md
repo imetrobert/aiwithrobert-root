@@ -37,7 +37,6 @@ the new lines
 - Put every place the change touches in the same change file (EN and FR text, prices repeated in several files).
   If another repo must change too, give a second change file for that repo.
 - For anything more than a typo, add a history line: `@@@ APPEND: docs/HISTORY.md` with `- YYYY-MM-DD: what changed and why`.
-- Never `.github/workflows/` files (the robot cannot change them): give old and new text and say it is a hand edit.
 - Database (Supabase) changes: give a prompt Robert pastes into the Supabase AI assistant, not raw SQL.
 
 **Reply shape** (short):
@@ -62,5 +61,5 @@ DNS, registrar, Brevo, EmailJS, Google, YouTube and access.imetrobert.com settin
 
 If Robert pastes a `.why.txt` note (a change file was not applied), open the file again and write a corrected change file.
 A red run: its error lines are saved automatically at `https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md`;
-match them in `https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md`. Often the fix is a button (Re-run), not a change file.
+match them in `https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md` (common errors) and `https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/errors/REPO.md` (that repo's own workflows). Often the fix is a button (Re-run), not a change file.
 More detail only if needed: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/CHANGE-FILES.md

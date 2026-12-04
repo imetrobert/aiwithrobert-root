@@ -135,10 +135,11 @@ Read only these links, in this order:
 Task: ONE SENTENCE WITH REAL VALUES.
 Answer with one change file for imetrobert/REPO and the name to save it under in changes/.
 ```
-Shortest fallback when picking links is too much: line 1 as above, line 2 = this page
-(https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/START-HERE.md), then the Task. Free Claude finds the recipe from the task router below (it reads more, so it is slower).
+Shortest fallback when picking links is too much: line 1 as above, line 2 = the recipe list
+(https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/INDEX.md, 3 KB), then the Task: free Claude picks the recipe itself. Use this page as line 2 only when no
+recipe fits (it is 24 KB).
 Special cases (same template, these links on lines 2 and 3):
-- **Something red** (any GitHub problem email): `https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md` and https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md
+- **Something red** (any GitHub problem email): `https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md` and https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md and https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/errors/REPO.md (REPO in lower case)
 - **Blog run or review page**: `https://raw.githubusercontent.com/imetrobert/imetrobert.github.io/main/docs/DIAGNOSE.md`, plus the one line from the health page in the Task
 - **Email problem**: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/EMAIL-SETUP.md (Task: the problem, the address and the app used)
 - **Restore data**: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/BACKUP-RESTORE.md

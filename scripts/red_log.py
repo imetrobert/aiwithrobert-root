@@ -14,7 +14,7 @@ def main():
     jobs = json.loads(gh(f'repos/{repo}/actions/runs/{run_id}/jobs?per_page=100') or '{}').get('jobs', [])
     out = [f'# Last red run in {repo}', '',
            'Written automatically when a workflow fails (shared robot: aiwithrobert-root scripts/red_log.py).',
-           'Free Claude: find the workflow in docs/WORKFLOW-ERRORS.md (aiwithrobert-root), match the error lines below, and answer',
+           'Free Claude: match the error lines below in https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md (common errors) and docs/errors/<this repo, lower case>.md there, then answer',
            'with ONE change file or the button to press. If the run below is older than the email Robert got, ask him to paste the lines.', '',
            f'- Workflow: {run.get("name", "?")} ({run.get("path", "?").split("/")[-1]})',
            f'- When: {run.get("created_at", "?")}  (written {datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d %H:%M} UTC)',

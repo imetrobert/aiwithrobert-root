@@ -20,6 +20,7 @@ Error lines of the last red run in a repo: raw link of `docs/LAST-RED-RUN.md` in
 - docs/STATE.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/STATE.md
 - docs/CHANGE-FILES.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/CHANGE-FILES.md
 - docs/WORKFLOW-ERRORS.md (every "Run failed" email, every repo): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md
+- docs/errors/ (one page per repo for its own workflows): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/errors/aiwithrobert-biz.md (same pattern for every repo, name in lower case)
 - ops/expiries.json: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/ops/expiries.json
 - docs/APPS.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/APPS.md
 - docs/SEO-AIO-GEO.md: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/SEO-AIO-GEO.md

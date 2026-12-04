@@ -1,6 +1,6 @@
 # Prompt builder (for Instinct): turn Robert's task into a free Claude prompt
 
-Version: 2026-12-03 #7 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
+Version: 2026-12-03 #8 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
 version is lower than Robert says, open the link again with `?r=` and any number added (for example `PROMPT-BUILDER.md?r=7`).
 The same trick works for every raw link in a prompt you write right after a change.
 
@@ -48,7 +48,9 @@ Variants (replace the Task line):
   request): same red-run prompt, REPO from the subject, WORKFLOW = the workflow the email names (for a pull request,
   write "the check on pull request #N"). WORKFLOW-ERRORS step 1 has a row for each. Use these links instead of recipe and code:
   `1. Rules (as above)  2. Error lines: https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md
-  3. Fixes: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md`
+  3. Fixes: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md
+  4. This repo's fixes: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/errors/REPO.md`
+  (REPO in lower case, e.g. errors/ai-with-robert-invoicing-system.md)
   and `Task: the "WORKFLOW" run in REPO failed. Tell me the fix: a button to press or one change file.`
   If LAST-RED-RUN.md shows an older run than the email (it is written about a minute after the failure), wait a minute.
   If it is still old, empty or missing, send the prompt anyway: free Claude will tell Robert which lines to paste.
@@ -66,8 +68,9 @@ https://raw.githubusercontent.com/imetrobert/ai-with-robert-invoicing-system/mai
 - **Business price** (biz.aiwithrobert.com): 3 prompts.
   1. aiwithrobert-biz, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-biz/change-a-price.md ,
      text map https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/pricing.md
-     or one card: `price1.md` = Assessment, `price2.md` = Workflow Setup, `price3.md` = Team Training,
-     `price4.md` = Starter Bundle. Talks, monthly support and extra help are on `pricing.md`.
+     use the card page, not pricing.md, for the four main prices (pricing.md does not hold their amounts):
+     `price1.md` = Assessment, `price2.md` = Workflow Setup, `price3.md` = Team Training, `price4.md` = Starter Bundle.
+     Talks, monthly support and extra help are on `pricing.md`.
   2. aiwithrobert-toolkit, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-toolkit/change-a-price-proposal-builder-and-quotes.md
   3. ai-with-robert-invoicing-system, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/change-a-business-price.md
   Order: site first, then toolkit and invoicing (their weekly checks compare against the live site).
