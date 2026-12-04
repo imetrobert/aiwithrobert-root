@@ -1,6 +1,6 @@
 # Prompt builder (for Instinct): turn Robert's task into a free Claude prompt
 
-Version: 2026-12-03 #8 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
+Version: 2026-12-03 #9 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
 version is lower than Robert says, open the link again with `?r=` and any number added (for example `PROMPT-BUILDER.md?r=7`).
 The same trick works for every raw link in a prompt you write right after a change.
 
@@ -60,6 +60,30 @@ Variants (replace the Task line):
 - **A question, no change:** last line becomes `Answer in 5 lines or fewer. No change file.`
 - **Database (Supabase):** add `Give me a prompt for the Supabase AI assistant, not SQL.`
 - **Several apps at once:** one block per repo as in step 5, each with that repo's recipe and code link.
+- **Something looks broken, no error email** ("the form does nothing", "the page looks wrong"): first ask Robert for
+  exactly one message: which site and page, what he sees (or a screenshot), and any error text. Then:
+  line 2 = the repo's CLAUDE.md (https://raw.githubusercontent.com/imetrobert/REPO/main/CLAUDE.md), line 3 = the repo's
+  `docs/if-something-breaks.md` link (or skip), and `Task: on PAGE, WHAT HE SEES. Find the cause. If you cannot see it, name
+  the ONE link you need and stop. Then give a fix as one change file, or the button to press.`
+- **Looks wrong on a phone** (Seniors or Business site): recipe "Fix how a page looks on a phone" of that site; planners:
+  their recipe "Mobile layout or colours". Put the page address, the phone and what is wrong in the Task.
+- **A planner number looks wrong:** recipe "A number in the results looks wrong (calculation bug)" of that planner, line 3
+  = its pieces index (`https://raw.githubusercontent.com/imetrobert/REPO/main/docs/chunks/INDEX.md`). First ask Robert for
+  the inputs, the number shown, where, and the number he expected.
+- **An app or email shows a key, token, `401`, `403` or "expired":** line 2 = https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/KEYS.md, no line 3, Task: the app and the
+  exact message. The answer is a hand step (renew the key at the link, paste it in the named secret).
+
+## Special pages (use as line 2 instead of a recipe; no line 3)
+| Robert's problem | Line 2 |
+|---|---|
+| Domain, DNS, "not secure"/certificate warning, site not found, a redirect | https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/DOMAINS.md (usually a hand step) |
+| Email not sent, not received, spam | https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/EMAIL-SETUP.md |
+| Restore lost data | https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/BACKUP-RESTORE.md |
+| Search Console, Google/Bing, SEO, AI answers | https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/SEO-AIO-GEO.md |
+| Blog run or review page failed | https://raw.githubusercontent.com/imetrobert/imetrobert.github.io/main/docs/DIAGNOSE.md |
+| Keys, tokens, renewals | https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/KEYS.md |
+| Undo a change that went wrong | https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/UNDO-AND-KNOWN-ISSUES.md |
+| A brand-new kind of page or feature (no recipe) | the repo's CLAUDE.md; Task ends "Propose the smallest way first, in 5 lines; no change file yet." |
 
 ## Price changes (always more than one repo)
 Line 3 for a price: on the two websites, the text map page of that price (exact EN and FR wording); in the toolkit,

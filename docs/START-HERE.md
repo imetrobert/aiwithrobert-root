@@ -141,6 +141,7 @@ recipe fits (it is 24 KB).
 Special cases (same template, these links on lines 2 and 3):
 - **Something red** (any GitHub problem email): `https://raw.githubusercontent.com/imetrobert/REPO/main/docs/LAST-RED-RUN.md` and https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md and https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/errors/REPO.md (REPO in lower case)
 - **Blog run or review page**: `https://raw.githubusercontent.com/imetrobert/imetrobert.github.io/main/docs/DIAGNOSE.md`, plus the one line from the health page in the Task
+- **Domain, DNS, certificate or redirect**: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/DOMAINS.md
 - **Email problem**: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/EMAIL-SETUP.md (Task: the problem, the address and the app used)
 - **Restore data**: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/BACKUP-RESTORE.md
 - **Someone new needs access**: access.imetrobert.com > invite (no prompt needed). Wrong app link in the invite or the Supabase email cap: `https://raw.githubusercontent.com/imetrobert/Supabase-platform-/main/COMMON-EDITS.md`
