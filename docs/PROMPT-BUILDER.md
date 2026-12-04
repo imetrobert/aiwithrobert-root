@@ -1,6 +1,6 @@
 # Prompt builder (for Instinct): turn Robert's task into a free Claude prompt
 
-Version: 2026-12-03 #10 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
+Version: 2026-12-04 #11 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
 version is lower than Robert says, open the link again with `?r=` and any number added (for example `PROMPT-BUILDER.md?r=7`).
 The same trick works for every raw link in a prompt you write right after a change.
 
@@ -124,8 +124,8 @@ change to a repo's wording or recipes, wait an hour (a stale FIND is refused by 
 `?r=` and a number to the link once the hour has passed.
 
 ## After Robert saves the change file (tell him this in one line under the prompt)
-About 1 to 3 minutes later (2 to 4 for a planner: the robot runs every test first, so a change that also renames text in
-tests or guides is checked too), in that repo's Actions tab, "Apply change file" turns green and the file is in
+About 1 to 5 minutes later (the robot runs that repo's tests first: about 1 minute for the websites and the hub,
+3 to 5 for the planners, the marketplace and the access page), in that repo's Actions tab, "Apply change file" turns green and the file is in
 `changes/applied/`; the site shows the change a few minutes later (force-reload). Red, or the file is in `changes/failed/`:
 nothing changed; use the "A change file was refused" variant with the `.why.txt` note (or the red-run variant).
 - **Not sure which app or recipe:** use the long route:

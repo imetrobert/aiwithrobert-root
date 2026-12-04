@@ -39,6 +39,8 @@ the new text that takes its place
 - **Small file (under about 30 KB) or a new file:** give the whole file instead:
   `@@@ NEW FILE: path` + the complete content + `@@@ END` (replaces the file if it exists).
 - **Add a line at the end** (for example `docs/HISTORY.md`): `@@@ APPEND: path` + the lines + `@@@ END`.
+- **If main changes while the robot runs** (another change file, a bot commit): it starts again on the newest version
+  and applies the files once more, so nothing is lost; only five clashes in a row stop it.
 - **Same text in many places** (a price, a button label, a name): `@@@ REPLACE ALL IN: file1, file2, folder/*.py`, then
   `@@@ FIND` + the exact old text + `@@@ REPLACE` + the new text + `@@@ END`. Replaces every whole match (`65` does
   not touch `165` or `6.5`), lists the count per file in the run summary, and refuses if nothing matched. Files
