@@ -3,7 +3,7 @@
 them from a raw link and Robert never has to copy logs on his phone. Run by the shared workflow
 .github/workflows/red-log-reusable.yml (each repo calls it when one of its workflows fails).
 Usage: red_log.py RUN_ID   (needs GH_TOKEN and GITHUB_REPOSITORY; uses the gh command)."""
-import json, os, re, subprocess, sys, datetime
+import json, os, re, subprocess, sys, datetime, time
 
 def gh(*args):
     return subprocess.run(['gh', 'api', *args], capture_output=True, text=True).stdout
@@ -25,7 +25,12 @@ def main():
             continue
         steps = [s['name'] for s in job.get('steps', []) if s.get('conclusion') == 'failure']
         out.append(f'## Job "{job["name"]}" failed at step: {", ".join(steps) or "?"}')
-        log = gh(f'repos/{repo}/actions/jobs/{job["id"]}/logs')
+        log = ''
+        for _ in range(8):  # logs can take a little while to be ready right after the run ends
+            log = gh(f'repos/{repo}/actions/jobs/{job["id"]}/logs')
+            if 'Process completed' in log or 'Error' in log:
+                break
+            time.sleep(15)
         lines = []
         for l in log.splitlines():
             l = re.sub(r'^\d{4}-\d\d-\d\dT[\d:.]+Z ?', '', l)
@@ -43,6 +48,10 @@ def main():
         msgs = [x.get('message', '').strip() for x in ann if x.get('annotation_level') == 'failure' and x.get('message')]
         if msgs:  # GitHub's own error summary for the job: the most reliable lines
             out += ['Errors reported by GitHub:', '```', *dict.fromkeys(m[:500] for m in msgs), '```']
+        flagged = [l for l in lines if re.search(r'\bFAIL\b|\*\*FAIL|Error:|error:|ERROR|Traceback|AssertionError|not found', l)
+                   and 'Process completed with exit code' not in l]
+        if flagged:
+            out += ['Lines that mention a failure or error:', '```', *dict.fromkeys(l[:300] for l in flagged[:25]), '```']
         out += ['Output before the error:', '```', *(l[:300] for l in picked[:-1]), '```', '']
     if (run.get('path') or '').endswith('apply-changes.yml'):
         import glob
