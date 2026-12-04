@@ -324,6 +324,17 @@ def check_docs(today, root=None):
     if unread:
         detail += f" (could not read: {', '.join(unread)})"
     rows.append((not big, "Repo CLAUDE.md maps stay small", detail))
+    # pages free Claude reads whole must stay under the ~30 KB a fetch can carry
+    heavy = []
+    for u in ("https://raw.githubusercontent.com/imetrobert/imetrobert.github.io/main/docs/DIAGNOSE.md",
+              "https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/START-HERE.md",
+              "https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md",
+              "https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md"):
+        code, body = fetch(u, tries=2, limit=60000)[:2]
+        if code == 200 and len((body or "").encode("utf-8")) > 28000:
+            heavy.append(f"{u.split('/')[4]} {u.split('/main/')[-1]} {len(body.encode('utf-8'))}")
+    rows.append((not heavy, "Pages free Claude reads whole stay under 28 KB",
+                 ("too big: " + ", ".join(heavy) + ". Split the page (by section) so a free Claude fetch is not cut off") if heavy else "all under 28 KB"))
     # every direct link free Claude is told to open must still work (a renamed file would otherwise fail silently)
     urls = sorted(set(re.findall(r"https://raw\.githubusercontent\.com/[^\s)]+", read("LINKS") or "")))
     dead = [u.split("/main/")[-1] + " (" + u.split("/")[4] + ")" for u in urls if fetch(u, tries=2, limit=2000)[0] != 200]
