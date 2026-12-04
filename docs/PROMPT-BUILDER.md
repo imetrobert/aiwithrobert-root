@@ -1,6 +1,6 @@
 # Prompt builder (for Instinct): turn Robert's task into a free Claude prompt
 
-Version: 2026-12-03 #9 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
+Version: 2026-12-03 #10 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
 version is lower than Robert says, open the link again with `?r=` and any number added (for example `PROMPT-BUILDER.md?r=7`).
 The same trick works for every raw link in a prompt you write right after a change.
 
@@ -63,7 +63,7 @@ Variants (replace the Task line):
 - **Something looks broken, no error email** ("the form does nothing", "the page looks wrong"): first ask Robert for
   exactly one message: which site and page, what he sees (or a screenshot), and any error text. Then:
   line 2 = the repo's CLAUDE.md (https://raw.githubusercontent.com/imetrobert/REPO/main/CLAUDE.md), line 3 = the repo's
-  `docs/if-something-breaks.md` link (or skip), and `Task: on PAGE, WHAT HE SEES. Find the cause. If you cannot see it, name
+  `docs/if-something-breaks.md` link (blog repo imetrobert.github.io: its `docs/DIAGNOSE.md` instead; otherwise skip if none), and `Task: on PAGE, WHAT HE SEES. Find the cause. If you cannot see it, name
   the ONE link you need and stop. Then give a fix as one change file, or the button to press.`
 - **Looks wrong on a phone** (Seniors or Business site): recipe "Fix how a page looks on a phone" of that site; planners:
   their recipe "Mobile layout or colours". Put the page address, the phone and what is wrong in the Task.
