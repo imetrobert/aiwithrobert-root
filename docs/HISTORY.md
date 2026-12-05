@@ -43,3 +43,4 @@ Every repo has `docs/HISTORY.md` (decisions and why). Raw link pattern: https://
   - START-HERE no longer repeats the Seniors prices (they live on the Seniors CLAUDE.md "Prices:" line, which the price recipe now updates too). expiries.json: the Gmail send-as item is now a 2-minute check on 2027-01-05 (Apple Mail with Brevo was already set up).
   - Error pages: planner "Tax rules draft" row describes the new messages; blog page covers the games and book-counter workflows.
   - 2026-12-05: "Clean merged branches" now also runs by itself every Sunday (same file in every repo) and never deletes restore/* branches; before, it only ran when tapped, so about 30 merged branches had piled up across the repos.
+- 2026-12-05 (later): JANUARY-CHECKLIST step 7 explains the tax draft's "Not changed by this draft" list and what a red 429 run means.
