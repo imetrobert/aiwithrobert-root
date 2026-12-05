@@ -6,7 +6,33 @@ Usage: red_log.py RUN_ID   (needs GH_TOKEN and GITHUB_REPOSITORY; uses the gh co
 import json, os, re, subprocess, sys, datetime, time
 
 def gh(*args):
-    return subprocess.run(['gh', 'api', *args], capture_output=True, text=True).stdout
+    r = subprocess.run(['gh', 'api', *args], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ''
+
+def usable(log):
+    return 'Process completed' in log or '##[error]' in log
+
+
+def job_log(repo, run_id, job):
+    """The job's log text. Tries the job log endpoint, then the run's failed-step log (gh run view --log-failed),
+    a few times because logs can take a minute to be ready. Prints what it got to the Actions log (not to the page)
+    so a problem here is visible in the run."""
+    log = ''
+    for attempt in range(6):
+        log = gh(f'repos/{repo}/actions/jobs/{job["id"]}/logs')
+        if usable(log):
+            print(f'[red_log] job log: {len(log)} chars (try {attempt + 1})', file=sys.stderr)
+            return log
+        r = subprocess.run(['gh', 'run', 'view', str(run_id), '-R', repo, '--log-failed'], capture_output=True, text=True)
+        alt = '\n'.join(l.split('\t', 2)[-1] for l in r.stdout.splitlines() if l.split('\t', 1)[0] == job['name'] or '\t' not in l)
+        if usable(alt):
+            print(f'[red_log] run log (--log-failed): {len(alt)} chars (try {attempt + 1})', file=sys.stderr)
+            return alt
+        print(f'[red_log] no log yet (try {attempt + 1}): job endpoint {len(log)} chars {log[:150]!r}; '
+              f'--log-failed {len(r.stdout)} chars, error {r.stderr.strip()[:150]!r}', file=sys.stderr)
+        time.sleep(20)
+    return log
+
 
 def newest_notes(k=2):
     """The robot notes added most recently. File times are useless after a fresh checkout (all equal), so ask git
@@ -35,12 +61,7 @@ def main():
             continue
         steps = [s['name'] for s in job.get('steps', []) if s.get('conclusion') == 'failure']
         out.append(f'## Job "{job["name"]}" failed at step: {", ".join(steps) or "?"}')
-        log = ''
-        for _ in range(8):  # logs can take a little while to be ready right after the run ends
-            log = gh(f'repos/{repo}/actions/jobs/{job["id"]}/logs')
-            if 'Process completed' in log or 'Error' in log:
-                break
-            time.sleep(15)
+        log = job_log(repo, run_id, job)
         lines = []
         for l in log.splitlines():
             l = re.sub(r'^\d{4}-\d\d-\d\dT[\d:.]+Z ?', '', l)
