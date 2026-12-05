@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 20   # red_log.py asks git which robot notes were added last
       - name: Write docs/LAST-RED-RUN.md
         env:
           GH_TOKEN: ${{ github.token }}

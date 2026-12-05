@@ -1,6 +1,6 @@
 # Prompt builder (for Instinct): turn Robert's task into a free Claude prompt
 
-Version: 2026-12-04 #11 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
+Version: 2026-12-05 #12 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
 version is lower than Robert says, open the link again with `?r=` and any number added (for example `PROMPT-BUILDER.md?r=7`).
 The same trick works for every raw link in a prompt you write right after a change.
 
@@ -86,7 +86,7 @@ Variants (replace the Task line):
 | A brand-new kind of page or feature (no recipe) | the repo's CLAUDE.md; Task ends "Propose the smallest way first, in 5 lines; no change file yet." |
 
 ## Price changes (always more than one repo)
-Line 3 for a price: on the two websites, the text map page of that price (exact EN and FR wording); in the toolkit,
+Line 3 for a price: on the Business site, the text map page of that price (exact EN and FR wording); Seniors site and toolkit,
 no line 3 (its recipe holds the exact one-line change); in invoicing, the file link
 https://raw.githubusercontent.com/imetrobert/ai-with-robert-invoicing-system/main/src/lib/services.js (4 KB). Put old and new price in the Task.
 - **Business price** (biz.aiwithrobert.com): 3 prompts.
@@ -99,8 +99,8 @@ https://raw.githubusercontent.com/imetrobert/ai-with-robert-invoicing-system/mai
   3. ai-with-robert-invoicing-system, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/change-a-business-price.md
   Order: site first, then toolkit and invoicing (their weekly checks compare against the live site).
 - **Seniors price** (seniors.aiwithrobert.com): 2 prompts.
-  1. aiwithrobert, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/change-a-price-60-online-65-in-home-275-starter-500-complete.md ,
-     text map https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/pricing.md
+  1. aiwithrobert, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/change-a-price.md ,
+     no line 3 (the recipe holds the three exact forms; current prices are on the `Prices:` line of that repo's CLAUDE.md)
   2. ai-with-robert-invoicing-system, recipe https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/change-a-seniors-price.md
 
 ## Planner tasks: which planners?
@@ -155,6 +155,13 @@ Text maps (wording, exact EN + FR lines):
 
 Write the links out in full in the prompt (free Claude cannot expand H or R). A planner change usually applies to all
 three planners: one prompt per planner, or ask in the Task line for one change file per planner repo.
+
+## Check before you send (10 seconds)
+- Every link is a full `https://raw.githubusercontent.com/...` address, copied, not typed from memory (free Claude cannot expand H or R).
+- One block per repo; a planner task asks "Quebec only, or all three?" first; each block uses its own repo's recipe link.
+- The Task has real values (old and new text or number, which page), and EN + FR for the two websites and the Quebec planner.
+- Nothing private in the prompt: no key, password, account number, family name or money figure (the repos are public).
+- The one-line result check (section "After Robert saves the change file") is under each block.
 
 ## Good prompt, for reference
 ```

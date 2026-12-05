@@ -1,12 +1,12 @@
 # START HERE: running all the AI with Robert / imetrobert apps on the free Claude plan
 
 **Single source of truth for Claude (any plan): this file, `docs/START-HERE.md` in `imetrobert/aiwithrobert-root`.** Read it first,
-then only the one doc it points to for the task. Last reviewed: 2026-12-03 (the weekly health check goes red after 150 days; re-read this page, fix anything stale, then change the date. `docs/EMAIL-SETUP.md` carries its own "Last reviewed" date and goes red the same way: check addresses, repo names and counts against reality, then update both dates. The red row reads "START-HERE last reviewed N days ago" under "Docs for free Claude".). Claude's memory is a backup copy of the same facts: if memory and a repo file
+then only the one doc it points to for the task. Last reviewed: 2026-12-05 (the weekly health check goes red after 150 days; re-read this page, fix anything stale, then change the date. `docs/EMAIL-SETUP.md` carries its own "Last reviewed" date and goes red the same way: check addresses, repo names and counts against reality, then update both dates. The red row reads "START-HERE last reviewed N days ago" under "Docs for free Claude".). Claude's memory is a backup copy of the same facts: if memory and a repo file
 disagree, the repo file wins.
 
 **Fast route (use this first, it reads ~6 KB instead of this whole page):** the prompt Robert pastes normally names three
 links: the rules (`docs/FREE-CLAUDE-RULES.md`), ONE recipe page (`docs/recipes/REPO/...`) and ONE code piece or text map.
-Read only those. Instinct builds that prompt with `docs/PROMPT-BUILDER.md`. A red run: the repo's `docs/LAST-RED-RUN.md`
+Read only those. Instinct builds that prompt with `docs/PROMPT-BUILDER.md` (its standing instruction: `docs/INSTINCT.md`). A red run: the repo's `docs/LAST-RED-RUN.md`
 holds the error lines. Come back to this page only when the task fits no recipe.
 
 One page for the whole estate. Each repo has its own `CLAUDE.md` (a short map). Free Claude has small limits, so the rule
@@ -48,7 +48,7 @@ file" run means nothing changed: the note in `changes/failed/*.why.txt` says why
 | Job | Repo and file to read | Note |
 |---|---|---|
 | An email from GitHub says "Run failed" (any repo, any workflow) | this repo: `docs/WORKFLOW-ERRORS.md` | Paste the email AND the last ~20 lines of the red step; follow only the matching row |
-| Change a Seniors price or wording | `aiwithrobert`: CLAUDE.md, `docs/common-edits.md` "Change a price" | Seniors prices: $60 online session, $65 in-home session, $275 Starter (5 hours), $500 Complete, $35 per person group workshop. Confirm which one before editing |
+| Change a Seniors price or wording | `aiwithrobert`: CLAUDE.md, `docs/common-edits.md` "Change a price" | Current prices: the `Prices:` line of the Seniors repo CLAUDE.md ($35 per person group workshop and $275 Starter are different offers). Confirm which one before editing |
 | Swap a photo (seniors, Business or personal homepage) | the site's `CLAUDE.md` (a Photos line) | Upload the new photo with the SAME file name; seniors and Business rebuild the .webp copies by themselves. Alt text is in `index.html` |
 | Change a Business price or wording | `aiwithrobert-biz`: CLAUDE.md, `docs/common-edits.md` | Also toolkit `FX_PRICE` and invoicing `BUSINESS_SERVICES` |
 | Change a Business service page or guide (copy, FAQ, new guide) | `aiwithrobert-biz`: CLAUDE.md "Protected functionality", `docs/common-edits.md` "Add or edit a service page or a guide" | Edit `scripts/pages_data.py` (EN and FR together), never the generated pages. Build Assets runs only after the merge, so show Robert the complete diff and wait for his approval first |

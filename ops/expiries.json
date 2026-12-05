@@ -27,9 +27,9 @@
       "renew": "do docs/JANUARY-CHECKLIST.md, then set this date to the next 15 January"
     },
     {
-      "name": "Gmail 'Send mail as' for imetrobert.com / AIWithRobert.com must be replaced",
-      "date": "2027-01-01",
-      "renew": "Gmail 'Send mail as' stops working in Jan 2027: set up a replacement sender (ask Claude to replace Gmail Send mail as for the custom-domain addresses); then remove this item"
+      "name": "Gmail 'Send mail as' ends: confirm Apple Mail sends from the custom addresses",
+      "date": "2027-01-05",
+      "renew": "Already replaced on 2026-11-20 (docs/EMAIL-SETUP.md: Apple Mail on iPhone with Brevo SMTP). After 1 January, send one test email from Apple Mail from each address (robert@imetrobert.com, biz@aiwithrobert.com) to a gmail.com address; if both arrive, remove this item. If one fails: EMAIL-SETUP.md with free Claude."
     },
     {
       "name": "ElevenLabs commercial licence check (Business video narration)",

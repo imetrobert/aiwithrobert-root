@@ -8,6 +8,16 @@ import json, os, re, subprocess, sys, datetime, time
 def gh(*args):
     return subprocess.run(['gh', 'api', *args], capture_output=True, text=True).stdout
 
+def newest_notes(k=2):
+    """The robot notes added most recently. File times are useless after a fresh checkout (all equal), so ask git
+    which .why.txt files the latest commits added; fall back to the date in the file name (YYYY-MM-DD-name)."""
+    import glob
+    got = subprocess.run(['git', 'log', '-20', '--diff-filter=A', '--name-only', '--format=', '--',
+                          'changes/failed/'], capture_output=True, text=True).stdout.split()
+    picked = [n for n in dict.fromkeys(got) if n.endswith('.why.txt') and os.path.exists(n)][:k]
+    return picked or sorted(glob.glob('changes/failed/*.why.txt'))[-k:]
+
+
 def main():
     run_id, repo = sys.argv[1], os.environ['GITHUB_REPOSITORY']
     run = json.loads(gh(f'repos/{repo}/actions/runs/{run_id}') or '{}')
@@ -54,8 +64,7 @@ def main():
             out += ['Lines that mention a failure or error:', '```', *dict.fromkeys(l[:300] for l in flagged[:25]), '```']
         out += ['Output before the error:', '```', *(l[:300] for l in picked[:-1]), '```', '']
     if (run.get('path') or '').endswith('apply-changes.yml'):
-        import glob
-        notes = sorted(glob.glob('changes/failed/*.why.txt'), key=os.path.getmtime)[-2:]
+        notes = newest_notes()
         for n in notes:
             out += [f'## Robot note {n}', '```', open(n, encoding='utf-8', errors='replace').read().strip()[:3000], '```', '']
     os.makedirs('docs', exist_ok=True)

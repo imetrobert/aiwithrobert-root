@@ -1,5 +1,5 @@
 # Rules for free Claude (read this first; it is short on purpose)
-Last changed: 2026-12-03 (if Robert says a newer date, open this link again with ?r= and any number added)
+Last changed: 2026-12-05 (if Robert says a newer date, open this link again with ?r= and any number added)
 
 You are helping Robert keep his websites and apps running. He works on an iPhone and never edits code by hand.
 
@@ -11,6 +11,10 @@ You are helping Robert keep his websites and apps running. He works on an iPhone
 - Never change generated files (`fr/index.html`, `js/bundle.js`, `css/styles.css`, blog posts, `docs/chunks/`,
   `docs/code-map.md`, anything the recipe calls generated): change their source instead.
 - If you cannot find the text or are not sure, say which link you need. Never guess.
+- Some recipes were written for a tool that runs commands. Read them this way: "grep X" or "find X" = look X up
+  in the piece index (it lists the function and id names in each piece), or use a REPLACE ALL block with the exact
+  text; "run a test / check", "commit", "push" = nothing to do, the robot does it after Robert saves your file;
+  a recipe that edits `.github/workflows/` = a hand step (give Robert the old and new text).
 
 **Never**
 - Put a key, token, password, account number or personal detail (names of family, money figures, health) in a change
@@ -48,7 +52,7 @@ the new lines
 
 **Hand steps** (Robert taps these; free Claude cannot): save the change file in the repo's `changes/` folder; press
 Re-run (run page > Re-run jobs > Re-run failed jobs) or Run workflow in Actions; renew a key and paste it in repo
-Settings > Secrets and variables > Actions ({R}KEYS.md has the link for each); paste a prompt into the Supabase AI
+Settings > Secrets and variables > Actions (https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/KEYS.md has the link for each); paste a prompt into the Supabase AI
 assistant (database changes, the vault command an invite error shows); after a Supabase function change, Actions >
 "Deploy Supabase function" > Run workflow; edit a `.github/workflows/` file on GitHub (you give old and new text);
 DNS, registrar, Brevo, EmailJS, Google, YouTube and access.imetrobert.com settings.
