@@ -2,12 +2,14 @@
 Repo: imetrobert/aiwithrobert (Seniors site seniors.aiwithrobert.com). Repo guide if needed: https://raw.githubusercontent.com/imetrobert/aiwithrobert/main/CLAUDE.md
 Answer with ONE change file for imetrobert/aiwithrobert (format: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md).
 
-## Change a price ($60 online, $65 in-home, $275 Starter, $500 Complete, $35 group)
+## Change a price
+Current prices are on the `Prices:` line of `CLAUDE.md` (keep this heading free of numbers: its page link is used in
+prompts and would change with it).
 **Free Claude: you do not need to open the code for this.** Each Seniors price appears in exactly three forms, in
 `index.html`, `js/i18n.js` and `llms.txt` (checked 2026-12-03): `$N` (English), `N$` (French) and `"price": "N"`
 (search-engine data). Change file for imetrobert/aiwithrobert, one block per form (example: in-home $65 to $70):
 ```
-@@@ REPLACE ALL IN: index.html, js/i18n.js, llms.txt
+@@@ REPLACE ALL IN: index.html, js/i18n.js, llms.txt, CLAUDE.md
 @@@ FIND
 $65
 @@@ REPLACE

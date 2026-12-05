@@ -3,7 +3,7 @@
 Source: https://raw.githubusercontent.com/imetrobert/aiwithrobert/main/docs/common-edits.md
 
 - Before any recipe (general rules for this repo): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/about.md
-- Change a price ($60 online, $65 in-home, $275 Starter, $500 Complete, $35 group): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/change-a-price-60-online-65-in-home-275-starter-500-complete.md
+- Change a price: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/change-a-price.md
 - Change the phone, email or hours: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/change-the-phone-email-or-hours.md
 - Add or change a testimonial: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/add-or-change-a-testimonial.md
 - Swap a photo (profile.jpg, users.jpg): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/swap-a-photo-profile-jpg-users-jpg.md
