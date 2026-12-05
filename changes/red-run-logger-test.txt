@@ -1,0 +1,7 @@
+Deliberate failing test of the red-run logger (2026-12-05 audit). This FIND text does not exist, so the robot must refuse it.
+@@@ FILE: docs/HISTORY.md
+@@@ FIND
+THIS LINE DOES NOT EXIST - red-run logger test
+@@@ REPLACE
+nothing
+@@@ END
