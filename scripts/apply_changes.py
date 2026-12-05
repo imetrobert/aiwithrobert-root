@@ -131,10 +131,11 @@ def safe_path(root, path):
 
 
 def locate(content, find):
-    """Exact match first; then a match that ignores spaces at line ends. Returns (start, end) or raises."""
+    """Exact match first; then one that ignores spaces at line ends; then one that ignores lost indentation.
+    Returns (start, end, extra indentation to add to the REPLACE lines) or raises."""
     n = content.count(find)
     if n == 1:
-        i = content.index(find); return i, i + len(find)
+        i = content.index(find); return i, i + len(find), ''
     if n > 1:
         raise ChangeError(f'found {n} times. Add one or two more surrounding lines to the FIND text so it is unique.')
     # Tolerant match: compare line by line with trailing spaces removed.
@@ -148,9 +149,30 @@ def locate(content, find):
         s = hits[0]
         start = sum(len(l) + 1 for l in clines[:s])
         end = start + sum(len(l) + 1 for l in clines[s:s + len(flines)]) - 1
-        return start, end
+        return start, end, ''
     if len(hits) > 1:
         raise ChangeError(f'found {len(hits)} times. Add one or two more surrounding lines to the FIND text so it is unique.')
+    # Third try: the indentation was lost when the FIND text was copied (common with chat answers). Match on the
+    # text without leading spaces; accepted only when it is unique and the file indents every line by the same
+    # extra amount, which is then added to the REPLACE lines too (see indent_by).
+    loose = [l.strip() for l in flines]
+    hits = [s for s in range(len(clines) - len(flines) + 1)
+            if all(clines[s + k].strip() == loose[k] for k in range(len(flines)))]
+    if len(hits) == 1:
+        s = hits[0]
+        extras = set()
+        for k, fl in enumerate(flines):
+            if not fl.strip():
+                continue
+            cl = clines[s + k]
+            lead_c, lead_f = cl[:len(cl) - len(cl.lstrip())], fl[:len(fl) - len(fl.lstrip())]
+            if not lead_c.endswith(lead_f):
+                extras.add(None); break
+            extras.add(lead_c[:len(lead_c) - len(lead_f)])
+        if len(extras) == 1 and None not in extras:
+            start = sum(len(l) + 1 for l in clines[:s])
+            end = start + sum(len(l) + 1 for l in clines[s:s + len(flines)]) - 1
+            return start, end, extras.pop()
     first = next((l for l in flines if l.strip()), '')
     close = difflib.get_close_matches(first, [l.rstrip() for l in clines], n=1, cutoff=0.6)
     hint = f' The closest line in the file is: "{close[0].strip()[:120]}"' if close else ''
@@ -174,11 +196,20 @@ def apply_ops(root, ops):
                     paths.extend(h.replace(os.sep, '/') for h in hits)
                 else:
                     paths.append(path)
+            missing = []
             for path in paths:
                 full, rel = safe_path(root, path)
+                if rel not in new_content and not os.path.exists(full):
+                    missing.append(rel)
+            if missing and len(missing) == len(paths):
+                raise ChangeError(f'REPLACE ALL IN: {", ".join(missing)} does not exist in this repo. Check the path (it is case-sensitive).')
+            for rel in missing:  # e.g. a planner recipe used in a sibling planner that has no guide file
+                REPORT.append(f'  skipped {rel}: not in this repo')
+            for path in paths:
+                full, rel = safe_path(root, path)
+                if rel in missing:
+                    continue
                 if rel not in new_content:
-                    if not os.path.exists(full):
-                        raise ChangeError(f'REPLACE ALL IN: {rel} does not exist in this repo. Check the path (it is case-sensitive).')
                     with open(full, encoding='utf-8', newline='') as f:
                         originals[rel] = new_content[rel] = f.read()
                 new_content[rel], n = re.subn(pattern, lambda m: op[3], new_content[rel])
@@ -205,10 +236,14 @@ def apply_ops(root, ops):
             crlf = '\r\n' in cur
             work = cur.replace('\r\n', '\n')
             try:
-                s, e = locate(work, op[2])
+                s, e, extra = locate(work, op[2])
             except ChangeError as err:
                 raise ChangeError(f'In {rel}, the FIND text beginning "{op[2].strip().splitlines()[0][:80]}" was {err}')
-            work = work[:s] + op[3] + work[e:]
+            repl = op[3]
+            if extra:
+                repl = '\n'.join(extra + l if l.strip() else l for l in repl.split('\n'))
+                REPORT.append(f'  {rel}: the FIND text had lost its indentation; matched anyway and re-indented the REPLACE lines')
+            work = work[:s] + repl + work[e:]
             new_content[rel] = work.replace('\n', '\r\n') if crlf else work
         elif op[0] == 'new':
             new_content[rel] = op[2] if op[2].endswith('\n') else op[2] + '\n'

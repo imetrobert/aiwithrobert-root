@@ -91,6 +91,28 @@ d = repo({'index.html': '<button>Show my plan</button> EXACT {"Show my plan": "V
 code, out = run(d)
 ok('wildcard replace all', code == 0 and 'See my plan' in read(d, 'scripts/test_a.py') and read(d, 'index.html').count('See my plan') == 2)
 
+# 6d. REPLACE ALL: a listed file missing in this repo is skipped and reported (sibling planners differ);
+#     all listed files missing is still refused
+d = repo({'index.html': '<b>Save as My Rules</b>\n'},
+         {'x.txt': '@@@ REPLACE ALL IN: index.html, docs/guide/en.md\n@@@ FIND\nSave as My Rules\n@@@ REPLACE\nSave my rules\n@@@ END\n'})
+code, out = run(d)
+ok('replace all: missing listed file skipped', code == 0 and 'Save my rules' in read(d, 'index.html') and 'skipped docs/guide/en.md' in out)
+d = repo({'index.html': 'x\n'}, {'x.txt': '@@@ REPLACE ALL IN: nope.html, docs/none.md\n@@@ FIND\nx\n@@@ REPLACE\ny\n@@@ END\n'})
+code, out = run(d)
+ok('replace all: every listed file missing is refused', code == 1 and 'does not exist' in out and read(d, 'index.html') == 'x\n')
+
+# 6e. FIND that lost its indentation: matched when unique, REPLACE re-indented by the same amount
+src = 'function a() {\n    if (x) {\n        return 1;\n    }\n}\n'
+d = repo({'a.js': src}, {'x.txt': '@@@ FILE: a.js\n@@@ FIND\nif (x) {\n    return 1;\n}\n@@@ REPLACE\nif (x) {\n    return 2;\n}\n@@@ END\n'})
+code, out = run(d)
+ok('lost indentation: matched and re-indented', code == 0 and read(d, 'a.js') == src.replace('return 1', 'return 2') and 'lost its indentation' in out)
+d = repo({'a.js': '  go();\n    go();\n'}, {'x.txt': '@@@ FILE: a.js\n@@@ FIND\ngo();\n@@@ REPLACE\nstop();\n@@@ END\n'})
+code, out = run(d)
+ok('lost indentation: two candidates refused', code == 1 and read(d, 'a.js') == '  go();\n    go();\n')
+d = repo({'a.py': 'if a:\n    x = 1\n        y = 2\n'}, {'x.txt': '@@@ FILE: a.py\n@@@ FIND\nx = 1\ny = 2\n@@@ REPLACE\nx = 3\ny = 4\n@@@ END\n'})
+code, out = run(d)
+ok('lost indentation: uneven indentation refused', code == 1)
+
 # 7. nothing waiting
 d = repo({}, {})
 code, out = run(d)

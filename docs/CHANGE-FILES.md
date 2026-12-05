@@ -44,11 +44,13 @@ the new text that takes its place
 - **Same text in many places** (a price, a button label, a name): `@@@ REPLACE ALL IN: file1, file2, folder/*.py`, then
   `@@@ FIND` + the exact old text + `@@@ REPLACE` + the new text + `@@@ END`. Replaces every whole match (`65` does
   not touch `165` or `6.5`), lists the count per file in the run summary, and refuses if nothing matched. Files
-  matched by a `*` pattern may hold zero; named files may too, but the total must be at least one.
+  matched by a `*` pattern may hold zero; named files may too, but the total must be at least one. A named file this
+  repo does not have is skipped and reported (so a sibling planner's recipe still works); if none exists, refused.
 - **FIND must come from the current file.** Open the file (or its `docs/chunks/` piece) through its link in
   `docs/LINKS.md` and copy the text; never retype it from memory. It must appear exactly once in the file: if the
   text is common, include the line above or below. Spaces at line ends do not matter; everything else does.
-- Copy indentation exactly. Do not include line numbers.
+- Copy indentation exactly. Do not include line numbers. (If the indentation got lost in copying, the robot still
+  matches when the text is unique, and indents the REPLACE lines the same way.)
 - Paths are from the repo root and case-sensitive (`js/i18n.js`, not `JS/i18n.js`).
 - When a change touches text that lives in several files (prices, phone number, EN and FR wording), put every
   place in the same change file so nothing is left half-changed.
