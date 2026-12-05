@@ -65,9 +65,9 @@ def main():
         lines = []
         for l in log.splitlines():
             l = re.sub(r'^\d{4}-\d\d-\d\dT[\d:.]+Z ?', '', l)
-            if '\x1b[36;1m' in l:  # the step's own script text, not its output
+            if '\x1b[36;1m' in l or '^[[36;1m' in l:  # the step's own script text, not its output (gh prints ESC as ^[)
                 continue
-            l = re.sub(r'\x1b\[[0-9;]*m', '', l)
+            l = re.sub(r'(\x1b|\^\[)\[[0-9;]*m', '', l)
             if l.strip() and not l.startswith(('##[group]', '##[endgroup]', 'Post job cleanup', '[command]', 'shell: ', 'env:', '  GH_TOKEN', '  GITHUB_TOKEN', '  CHECK:', '  DISPATCH:')):
                 lines.append(l)
         ends = [i for i, l in enumerate(lines) if 'Process completed with exit code' in l] or [len(lines) - 1]
