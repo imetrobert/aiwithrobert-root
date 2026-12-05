@@ -87,7 +87,9 @@ def main():
     if (run.get('path') or '').endswith('apply-changes.yml'):
         notes = newest_notes()
         for n in notes:
-            out += [f'## Robot note {n}', '```', open(n, encoding='utf-8', errors='replace').read().strip()[:3000], '```', '']
+            out += [f'## Robot note {n}',
+                    f'The refused change file itself: https://raw.githubusercontent.com/{repo}/main/{n[:-len(".why.txt")]}.txt',
+                    '```', open(n, encoding='utf-8', errors='replace').read().strip()[:3000], '```', '']
     os.makedirs('docs', exist_ok=True)
     with open('docs/LAST-RED-RUN.md', 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
