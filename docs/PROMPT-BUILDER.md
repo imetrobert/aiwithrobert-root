@@ -1,6 +1,6 @@
 # Prompt builder (for Instinct): turn Robert's task into a free Claude prompt
 
-Version: 2026-12-05 #12 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
+Version: 2026-12-05 #13 (raised on every edit). GitHub can serve an old copy for a few minutes after an edit: if the
 version is lower than Robert says, open the link again with `?r=` and any number added (for example `PROMPT-BUILDER.md?r=7`).
 The same trick works for every raw link in a prompt you write right after a change.
 
@@ -52,11 +52,15 @@ Variants (replace the Task line):
   4. This repo's fixes: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/errors/REPO.md`
   (REPO in lower case, e.g. errors/ai-with-robert-invoicing-system.md)
   and `Task: the "WORKFLOW" run in REPO failed. Tell me the fix: a button to press or one change file.`
-  If LAST-RED-RUN.md shows an older run than the email (it is written about a minute after the failure), wait a minute.
+  If LAST-RED-RUN.md shows an older run than the email (it is written within about 3 minutes of the failure), wait 3 minutes.
   If it is still old, empty or missing, send the prompt anyway: free Claude will tell Robert which lines to paste.
   "404: Not Found" is normal for a repo that has had no failure since 2026-12-03.
-- **A change file was refused:** `Task: this change file was not applied. Note: PASTE .why.txt. Change file: PASTE IT. Write a corrected one.`
-  Code: the file the change file names.
+- **A change file was refused** (red "Apply change file" email): use the red-run prompt above, no pasting. Its error page
+  holds the robot's note and a link to the refused change file, so free Claude writes the corrected one itself.
+  Only if that page is missing or older than the email: `Task: this change file was not applied. Note: PASTE .why.txt.
+  Change file: PASTE IT. Write a corrected one.` Code: the file the change file names.
+- **Several failure emails at once:** one prompt per repo, for the newest email of each workflow (older ones of the same
+  workflow are the same problem). If an "Apply change file" email is among them, do that one first.
 - **A question, no change:** last line becomes `Answer in 5 lines or fewer. No change file.`
 - **Database (Supabase):** add `Give me a prompt for the Supabase AI assistant, not SQL.`
 - **Several apps at once:** one block per repo as in step 5, each with that repo's recipe and code link.
@@ -162,6 +166,19 @@ three planners: one prompt per planner, or ask in the Task line for one change f
 - The Task has real values (old and new text or number, which page), and EN + FR for the two websites and the Quebec planner.
 - Nothing private in the prompt: no key, password, account number, family name or money figure (the repos are public).
 - The one-line result check (section "After Robert saves the change file") is under each block.
+
+## Good red-run prompt, for reference
+Email subject: `[imetrobert/Facebook-marketplace-generator] Run failed: Checks - main (ab12cd3)` gives REPO
+`Facebook-marketplace-generator` (errors page in lower case) and WORKFLOW `Checks`:
+```
+Read only these links, in this order:
+1. Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/FREE-CLAUDE-RULES.md
+2. Error lines: https://raw.githubusercontent.com/imetrobert/Facebook-marketplace-generator/main/docs/LAST-RED-RUN.md
+3. Fixes: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/WORKFLOW-ERRORS.md
+4. This repo's fixes: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/errors/facebook-marketplace-generator.md
+Task: the "Checks" run in Facebook-marketplace-generator failed. Tell me the fix: a button to press or one change file.
+```
+Result check: the next "Checks" run in that repo is green (Actions tab), or the button free Claude named turns it green.
 
 ## Good prompt, for reference
 ```
