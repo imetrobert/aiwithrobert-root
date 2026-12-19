@@ -107,6 +107,8 @@ Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/
   FR: Dépenses courantes voulues chaque année, après impôt ($)
 - EN: Everyday spending, accounts and pensions.
   FR: Dépenses courantes, comptes et pensions.
+- EN: Everything
+  FR: Tout
 - EN: Expand all
   FR: Tout développer
 - EN: Expected home help or care costs per year, from age 70 (today's dollars)

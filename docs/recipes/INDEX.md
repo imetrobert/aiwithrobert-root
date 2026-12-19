@@ -13,6 +13,6 @@ Rules for free Claude: https://raw.githubusercontent.com/imetrobert/aiwithrobert
 - Access page access.imetrobert.com: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/Supabase-platform-/INDEX.md (13 recipes)
 - Claims tracker tax.imetrobert.com: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/claims-tracker/INDEX.md (9 recipes)
 - Marketplace listings fbmarket.imetrobert.com: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/Facebook-marketplace-generator/INDEX.md (8 recipes)
-- Quebec retirement planner retireqc.aiwithrobert.com (EN/FR): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-retireqc/INDEX.md (40 recipes)
-- Ontario retirement planner retireon.aiwithrobert.com: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-retireon/INDEX.md (38 recipes)
+- Quebec retirement planner retireqc.aiwithrobert.com (EN/FR): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-retireqc/INDEX.md (41 recipes)
+- Ontario retirement planner retireon.aiwithrobert.com: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-retireon/INDEX.md (39 recipes)
 - Personal retirement planner retire.imetrobert.com (Quebec): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/INDEX.md (38 recipes)

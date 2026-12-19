@@ -29,6 +29,8 @@ Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/
   FR: Soldes de votre <strong>REER</strong> et de votre <strong>CELI</strong>
 - EN: Bank of Canada target / actuaries' long-run rate (2.0% a year)
   FR: Cible de la Banque du Canada / taux à long terme des actuaires (2,0 % par année)
+- EN: Base the RRIF minimum on my younger spouse's age (lower yearly minimum)
+  FR: Calculer le minimum du FERR selon l’âge de mon conjoint plus jeune (minimum annuel plus bas)
 - EN: Basic Personal Amount (full):
   FR: Montant personnel de base (complet) :
 - EN: Before inflation (nominal) — e.g. a 4.5% return

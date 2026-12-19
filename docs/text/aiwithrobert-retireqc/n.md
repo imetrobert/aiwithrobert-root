@@ -39,6 +39,8 @@ Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/
   FR: Aucun profil enregistré à exporter. Enregistrez-en un d’abord.
 - EN: No saved scenarios yet
   FR: Aucun scénario enregistré
+- EN: No tax is due on the switch. From next year this part has a yearly minimum (the bank does not withhold tax on the minimum), and from age 65 what you take from it counts as pension income.
+  FR: Aucun impôt n’est dû sur ce transfert. À partir de l’an prochain, cette partie a un minimum annuel (la banque ne retient pas d’impôt sur le minimum) et, dès 65 ans, ce que vous en retirez compte comme revenu de pension.
 - EN: No update date yet. It is set when you change this figure or import it.
   FR: Pas encore de date de mise à jour. Elle s’inscrit quand vous modifiez ce montant.
 - EN: No withdrawal needed

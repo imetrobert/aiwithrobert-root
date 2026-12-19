@@ -21,6 +21,8 @@ Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/
   FR: Laissez à 0 si vous n’en avez pas. Ce montant est distinct de votre CRI et traité comme son propre bloc immobilisé <strong>fédéral</strong> (retrait maximal selon le BSIF; c’est aussi l’argent admissible au déblocage FRVR plus bas), tandis que le CRI ci-dessus suit la juridiction que vous avez choisie.
 - EN: Leave blank if unsure
   FR: Laissez vide si vous n’êtes pas certain
+- EN: Leave the amount empty to convert it all. If you enter an amount and an age before 71, only that much becomes a RRIF at that age and the rest stays an RRSP until the year you turn 71 (the legal deadline).
+  FR: Laissez le montant vide pour tout convertir. Si vous entrez un montant et un âge avant 71 ans, seul ce montant devient un FERR à cet âge et le reste demeure un REER jusqu’à l’année de vos 71 ans (l’échéance légale).
 - EN: Left to family after tax
   FR: Laissé à la famille après impôt
 - EN: Left to invest after the sale (today's dollars):

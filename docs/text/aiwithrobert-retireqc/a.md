@@ -139,6 +139,8 @@ Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/
   FR: Les montants marqués « exemple » sont des valeurs de départ : remplacez-les par les vôtres, ou mettez-les à 0.
 - EN: An employer pension for your spouse was not carried over: enter it in their form.
   FR: Une pension d’employeur de votre conjoint(e) n’a pas été reportée : entrez-la dans son formulaire.
+- EN: An RRSP has no yearly minimum. At the age you choose below (71 at the latest) it becomes a RRIF, which has a CRA-prescribed minimum withdrawal % (by age).
+  FR: Un REER n’a pas de retrait minimum annuel. À l’âge que vous choisissez ci-dessous (71 ans au plus tard), il devient un FERR, qui a un pourcentage de retrait minimum prescrit par l’ARC (selon l’âge).
 - EN: Any <strong>locked-in account</strong> (LIRA or LIF), and whether it is regulated in Quebec or federally
   FR: Tout <strong>compte immobilisé</strong> (CRI ou FRV), et s’il est réglementé au Québec ou au fédéral
 - EN: Apply ticked values

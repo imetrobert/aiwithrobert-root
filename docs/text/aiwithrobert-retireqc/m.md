@@ -55,6 +55,8 @@ Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/
   FR: Multiplié automatiquement par 12 pour obtenir les dépenses nettes annuelles. Retirer chaque semaine plutôt que chaque mois modifie aussi légèrement la croissance de vos comptes durant l’année — voyez la note à l’étape 3.
 - EN: Must be at or after your retirement age above (this tool only simulates year-by-year from retirement onward — if you enter an age before that, the transfer is applied at your first retirement year instead). One trade-off worth knowing: LIF/RLIF income always qualifies for the $2,000 pension income tax credit regardless of age, but once unlocked into a regular RRIF it only qualifies once you turn 65 — the schedule below reflects this.
   FR: Doit être égal ou postérieur à votre âge de retraite ci-dessus (cet outil simule année par année à partir de la retraite seulement — si vous entrez un âge antérieur, le transfert est appliqué à votre première année de retraite). À savoir : le revenu de FRV/FRVR donne toujours droit au crédit d’impôt de 2 000 $ pour revenu de pension, peu importe l’âge, mais une fois débloqué dans un FERR ordinaire, il n’y donne droit qu’à 65 ans — le tableau ci-dessous en tient compte.
+- EN: My balance above is already a RRIF
+  FR: Mon solde ci-dessus est déjà un FERR
 - EN: My balances above are right today
   FR: Les soldes ci-dessus sont exacts aujourd’hui
 - EN: My inflation rate (% a year)

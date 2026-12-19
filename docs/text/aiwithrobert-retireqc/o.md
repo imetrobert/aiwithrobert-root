@@ -49,6 +49,8 @@ Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/
   FR: Montant ponctuel requis (CAD) :
 - EN: One-time lump sums, and costs that repeat each year. Tap a card to fill it in.
   FR: Montants ponctuels et coûts qui reviennent chaque année. Touchez une carte pour la remplir.
+- EN: Only convert this much then (optional, today's dollars)
+  FR: Convertir seulement ce montant à ce moment-là (facultatif, dollars d’aujourd’hui)
 - EN: Only in the cloud
   FR: Seulement dans le nuage
 - EN: Open a chat with any AI (Claude, ChatGPT, Gemini, etc.), tap and hold in the message box → <strong>Paste</strong> → send it.

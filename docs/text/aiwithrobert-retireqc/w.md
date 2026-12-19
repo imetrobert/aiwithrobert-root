@@ -43,6 +43,8 @@ Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/
   FR: Qui paie : dans la dernière case de chaque ligne, entrez le % de cette dépense que vous payez (le reste est payé par votre conjoint(e)). Laissez vide pour utiliser le partage automatique.
 - EN: Who regulates your LIRA?
   FR: Qui réglemente votre CRI?
+- EN: Why it matters: from age 65, money withdrawn from a RRIF counts as pension income (the $2,000 pension income credit and pension income splitting with a spouse). Money withdrawn directly from an RRSP never does, and the bank withholds tax on every dollar of it. Only the yearly RRIF minimum is free of withholding. The younger-spouse choice must be made before the first RRIF payment and only matters when you have a spouse.
+  FR: Pourquoi c’est important : à partir de 65 ans, l’argent retiré d’un FERR compte comme revenu de pension (crédit d’impôt pour revenu de pension de 2 000 $ et fractionnement du revenu de pension avec un conjoint). L’argent retiré directement d’un REER n’en fait jamais partie, et la banque retient l’impôt sur chaque dollar. Seul le minimum annuel du FERR est exempt de retenue. Le choix de l’âge du conjoint plus jeune doit être fait avant le premier paiement du FERR et ne compte que si vous avez un conjoint.
 - EN: Why this matters
   FR: Pourquoi c’est important
 - EN: Will you have other income during retirement?
