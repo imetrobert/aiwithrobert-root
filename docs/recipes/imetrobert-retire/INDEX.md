@@ -41,3 +41,4 @@ Source: https://raw.githubusercontent.com/imetrobert/imetrobert-retire/main/docs
 - 24. RRSP vs RRIF (Step 2 RRSP box): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/rrsp-vs-rrif-step-2-rrsp-box.md
 - Yearly figures to refresh (December to January): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/yearly-figures-to-refresh-december-to-january.md
 - A number in the results looks wrong (calculation bug): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/a-number-in-the-results-looks-wrong-calculation-bug.md
+- 25. Account moves (rules, working years, comparison): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/account-moves-rules-working-years-comparison.md
