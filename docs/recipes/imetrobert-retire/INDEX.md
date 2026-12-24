@@ -42,3 +42,4 @@ Source: https://raw.githubusercontent.com/imetrobert/imetrobert-retire/main/docs
 - Yearly figures to refresh (December to January): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/yearly-figures-to-refresh-december-to-january.md
 - A number in the results looks wrong (calculation bug): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/a-number-in-the-results-looks-wrong-calculation-bug.md
 - 25. Account moves (rules, working years, comparison): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/account-moves-rules-working-years-comparison.md
+- 26. Federal unlock route (source -> RLIF -> named RRSP/RRIF): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert-retire/federal-unlock-route-source-rlif-named-rrsp-rrif.md
