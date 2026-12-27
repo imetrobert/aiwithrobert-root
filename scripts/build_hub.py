@@ -43,19 +43,21 @@ BRANDS = [
 
 T = {
  "en": dict(path="/", html_lang="en", og_locale="en_CA",
-  title="AI with Robert — Practical AI help from a local, trusted professional",
-  desc="Practical AI help from Robert Simon, a local, trusted professional in Côte Saint-Luc, Montréal. Choose the area you need help with.",
+  title="AI with Robert | AI tutoring for seniors and AI consulting for businesses",
+  desc="Two separate services in Greater Montréal: AI tutoring for seniors and AI consulting for businesses. Each has its own rates.",
   main_alt="AI with Robert logo",
-  sub="Practical AI help from a local, trusted professional.",
+  sub="Two separate services in Greater Montréal: AI tutoring for seniors and AI consulting for businesses.",
+  branches="{seniors} offers AI and technology tutoring, and {business} offers AI consulting, workflow automation and team training. There's no single rate for both services. Choose a service for its pricing.",
   who="Robert Simon · 25+ years in technology · Côte Saint-Luc, Montréal · English &amp; French",
   jump="Business owner? Go to AI with Robert for Business ↓",
   choose="Choose the area you need help with",
   foot="Robert Simon · Côte Saint-Luc, Québec", indep="AI with Robert is an independent practice of Robert Simon. It is not affiliated with, sponsored by or endorsed by any employer, including Bell Canada.", contact="Questions? Write to me at", langlabel="Language"),
  "fr": dict(path="/fr/", html_lang="fr-CA", og_locale="fr_CA",
-  title="AI with Robert — De l’aide pratique en IA par un professionnel local de confiance",
-  desc="De l’aide pratique en IA offerte par Robert Simon, professionnel local de confiance à Côte-Saint-Luc (Montréal). Choisissez le domaine qui vous intéresse.",
+  title="AI with Robert | Tutorat en IA pour aînés et consultation en IA pour entreprises",
+  desc="Deux services distincts dans le Grand Montréal : tutorat en IA pour aînés et consultation en IA pour entreprises. Chaque service a ses propres tarifs.",
   main_alt="Logo AI with Robert",
-  sub="De l’aide pratique en IA, offerte par un professionnel local de confiance.",
+  sub="Deux services distincts dans le Grand Montréal : tutorat en IA pour aînés et consultation en IA pour entreprises.",
+  branches="{seniors} offre du tutorat en IA et en technologie, et {business} offre des services de consultation en IA, d'automatisation des flux de travail et de formation d'équipe. Chaque service a sa propre tarification. Choisissez le service qui vous intéresse.",
   who="Robert Simon · plus de 25 ans en technologie · Côte-Saint-Luc (Montréal) · français et anglais",
   jump="Propriétaire d’entreprise? Allez à AI with Robert pour entreprises ↓",
   choose="Choisissez le domaine qui vous intéresse",
@@ -73,6 +75,7 @@ body:after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:5
 .sub{font-size:1.5rem;font-weight:600;color:#067f78;max-width:640px;margin:0 auto 1.6rem;line-height:1.3}
 .who{color:#475569;font-size:1rem;max-width:640px;margin:0 auto}
 .jump{margin:1.1rem auto 0;font-size:1rem;font-weight:700}.jump a{color:#11304c;text-decoration:underline;text-decoration-color:#c9a227;text-decoration-thickness:2px;text-underline-offset:4px}
+.branches{margin-bottom:1rem}.branches a{color:#11304c;font-weight:700}
 .card{scroll-margin-top:16px}
 .areas{max-width:1000px;margin:0 auto;padding:0 22px 1rem;text-align:center}
 .areas h1{font-size:1.15rem;font-weight:700;color:#475569;letter-spacing:.3px;margin-bottom:1.6rem;position:relative;padding-top:1.4rem}
@@ -163,6 +166,11 @@ def page(k):
     else:
         sw = '<a href="/" hreflang="en-CA" lang="en">EN</a><span aria-current="true">FR</span>'
     cards = "\n".join(card(b, k) for b in BRANDS)
+    names = {"en": {"seniors": "AI with Robert for Seniors", "business": "AI With Robert for Business"},
+             "fr": {"seniors": "AI with Robert pour aînés", "business": "AI With Robert pour entreprises"}}[k]
+    links = {b["id"]: '<a href="%s" data-brand="%s">%s</a>' % (b[k]["url"].replace("&", "&amp;"), b["id"], names[b["id"]])
+             for b in BRANDS if b["id"] in names}
+    branches = t["branches"].format(**links)
     tel = "tel:+1" + PHONE.replace("-", "")
     robots = '<meta name="robots" content="noindex, follow">\n' if NOINDEX else ""
     return f"""<!DOCTYPE html>
@@ -197,6 +205,7 @@ def page(k):
 <img src="/img/logo-main-256.png" width="168" height="168" alt="{t["main_alt"]}">
 <div class="wm">AI with Robert</div>
 <p class="sub">{t["sub"]}</p>
+<p class="who branches">{branches}</p>
 <p class="who">{t["who"]}</p>
 <p class="jump"><a href="#card-business">{t["jump"]}</a></p>
 </header>

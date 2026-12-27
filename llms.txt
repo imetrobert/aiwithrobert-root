@@ -6,7 +6,7 @@ consultant based in Côte Saint-Luc, Montréal, Quebec, Canada. Services are off
 English and French. Phone: 514-250-8491. Email: info@aiwithrobert.com.
 
 This page is a front door. It does not describe prices or services in detail; each
-service has its own website.
+service has its own website and its own rates, and there is no single rate for both services.
 
 ## The two services (separate audiences)
 - AI with Robert for Seniors — https://seniors.aiwithrobert.com (French: https://seniors.aiwithrobert.com/fr/)
