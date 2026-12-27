@@ -1,0 +1,62 @@
+@@@ FILE: scripts/build_hub.py
+@@@ FIND
+  title="AI with Robert — Practical AI help from a local, trusted professional",
+  desc="Practical AI help from Robert Simon, a local, trusted professional in Côte Saint-Luc, Montréal. Choose the area you need help with.",
+  main_alt="AI with Robert logo",
+  sub="Practical AI help from a local, trusted professional.",
+@@@ REPLACE
+  title="AI with Robert | AI tutoring for seniors and AI consulting for businesses",
+  desc="Two separate services in Greater Montréal: AI tutoring for seniors and AI consulting for businesses. Each has its own rates.",
+  main_alt="AI with Robert logo",
+  sub="Two separate services in Greater Montréal: AI tutoring for seniors and AI consulting for businesses.",
+  branches="{seniors} offers AI and technology tutoring, and {business} offers AI consulting, workflow automation and team training. There's no single rate for both services. Choose a service for its pricing.",
+@@@ END
+@@@ FIND
+  title="AI with Robert — De l’aide pratique en IA par un professionnel local de confiance",
+  desc="De l’aide pratique en IA offerte par Robert Simon, professionnel local de confiance à Côte-Saint-Luc (Montréal). Choisissez le domaine qui vous intéresse.",
+  main_alt="Logo AI with Robert",
+  sub="De l’aide pratique en IA, offerte par un professionnel local de confiance.",
+@@@ REPLACE
+  title="AI with Robert | Tutorat en IA pour aînés et consultation en IA pour entreprises",
+  desc="Deux services distincts dans le Grand Montréal : tutorat en IA pour aînés et consultation en IA pour entreprises. Chaque service a ses propres tarifs.",
+  main_alt="Logo AI with Robert",
+  sub="Deux services distincts dans le Grand Montréal : tutorat en IA pour aînés et consultation en IA pour entreprises.",
+  branches="{seniors} offre du tutorat en IA et en technologie, et {business} offre des services de consultation en IA, d'automatisation des flux de travail et de formation d'équipe. Chaque service a sa propre tarification. Choisissez le service qui vous intéresse.",
+@@@ END
+@@@ FIND
+.jump{margin:1.1rem auto 0;font-size:1rem;font-weight:700}.jump a{color:#11304c;text-decoration:underline;text-decoration-color:#c9a227;text-decoration-thickness:2px;text-underline-offset:4px}
+@@@ REPLACE
+.jump{margin:1.1rem auto 0;font-size:1rem;font-weight:700}.jump a{color:#11304c;text-decoration:underline;text-decoration-color:#c9a227;text-decoration-thickness:2px;text-underline-offset:4px}
+.branches{margin-bottom:1rem}.branches a{color:#11304c;font-weight:700}
+@@@ END
+@@@ FIND
+    cards = "\n".join(card(b, k) for b in BRANDS)
+    tel = "tel:+1" + PHONE.replace("-", "")
+@@@ REPLACE
+    cards = "\n".join(card(b, k) for b in BRANDS)
+    names = {"en": {"seniors": "AI with Robert for Seniors", "business": "AI With Robert for Business"},
+             "fr": {"seniors": "AI with Robert pour aînés", "business": "AI With Robert pour entreprises"}}[k]
+    links = {b["id"]: '<a href="%s" data-brand="%s">%s</a>' % (b[k]["url"].replace("&", "&amp;"), b["id"], names[b["id"]])
+             for b in BRANDS if b["id"] in names}
+    branches = t["branches"].format(**links)
+    tel = "tel:+1" + PHONE.replace("-", "")
+@@@ END
+@@@ FIND
+<p class="sub">{t["sub"]}</p>
+<p class="who">{t["who"]}</p>
+@@@ REPLACE
+<p class="sub">{t["sub"]}</p>
+<p class="who branches">{branches}</p>
+<p class="who">{t["who"]}</p>
+@@@ END
+@@@ FILE: llms.txt
+@@@ FIND
+This page is a front door. It does not describe prices or services in detail; each
+service has its own website.
+@@@ REPLACE
+This page is a front door. It does not describe prices or services in detail; each
+service has its own website and its own rates, and there is no single rate for both services.
+@@@ END
+@@@ APPEND: docs/HISTORY.md
+- 2026-12-27: hub first screen (title, description, subtitle, new paragraph with a link to each branch, EN and FR) now names the two services and says each has its own rates, so a brand search shows two separate branches.
+@@@ END
