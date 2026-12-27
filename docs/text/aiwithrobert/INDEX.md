@@ -13,7 +13,7 @@
 - geo- (1 keys: geo-summary): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/geo.md
 - hero- (4 keys: hero-title, hero-tagline, hero-area-note, hero-cta): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/hero.md
 - nav- (7 keys: nav-home, nav-services, nav-pricing, nav-faq, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/nav.md
-- pricing- (20 keys: pricing-title, pricing-subtitle, pricing-single, pricing-single-details, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/pricing.md
+- pricing- (21 keys: pricing-title, pricing-subtitle, pricing-audience-note, pricing-single, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/pricing.md
 - service1- (8 keys: service1-title, service1-desc, service1-item1, service1-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/service1.md
 - service2- (8 keys: service2-title, service2-desc, service2-item1, service2-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/service2.md
 - service3- (8 keys: service3-title, service3-desc, service3-item1, service3-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/service3.md

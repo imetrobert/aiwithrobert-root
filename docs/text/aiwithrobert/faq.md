@@ -82,15 +82,15 @@ data-i18n="faq-q-chatgpt">How can a senior learn to use ChatGPT in Montreal?
 ### faq-a-chatgpt
 js/i18n.js, English:
 ```
-'faq-a-chatgpt':    'Seniors across Montreal can learn ChatGPT with Robert Simon through one-on-one AI tutoring sessions — in-home ($65/hr) or via video call ($60/hr). Step-by-step, no jargon, no prior tech experience required. Free 30-minute discovery call — call <strong>514-250-8491</strong>.',
+'faq-a-chatgpt':    'Seniors across Montreal can learn ChatGPT with Robert Simon through one-on-one AI tutoring sessions — in-home or via video call. Step-by-step, no jargon, no prior tech experience required. Free 30-minute discovery call — call <strong>514-250-8491</strong>. <a href="#pricing">See Seniors tutoring rates</a>.',
 ```
 js/i18n.js, French:
 ```
-'faq-a-chatgpt':    "Les aînés peuvent apprendre ChatGPT avec Robert Simon lors de séances de tutoriel IA individuelles — à domicile (65$/h) ou par appel vidéo (60$/h). Étape par étape, sans jargon. Aucune expérience requise. Appel découverte gratuit au <strong>514-250-8491</strong>.",
+'faq-a-chatgpt':    "Les aînés peuvent apprendre ChatGPT avec Robert Simon lors de séances de tutoriel IA individuelles — à domicile ou par appel vidéo. Étape par étape, sans jargon. Aucune expérience requise. Appel découverte gratuit au <strong>514-250-8491</strong>. <a href=\"#pricing\">Voir les tarifs du tutorat pour aînés</a>.",
 ```
 index.html:
 ```
-data-i18n="faq-a-chatgpt">Seniors across Montreal can learn ChatGPT with Robert Simon through one-on-one AI tutoring sessions — in-home ($65/hr) or via video call ($6
+data-i18n="faq-a-chatgpt">Seniors across Montreal can learn ChatGPT with Robert Simon through one-on-one AI tutoring sessions — in-home or via video call. Step-by-ste
 ```
 
 ### faq-q-areas
@@ -138,15 +138,15 @@ data-i18n="faq-q-cost">How much does senior AI tutoring cost in Montreal?
 ### faq-a-cost
 js/i18n.js, English:
 ```
-'faq-a-cost':       'Rates in CAD: <strong>Single online session $60/hr</strong>, <strong>Single in-home session $65/hr</strong>, <strong>Starter Package (5 hrs) $275</strong> ($55/hr), <strong>Complete Package (10 hrs) $500</strong> ($50/hr), <strong>Group Workshop (90 min) $35/person</strong>. Free 30-minute discovery call for all new students.',
+'faq-a-cost':       '<a href="#pricing">See Seniors tutoring rates</a>. Free 30-minute discovery call for all new students.',
 ```
 js/i18n.js, French:
 ```
-'faq-a-cost':       'Tarifs en dollars canadiens : <strong>Séance en ligne 60$/h</strong>, <strong>Séance à domicile 65$/h</strong>, <strong>Forfait Débutant (5h) 275$</strong> (55$/h), <strong>Forfait Complet (10h) 500$</strong> (50$/h), <strong>Atelier de groupe (90 min) 35$/personne</strong>. Appel découverte gratuit de 30 minutes.',
+'faq-a-cost':       '<a href="#pricing">Voir les tarifs du tutorat pour aînés</a>. Appel découverte gratuit de 30 minutes.',
 ```
 index.html:
 ```
-data-i18n="faq-a-cost">AI with Robert offers: 
+data-i18n="faq-a-cost">
 ```
 
 ### faq-q-experience
@@ -222,11 +222,11 @@ data-i18n="faq-q-home">Does Robert come to your home for AI tutoring?
 ### faq-a-home
 js/i18n.js, English:
 ```
-'faq-a-home':       'Yes. Robert provides <strong>in-home AI tutoring and technology training visits</strong> across Montreal at <strong>$65/hour</strong>. Online video call sessions also available at <strong>$60/hour</strong>.',
+'faq-a-home':       'Yes. Robert provides <strong>in-home AI tutoring and technology training visits</strong> across Montreal. Online video call sessions also available. <a href="#pricing">See Seniors tutoring rates</a>.',
 ```
 js/i18n.js, French:
 ```
-'faq-a-home':       'Oui. Robert effectue des <strong>visites à domicile pour tutoriel IA et formation technologique</strong> partout à Montréal à <strong>65$/heure</strong>. Des séances en ligne par appel vidéo sont également disponibles à <strong>60$/heure</strong>.',
+'faq-a-home':       'Oui. Robert effectue des <strong>visites à domicile pour tutoriel IA et formation technologique</strong> partout à Montréal. Des séances en ligne par appel vidéo sont également disponibles. <a href="#pricing">Voir les tarifs du tutorat pour aînés</a>.',
 ```
 index.html:
 ```
@@ -250,11 +250,11 @@ data-i18n="faq-q-group">Can seniors take AI workshops as a group in Montreal?
 ### faq-a-group
 js/i18n.js, English:
 ```
-'faq-a-group':      'Yes. AI with Robert offers <strong>small group AI workshops</strong> for small groups of typically 2 to 4 seniors (6 at most) at <strong>$35 per person per 90-minute session</strong>. Groups can be formed with friends, neighbors, or family.',
+'faq-a-group':      'Yes. AI with Robert offers <strong>small group AI workshops</strong> for small groups of typically 2 to 4 seniors (6 at most), in <strong>90-minute sessions</strong>. Groups can be formed with friends, neighbors, or family. <a href="#pricing">See Seniors tutoring rates</a>.',
 ```
 js/i18n.js, French:
 ```
-'faq-a-group':      "Oui. AI with Robert propose des <strong>ateliers IA de groupe</strong> pour de petits groupes, généralement de 2 à 4 aînés (6 au maximum), à <strong>35$ par personne par séance de 90 minutes</strong>. Les groupes peuvent se former entre amis, voisins ou membres de la famille.",
+'faq-a-group':      "Oui. AI with Robert propose des <strong>ateliers IA de groupe</strong> pour de petits groupes, généralement de 2 à 4 aînés (6 au maximum), en <strong>séances de 90 minutes</strong>. Les groupes peuvent se former entre amis, voisins ou membres de la famille. <a href=\"#pricing\">Voir les tarifs du tutorat pour aînés</a>.",
 ```
 index.html:
 ```

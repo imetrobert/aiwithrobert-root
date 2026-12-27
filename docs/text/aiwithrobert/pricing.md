@@ -12,15 +12,15 @@ Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/
 ### pricing-title
 js/i18n.js, English:
 ```
-'pricing-title':    'Pricing',
+'pricing-title':    'AI tutoring rates for seniors',
 ```
 js/i18n.js, French:
 ```
-'pricing-title':    'Tarifs',
+'pricing-title':    'Tarifs du tutorat en IA pour aînés',
 ```
 index.html:
 ```
-data-i18n="pricing-title">Pricing
+data-i18n="pricing-title">AI tutoring rates for seniors
 ```
 
 ### pricing-subtitle
@@ -37,18 +37,32 @@ index.html:
 data-i18n="pricing-subtitle">Affordable AI tutoring and technology training for seniors in Montreal. All prices in CAD. No hidden fees.
 ```
 
-### pricing-single
+### pricing-audience-note
 js/i18n.js, English:
 ```
-'pricing-single':         'Single Session',
+'pricing-audience-note': 'These rates are for Seniors tutoring only, not Business consulting. For AI consulting and team training, see <a href="https://biz.aiwithrobert.com/" style="color:inherit;text-decoration:underline">AI With Robert for Business</a>.',
 ```
 js/i18n.js, French:
 ```
-'pricing-single':         'Séance Individuelle',
+'pricing-audience-note': 'Ces tarifs s\'appliquent uniquement au tutorat pour aînés, et non aux services-conseils aux entreprises. Pour la consultation en IA et la formation d\'équipe, voir <a href="https://biz.aiwithrobert.com/fr/" style="color:inherit;text-decoration:underline">AI With Robert pour entreprises</a>.',
 ```
 index.html:
 ```
-data-i18n="pricing-single">Single Session
+data-i18n="pricing-audience-note" style="margin-top:0.75rem;font-size:1.05rem">These rates are for Seniors tutoring only, not Business consulting. For AI consulting and team training, see 
+```
+
+### pricing-single
+js/i18n.js, English:
+```
+'pricing-single':         'Seniors tutoring session',
+```
+js/i18n.js, French:
+```
+'pricing-single':         'Séance de tutorat pour aînés',
+```
+index.html:
+```
+data-i18n="pricing-single">Seniors tutoring session
 ```
 
 ### pricing-single-details

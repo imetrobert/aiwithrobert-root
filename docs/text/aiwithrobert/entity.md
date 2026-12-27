@@ -12,11 +12,11 @@ Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/
 ### entity-aside
 js/i18n.js, English:
 ```
-'entity-aside': '<strong>AI with Robert</strong> — AI tutoring &amp; technology training for seniors across Montreal, QC. Robert Simon teaches ChatGPT, internet safety, email security, smartphones &amp; video calling. In-home $65/hr · Online $60/hr · AI workshops $35/person · Free 30-min discovery call. <a href="tel:514-250-8491">514-250-8491</a> &nbsp;·&nbsp; <a href="mailto:seniors@aiwithrobert.com">seniors@aiwithrobert.com</a>',
+'entity-aside': '<strong>AI with Robert</strong> — AI tutoring &amp; technology training for seniors across Montreal, QC. Robert Simon teaches ChatGPT, internet safety, email security, smartphones &amp; video calling. In-home · Online · AI workshops · Free 30-min discovery call. See Seniors tutoring rates. <a href="tel:514-250-8491">514-250-8491</a> &nbsp;·&nbsp; <a href="mailto:seniors@aiwithrobert.com">seniors@aiwithrobert.com</a>',
 ```
 js/i18n.js, French:
 ```
-'entity-aside': '<strong>AI with Robert</strong> — Tutoriel IA &amp; formation technologique pour aînés à Montréal, QC. Robert Simon enseigne ChatGPT, sécurité Internet, sécurité des courriels, smartphones &amp; appels vidéo. À domicile 65$/h · En ligne 60$/h · Ateliers IA 35$/pers. · Appel découverte gratuit 30 min. <a href="tel:514-250-8491">514-250-8491</a> &nbsp;·&nbsp; <a href="mailto:seniors@aiwithrobert.com">seniors@aiwithrobert.com</a>',
+'entity-aside': '<strong>AI with Robert</strong> — Tutoriel IA &amp; formation technologique pour aînés à Montréal, QC. Robert Simon enseigne ChatGPT, sécurité Internet, sécurité des courriels, smartphones &amp; appels vidéo. À domicile · En ligne · Ateliers IA · Appel découverte gratuit 30 min. Voir les tarifs du tutorat pour aînés. <a href="tel:514-250-8491">514-250-8491</a> &nbsp;·&nbsp; <a href="mailto:seniors@aiwithrobert.com">seniors@aiwithrobert.com</a>',
 ```
 index.html:
 ```

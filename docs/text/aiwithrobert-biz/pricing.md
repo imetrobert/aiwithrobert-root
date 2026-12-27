@@ -12,15 +12,15 @@ Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/
 ### pricing-title
 js/i18n.js, English:
 ```
-'pricing-title': 'Clear Starting Prices',
+'pricing-title': 'Small-business AI consulting starting prices',
 ```
 js/i18n.js, French:
 ```
-'pricing-title': 'Des prix de départ clairs',
+'pricing-title': 'Tarifs de départ pour les services-conseils en IA aux entreprises',
 ```
 index.html:
 ```
-data-i18n="pricing-title">Clear Starting Prices
+data-i18n="pricing-title">Small-business AI consulting starting prices
 ```
 
 ### pricing-subtitle
@@ -35,6 +35,20 @@ js/i18n.js, French:
 index.html:
 ```
 data-i18n="pricing-subtitle">Fixed fees, confirmed in writing before any work begins. Prices are in Canadian dollars, before GST and QST. You buy your own AI subscriptio
+```
+
+### pricing-audience-note
+js/i18n.js, English:
+```
+'pricing-audience-note': 'These are Business starting prices: Seniors tutoring rates do not apply. Work is scoped and confirmed in writing before it starts. For AI tutoring for seniors, see <a href="https://seniors.aiwithrobert.com/" style="color:inherit;text-decoration:underline">AI with Robert for Seniors</a>.',
+```
+js/i18n.js, French:
+```
+'pricing-audience-note': 'Ce sont des tarifs de départ pour les entreprises : les tarifs de tutorat pour aînés ne s’appliquent pas. Le travail est défini et confirmé par écrit avant de commencer. Pour le tutorat en IA pour aînés, voir <a href="https://seniors.aiwithrobert.com/fr/" style="color:inherit;text-decoration:underline">AI with Robert pour aînés</a>.',
+```
+index.html:
+```
+data-i18n="pricing-audience-note" style="margin-top:0.75rem;font-size:1.05rem">These are Business starting prices: Seniors tutoring rates do not apply. Work is scoped and confirmed in writing before it starts. For AI tu
 ```
 
 ### pricing-also

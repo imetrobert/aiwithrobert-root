@@ -82,15 +82,15 @@ data-i18n="ba-math-title">The arithmetic
 ### ba-math-text
 js/i18n.js, English:
 ```
-'ba-math-text': 'Two to three hours a week at $60 an hour is roughly $6,000 to $9,000 a year. Setting up one workflow starts at $2,000, paid once, on a subscription you already have.',
+'ba-math-text': 'Two to three hours a week at an assumed staff cost of $60 an hour, not a consulting fee, is roughly $6,000 to $9,000 a year. Setting up one workflow starts at $2,000, paid once, on a subscription you already have.',
 ```
 js/i18n.js, French:
 ```
-'ba-math-text': 'Deux à trois heures par semaine à 60 $ l’heure, c’est environ 6 000 $ à 9 000 $ par année. La mise en place d’un flux de travail commence à 2 000 $, payés une seule fois, sur un abonnement que vous avez déjà.',
+'ba-math-text': 'Deux à trois heures par semaine à un coût de main-d’œuvre présumé de 60 $ l’heure, et non des honoraires de consultation, c’est environ 6 000 $ à 9 000 $ par année. La mise en place d’un flux de travail commence à 2 000 $, payés une seule fois, sur un abonnement que vous avez déjà.',
 ```
 index.html:
 ```
-data-i18n="ba-math-text">Two to three hours a week at $60 an hour is roughly $6,000 to $9,000 a year. Setting up one workflow starts at $2,000, paid once, on a subsc
+data-i18n="ba-math-text">Two to three hours a week at an assumed staff cost of $60 an hour, not a consulting fee, is roughly $6,000 to $9,000 a year. Setting up one 
 ```
 
 ### ba-note

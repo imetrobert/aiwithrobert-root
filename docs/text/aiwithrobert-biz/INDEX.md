@@ -26,7 +26,8 @@
 - price2- (7 keys: price2-title, price2-amt, price2-unit, price2-i1, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/price2.md
 - price3- (7 keys: price3-title, price3-amt, price3-unit, price3-i1, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/price3.md
 - price4- (7 keys: price4-title, price4-amt, price4-unit, price4-i1, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/price4.md
-- pricing- (5 keys: pricing-title, pricing-subtitle, pricing-also, pricing-note, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/pricing.md
+- price5- (7 keys: price5-title, price5-amt, price5-unit, price5-i1, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/price5.md
+- pricing- (6 keys: pricing-title, pricing-subtitle, pricing-audience-note, pricing-also, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/pricing.md
 - process- (2 keys: process-title, process-subtitle): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/process.md
 - service1- (7 keys: service1-title, service1-desc, service1-item1, service1-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/service1.md
 - service2- (8 keys: service2-title, service2-desc, service2-item1, service2-item2, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/service2.md
