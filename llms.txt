@@ -13,8 +13,8 @@ service has its own website and its own rates, and there is no single rate for b
   Patient, one-on-one AI and technology lessons for older adults and their families,
   in Côte Saint-Luc and Greater Montréal, at home or online.
 - AI with Robert for Business — https://biz.aiwithrobert.com (French: https://biz.aiwithrobert.com/fr/)
-  AI consulting, workflow automation and training for small businesses of about 5–20
-  people in Greater Montréal.
+  AI consulting, workflow automation and training for independent professionals, solo
+  business owners and small businesses of up to 20 people in Greater Montréal.
 
 ## Related, separate site
 - https://www.imetrobert.com — Robert Simon's personal professional profile and AI
