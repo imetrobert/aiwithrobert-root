@@ -1,0 +1,8 @@
+@@@ FILE: llms.txt
+@@@ FIND
+  AI consulting, workflow automation and training for small businesses of about 5–20
+  people in Greater Montréal.
+@@@ REPLACE
+  AI consulting, workflow automation and training for independent professionals, solo
+  business owners and small businesses of up to 20 people in Greater Montréal.
+@@@ END
