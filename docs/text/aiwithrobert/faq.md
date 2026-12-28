@@ -30,7 +30,7 @@ js/i18n.js, English:
 ```
 js/i18n.js, French:
 ```
-'faq-subtitle': "Tout ce qu'il faut savoir sur le tutoriel IA et la formation technologique avec Robert à Montréal.",
+'faq-subtitle': "Tout ce qu'il faut savoir sur le tutorat IA et la formation technologique avec Robert à Montréal.",
 ```
 index.html:
 ```
@@ -44,7 +44,7 @@ js/i18n.js, English:
 ```
 js/i18n.js, French:
 ```
-'faq-q-who':        "Qui offre du tutoriel IA et de la formation technologique aux aînés à Montréal?",
+'faq-q-who':        "Qui offre du tutorat IA et de la formation technologique aux aînés à Montréal?",
 ```
 index.html:
 ```
@@ -86,7 +86,7 @@ js/i18n.js, English:
 ```
 js/i18n.js, French:
 ```
-'faq-a-chatgpt':    "Les aînés peuvent apprendre ChatGPT avec Robert Simon lors de séances de tutoriel IA individuelles — à domicile ou par appel vidéo. Étape par étape, sans jargon. Aucune expérience requise. Appel découverte gratuit au <strong>514-250-8491</strong>. <a href=\"#pricing\">Voir les tarifs du tutorat pour aînés</a>.",
+'faq-a-chatgpt':    "Les aînés peuvent apprendre ChatGPT avec Robert Simon lors de séances de tutorat IA individuelles — à domicile ou par appel vidéo. Étape par étape, sans jargon. Aucune expérience requise. Appel découverte gratuit au <strong>514-250-8491</strong>. <a href=\"#pricing\">Voir les tarifs du tutorat pour aînés</a>.",
 ```
 index.html:
 ```
@@ -128,7 +128,7 @@ js/i18n.js, English:
 ```
 js/i18n.js, French:
 ```
-'faq-q-cost':       'Combien coûte le tutoriel IA pour aînés à Montréal?',
+'faq-q-cost':       'Combien coûte le tutorat IA pour aînés à Montréal?',
 ```
 index.html:
 ```
@@ -212,7 +212,7 @@ js/i18n.js, English:
 ```
 js/i18n.js, French:
 ```
-'faq-q-home':       'Robert se déplace-t-il à domicile pour le tutoriel IA?',
+'faq-q-home':       'Robert se déplace-t-il à domicile pour le tutorat IA?',
 ```
 index.html:
 ```
@@ -226,7 +226,7 @@ js/i18n.js, English:
 ```
 js/i18n.js, French:
 ```
-'faq-a-home':       'Oui. Robert effectue des <strong>visites à domicile pour tutoriel IA et formation technologique</strong> partout à Montréal. Des séances en ligne par appel vidéo sont également disponibles. <a href="#pricing">Voir les tarifs du tutorat pour aînés</a>.',
+'faq-a-home':       'Oui. Robert effectue des <strong>visites à domicile pour tutorat IA et formation technologique</strong> partout à Montréal. Des séances en ligne par appel vidéo sont également disponibles. <a href="#pricing">Voir les tarifs du tutorat pour aînés</a>.',
 ```
 index.html:
 ```

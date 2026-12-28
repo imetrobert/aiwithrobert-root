@@ -30,7 +30,7 @@ js/i18n.js, English:
 ```
 js/i18n.js, French:
 ```
-'service1-desc':   'Tutoriel IA sur mesure à Montréal :',
+'service1-desc':   'Tutorat IA sur mesure à Montréal :',
 ```
 index.html:
 ```

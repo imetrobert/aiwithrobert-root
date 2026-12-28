@@ -30,7 +30,7 @@ js/i18n.js, English:
 ```
 js/i18n.js, French:
 ```
-'service3-desc':   "Tutoriel IA adapté à votre emploi du temps :",
+'service3-desc':   "Tutorat IA adapté à votre emploi du temps :",
 ```
 index.html:
 ```

@@ -16,7 +16,7 @@ js/i18n.js, English:
 ```
 js/i18n.js, French:
 ```
-'entity-aside': '<strong>AI with Robert</strong> — Tutoriel IA &amp; formation technologique pour aînés à Montréal, QC. Robert Simon enseigne ChatGPT, sécurité Internet, sécurité des courriels, smartphones &amp; appels vidéo. À domicile · En ligne · Ateliers IA · Appel découverte gratuit 30 min. Voir les tarifs du tutorat pour aînés. <a href="tel:514-250-8491">514-250-8491</a> &nbsp;·&nbsp; <a href="mailto:seniors@aiwithrobert.com">seniors@aiwithrobert.com</a>',
+'entity-aside': '<strong>AI with Robert</strong> — Tutorat IA &amp; formation technologique pour aînés à Montréal, QC. Robert Simon enseigne ChatGPT, sécurité Internet, sécurité des courriels, smartphones &amp; appels vidéo. À domicile · En ligne · Ateliers IA · Appel découverte gratuit 30 min. Voir les tarifs du tutorat pour aînés. <a href="tel:514-250-8491">514-250-8491</a> &nbsp;·&nbsp; <a href="mailto:seniors@aiwithrobert.com">seniors@aiwithrobert.com</a>',
 ```
 index.html:
 ```

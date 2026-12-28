@@ -30,7 +30,7 @@ js/i18n.js, English:
 ```
 js/i18n.js, French:
 ```
-'contact-subtitle':  "Besoin d'un tutoriel IA ou d'aide technologique à Montréal ? Remplissez le formulaire ci-dessous ou envoyez-moi un courriel.",
+'contact-subtitle':  "Besoin d'un tutorat IA ou d'aide technologique à Montréal ? Remplissez le formulaire ci-dessous ou envoyez-moi un courriel.",
 ```
 index.html:
 ```
@@ -44,7 +44,7 @@ js/i18n.js, English:
 ```
 js/i18n.js, French:
 ```
-'contact-heading':   'Tutoriel IA &amp; Formation Technologique à Montréal et ses Environs',
+'contact-heading':   'Tutorat IA &amp; Formation Technologique à Montréal et ses Environs',
 ```
 index.html:
 ```

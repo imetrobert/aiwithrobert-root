@@ -16,7 +16,7 @@ js/i18n.js, English:
 ```
 js/i18n.js, French:
 ```
-'footer-tagline':  'Tutoriel IA &amp; Formation Technologique pour Aînés à Montréal, Québec',
+'footer-tagline':  'Tutorat IA &amp; Formation Technologique pour Aînés à Montréal, Québec',
 ```
 index.html:
 ```

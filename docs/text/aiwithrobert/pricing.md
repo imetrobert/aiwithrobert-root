@@ -30,7 +30,7 @@ js/i18n.js, English:
 ```
 js/i18n.js, French:
 ```
-'pricing-subtitle': 'Tutoriel IA et formation technologique abordables pour les aînés à Montréal. Prix en CAD. Aucun frais caché.',
+'pricing-subtitle': 'Tutorat IA et formation technologique abordables pour les aînés à Montréal. Prix en CAD. Aucun frais caché.',
 ```
 index.html:
 ```
@@ -40,11 +40,11 @@ data-i18n="pricing-subtitle">Affordable AI tutoring and technology training for 
 ### pricing-audience-note
 js/i18n.js, English:
 ```
-'pricing-audience-note': 'These rates are for Seniors tutoring only, not Business consulting. For AI consulting and team training, see <a href="https://biz.aiwithrobert.com/" style="color:inherit;text-decoration:underline">AI With Robert for Business</a>.',
+'pricing-audience-note': 'These rates are for Seniors tutoring only, not Business consulting. For AI consulting and team training, see <a href="https://biz.aiwithrobert.com/?lang=en" style="color:inherit;text-decoration:underline">AI With Robert for Business</a>.',
 ```
 js/i18n.js, French:
 ```
-'pricing-audience-note': 'Ces tarifs s\'appliquent uniquement au tutorat pour aînés, et non aux services-conseils aux entreprises. Pour la consultation en IA et la formation d\'équipe, voir <a href="https://biz.aiwithrobert.com/fr/" style="color:inherit;text-decoration:underline">AI With Robert pour entreprises</a>.',
+'pricing-audience-note': 'Ces tarifs s\'appliquent uniquement au tutorat pour aînés, et non aux services-conseils aux entreprises. Pour la consultation en IA et la formation d\'équipe, voir <a href="https://biz.aiwithrobert.com/?lang=en" style="color:inherit;text-decoration:underline">AI With Robert pour entreprises</a>.',
 ```
 index.html:
 ```
