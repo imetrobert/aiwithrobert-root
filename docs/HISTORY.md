@@ -49,3 +49,4 @@ Every repo has `docs/HISTORY.md` (decisions and why). Raw link pattern: https://
 - 2026-12-05 (later): red-run emails made paste-free for Instinct: the red-run page now links the refused change file, so a red "Apply change file" email uses the normal red-run prompt (no pasting of the note or the file); PROMPT-BUILDER v13 adds a worked red-run example, "several failure emails at once" and the ~3-minute timing.
 - 2026-12-27: hub first screen (title, description, subtitle, new paragraph with a link to each branch, EN and FR) now names the two services and says each has its own rates, so a brand search shows two separate branches.
 - 2026-12-28: hub H1 now names the business and both services, and a six-question FAQ (with matching FAQPage data) sits between the cards and the footer, in English and French.
+- 2026-12-28: hub robots.txt names the same AI crawlers as the two service sites, and the Organization sameAs now lists both YouTube channels and imetrobert.com.
