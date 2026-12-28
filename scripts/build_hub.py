@@ -50,7 +50,23 @@ T = {
   branches="{seniors} offers AI and technology tutoring, and {business} offers AI consulting, workflow automation and team training. There's no single rate for both services. Choose a service for its pricing.",
   who="Robert Simon · 25+ years in technology · Côte Saint-Luc, Montréal · English &amp; French",
   jump="Business owner? Go to AI with Robert for Business ↓",
+  h1="AI with Robert: AI tutoring for seniors and AI consulting for businesses",
   choose="Choose the area you need help with",
+  faq_h="Frequently asked questions",
+  faq=[
+   ("What is AI with Robert?",
+    'AI with Robert is an independent practice of Robert Simon in Greater Montréal with two separate services: AI tutoring for seniors and AI consulting for small businesses. Both are offered in English and French, and there is no single rate for both.'),
+   ("Who is Robert Simon?",
+    'Robert Simon is the founder and owner of AI with Robert, with 25+ years in technology, based in Côte-Saint-Luc. AI with Robert is independent and not affiliated with, sponsored by or endorsed by any employer, including Bell Canada.'),
+   ("What are the two services?",
+    'Patient one-on-one AI and technology lessons for seniors, at home or online. AI consulting, workflow automation and team training for small businesses.'),
+   ("How do the two services differ?",
+    'They serve different audiences in different formats: lessons and workshops for seniors and their families, and scoped consulting and training for small businesses and professional practices. Each is priced separately.'),
+   ("Where can I find the prices for seniors?",
+    'See the <a href="https://seniors.aiwithrobert.com/?lang=en#pricing">pricing section of the Seniors site</a>.'),
+   ("Where can I find the prices for businesses?",
+    'See the <a href="https://biz.aiwithrobert.com/?lang=en#pricing">pricing section of the Business site</a>.'),
+  ],
   foot="Robert Simon · Côte Saint-Luc, Québec", indep="AI with Robert is an independent practice of Robert Simon. It is not affiliated with, sponsored by or endorsed by any employer, including Bell Canada.", contact="Questions? Write to me at", langlabel="Language"),
  "fr": dict(path="/fr/", html_lang="fr-CA", og_locale="fr_CA",
   title="AI with Robert | Tutorat en IA pour aînés et consultation en IA pour entreprises",
@@ -60,7 +76,23 @@ T = {
   branches="{seniors} offre du tutorat en IA et en technologie, et {business} offre des services de consultation en IA, d'automatisation des flux de travail et de formation d'équipe. Chaque service a sa propre tarification. Choisissez le service qui vous intéresse.",
   who="Robert Simon · plus de 25 ans en technologie · Côte-Saint-Luc (Montréal) · français et anglais",
   jump="Propriétaire d’entreprise? Allez à AI with Robert pour entreprises ↓",
+  h1="AI with Robert : tutorat en IA pour aînés et consultation en IA pour entreprises",
   choose="Choisissez le domaine qui vous intéresse",
+  faq_h="Questions fréquentes",
+  faq=[
+   ("Qu’est-ce qu’AI with Robert?",
+    'AI with Robert est une pratique indépendante de Robert Simon, dans le Grand Montréal, qui propose deux services distincts : le tutorat en IA pour aînés et la consultation en IA pour les petites entreprises. Les deux sont offerts en français et en anglais, et il n’y a pas de tarif unique pour les deux.'),
+   ("Qui est Robert Simon?",
+    'Robert Simon est le fondateur et propriétaire d’AI with Robert; il compte plus de 25 ans en technologie et est établi à Côte-Saint-Luc. AI with Robert est indépendante : elle n’est affiliée à aucun employeur, ni commanditée ou approuvée par aucun d’eux, y compris Bell Canada.'),
+   ("Quels sont les deux services?",
+    'Des cours individuels et patients d’IA et de technologie pour aînés, à domicile ou en ligne. De la consultation en IA, de l’automatisation des flux de travail et de la formation d’équipe pour les petites entreprises.'),
+   ("En quoi les deux services sont-ils différents?",
+    'Ils s’adressent à des publics différents dans des formats différents : des cours et des ateliers pour les aînés et leurs proches, et de la consultation et de la formation à portée définie pour les petites entreprises et les cabinets professionnels. Chacun a sa propre tarification.'),
+   ("Où trouver les prix pour les aînés?",
+    'Consultez la <a href="https://seniors.aiwithrobert.com/fr/#pricing">section des tarifs du site pour aînés</a>.'),
+   ("Où trouver les prix pour les entreprises?",
+    'Consultez la <a href="https://biz.aiwithrobert.com/fr/#pricing">section des tarifs du site pour entreprises</a>.'),
+  ],
   foot="Robert Simon · Côte-Saint-Luc (Québec)", indep="AI with Robert est une pratique indépendante de Robert Simon. Elle n’est affiliée à aucun employeur, ni commanditée ou approuvée par aucun d’eux, y compris Bell Canada.", contact="Une question? Écrivez-moi à", langlabel="Langue"),
 }
 
@@ -156,6 +188,10 @@ def jsonld(k):
          "publisher": {"@id": org}, "inLanguage": ["en-CA", "fr-CA"]},
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": t["title"],
          "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": org}, "inLanguage": t["html_lang"]},
+        {"@type": "FAQPage", "@id": url + "#faq", "url": url, "inLanguage": t["html_lang"],
+         "isPartOf": {"@id": url + "#webpage"},
+         "mainEntity": [{"@type": "Question", "name": q,
+                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]},
     ]
     return '<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1) + "\n</script>\n"
 
@@ -173,6 +209,7 @@ def page(k):
     branches = t["branches"].format(**links)
     tel = "tel:+1" + PHONE.replace("-", "")
     robots = '<meta name="robots" content="noindex, follow">\n' if NOINDEX else ""
+    faq = "\n".join('<h3>%s</h3>\n<p class="who branches">%s</p>' % qa for qa in t["faq"])
     return f"""<!DOCTYPE html>
 <html lang="{t["html_lang"]}">
 <head>
@@ -210,11 +247,16 @@ def page(k):
 <p class="jump"><a href="#card-business">{t["jump"]}</a></p>
 </header>
 <main class="areas">
-<h1>{t["choose"]}</h1>
+<h1>{t["h1"]}</h1>
+<p class="who branches">{t["choose"]}</p>
 <div class="grid">
 {cards}
 </div>
 </main>
+<section class="hero">
+<h2 class="sub">{t["faq_h"]}</h2>
+{faq}
+</section>
 <footer class="foot">
 <p class="contact">{t["contact"]} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p>{t["foot"]}</p>
