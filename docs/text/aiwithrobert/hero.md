@@ -40,15 +40,15 @@ data-i18n="hero-tagline">Patient, personalized AI tutoring and internet training
 ### hero-area-note
 js/i18n.js, English:
 ```
-'hero-area-note': 'Serving seniors across all of Montreal — including Côte Saint-Luc, Hampstead, NDG, and Westmount — in person or online.',
+'hero-area-note': 'Serving seniors across all of Montreal — including Côte Saint-Luc, Hampstead, NDG, Westmount, Montreal-Ouest, Côte-des-Neiges, and Pointe-Claire — in person or online.',
 ```
 js/i18n.js, French:
 ```
-'hero-area-note': "Au service des aînés de tout Montréal — y compris Côte Saint-Luc, Hampstead, NDG et Westmount — en personne ou en ligne.",
+'hero-area-note': "Au service des aînés de tout Montréal — y compris Côte Saint-Luc, Hampstead, NDG, Westmount, Montréal-Ouest, Côte-des-Neiges et Pointe-Claire — en personne ou en ligne.",
 ```
 index.html:
 ```
-data-i18n="hero-area-note">Serving seniors across all of Montreal — including Côte Saint-Luc, Hampstead, NDG, and Westmount — in person or online.
+data-i18n="hero-area-note">Serving seniors across all of Montreal — including Côte Saint-Luc, Hampstead, NDG, Westmount, Montreal-Ouest, Côte-des-Neiges, and Pointe-Cl
 ```
 
 ### hero-cta

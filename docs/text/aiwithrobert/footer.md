@@ -68,15 +68,15 @@ data-i18n="footer-hub-link">AI with Robert main site
 ### footer-serving
 js/i18n.js, English:
 ```
-'footer-serving':  'Serving all of Montreal, including Côte Saint-Luc, Hampstead, NDG &amp; Westmount',
+'footer-serving':  'Serving all of Montreal, including Côte Saint-Luc, Hampstead, NDG, Westmount, Montreal-Ouest, Côte-des-Neiges &amp; Pointe-Claire',
 ```
 js/i18n.js, French:
 ```
-'footer-serving':  'Desservant tout Montréal, y compris Côte Saint-Luc, Hampstead, NDG &amp; Westmount',
+'footer-serving':  'Desservant tout Montréal, y compris Côte Saint-Luc, Hampstead, NDG, Westmount, Montréal-Ouest, Côte-des-Neiges &amp; Pointe-Claire',
 ```
 index.html:
 ```
-data-i18n="footer-serving">Serving all of Montreal, including Côte Saint-Luc, Hampstead, NDG &amp; Westmount
+data-i18n="footer-serving">Serving all of Montreal, including Côte Saint-Luc, Hampstead, NDG, Westmount, Montreal-Ouest, Côte-des-Neiges &amp; Pointe-Claire
 ```
 
 ### footer-guides

@@ -65,6 +65,34 @@ index.html:
 data-i18n="faq-a-what">AI With Robert for Business is the consulting practice of Robert Simon, an independent AI consultant based in Montréal, Quebec. I help indep
 ```
 
+### faq-q-feascheck
+js/i18n.js, English:
+```
+'faq-q-feascheck': 'What is the free AI feasibility check?',
+```
+js/i18n.js, French:
+```
+'faq-q-feascheck': 'Qu’est-ce que l’évaluation gratuite de faisabilité en IA?',
+```
+index.html:
+```
+data-i18n="faq-q-feascheck">What is the free AI feasibility check?
+```
+
+### faq-a-feascheck
+js/i18n.js, English:
+```
+'faq-a-feascheck': 'It is a free, short preliminary check of where AI can actually help your small business, looking at the AI subscriptions you already pay for and the tasks that repeat. It is the first step before any paid work, with no cost and no commitment, and you can <a href="#feas-check" style="color:inherit;text-decoration:underline">start the check here</a>. Afterwards, there is an optional free 15-minute call to go through your result.',
+```
+js/i18n.js, French:
+```
+'faq-a-feascheck': 'C’est une courte évaluation préliminaire et gratuite de ce que l’IA peut réellement apporter à votre petite entreprise, à partir des abonnements d’IA que vous payez déjà et des tâches qui se répètent. C’est la première étape avant tout travail payant, sans frais et sans engagement, et vous pouvez <a href="#feas-check" style="color:inherit;text-decoration:underline">faire l’évaluation ici</a>. Ensuite, un appel gratuit de 15 minutes est offert, si vous le souhaitez, pour passer en revue votre résultat.',
+```
+index.html:
+```
+data-i18n="faq-a-feascheck">It is a free, short preliminary check of where AI can actually help your small business, looking at the AI subscriptions you already pay for
+```
+
 ### faq-q-different
 js/i18n.js, English:
 ```
@@ -343,6 +371,62 @@ js/i18n.js, French:
 index.html:
 ```
 data-i18n="faq-a-inperson">Both. I run in-person workshops and meetings across Greater Montréal, as well as virtual sessions.
+```
+
+### faq-q-csl
+js/i18n.js, English:
+```
+'faq-q-csl': 'Do you offer AI consulting in Côte-Saint-Luc?',
+```
+js/i18n.js, French:
+```
+'faq-q-csl': 'Offrez-vous de la consultation en IA à Côte-Saint-Luc?',
+```
+index.html:
+```
+data-i18n="faq-q-csl">Do you offer AI consulting in Côte-Saint-Luc?
+```
+
+### faq-a-csl
+js/i18n.js, English:
+```
+'faq-a-csl': 'Yes. I offer practical AI consulting for small businesses in Côte-Saint-Luc and in Montréal’s West End, from Côte-Saint-Luc to Pointe-Claire, in person or online. The rest of Greater Montréal is also served, as a secondary area.',
+```
+js/i18n.js, French:
+```
+'faq-a-csl': 'Oui. J’offre une consultation pratique en IA aux petites entreprises de Côte-Saint-Luc et de l’ouest de Montréal, de Côte-Saint-Luc à Pointe-Claire, en personne ou en ligne. Le reste du Grand Montréal est aussi desservi, comme secteur secondaire.',
+```
+index.html:
+```
+data-i18n="faq-a-csl">Yes. I offer practical AI consulting for small businesses in Côte-Saint-Luc and in Montréal’s West End, from Côte-Saint-Luc to Pointe-Claire
+```
+
+### faq-q-westend
+js/i18n.js, English:
+```
+'faq-q-westend': 'Where can small businesses in Montreal’s West End get AI training for their employees?',
+```
+js/i18n.js, French:
+```
+'faq-q-westend': 'Où les petites entreprises de l’ouest de Montréal peuvent-elles obtenir une formation en IA pour leurs employés?',
+```
+index.html:
+```
+data-i18n="faq-q-westend">Where can small businesses in Montreal’s West End get AI training for their employees?
+```
+
+### faq-a-westend
+js/i18n.js, English:
+```
+'faq-a-westend': 'AI With Robert runs hands-on AI training for employees of small businesses across the West End, from Côte-Saint-Luc to Pointe-Claire, in person at your location or online, and across Greater Montréal.',
+```
+js/i18n.js, French:
+```
+'faq-a-westend': 'AI With Robert pour entreprises offre une formation pratique en IA aux employés des petites entreprises partout dans l’ouest de Montréal, de Côte-Saint-Luc à Pointe-Claire, en personne dans vos locaux ou en ligne, ainsi que dans le Grand Montréal.',
+```
+index.html:
+```
+data-i18n="faq-a-westend">AI With Robert runs hands-on AI training for employees of small businesses across the West End, from Côte-Saint-Luc to Pointe-Claire, in per
 ```
 
 ### faq-q-results

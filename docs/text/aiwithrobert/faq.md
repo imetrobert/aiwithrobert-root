@@ -110,11 +110,11 @@ data-i18n="faq-q-areas">What areas near Montreal does AI with Robert serve?
 ### faq-a-areas
 js/i18n.js, English:
 ```
-'faq-a-areas':      'AI with Robert serves seniors <strong>across all of Montreal</strong>, including <strong>Côte Saint-Luc, Hampstead, NDG (Notre-Dame-de-Grâce), Westmount</strong>, and every other neighborhood. Online sessions available anywhere in Quebec.',
+'faq-a-areas':      'AI with Robert serves seniors <strong>across all of Montreal</strong>, including <strong>Côte Saint-Luc, Hampstead, NDG (Notre-Dame-de-Grâce), Westmount, Montreal-Ouest, Côte-des-Neiges, Pointe-Claire</strong>, and every other neighborhood. Online sessions available anywhere in Quebec.',
 ```
 js/i18n.js, French:
 ```
-'faq-a-areas':      "AI with Robert dessert les aînés de <strong>tout Montréal</strong>, y compris <strong>Côte Saint-Luc, Hampstead, NDG (Notre-Dame-de-Grâce), Westmount</strong> et tous les autres quartiers. Séances en ligne disponibles partout au Québec.",
+'faq-a-areas':      "AI with Robert dessert les aînés de <strong>tout Montréal</strong>, y compris <strong>Côte Saint-Luc, Hampstead, NDG (Notre-Dame-de-Grâce), Westmount, Montréal-Ouest, Côte-des-Neiges, Pointe-Claire</strong> et tous les autres quartiers. Séances en ligne disponibles partout au Québec.",
 ```
 index.html:
 ```

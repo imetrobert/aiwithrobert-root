@@ -12,7 +12,7 @@
 - contact- (3 keys: contact-title, contact-subtitle, contact-other): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/contact.md
 - entity- (1 keys: entity-aside): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/entity.md
 - exp- (4 keys: exp-years, exp-bell, exp-bilingual, exp-workshops): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/exp.md
-- faq- (28 keys: faq-title, faq-subtitle, faq-q-what, faq-a-what, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/faq.md
+- faq- (34 keys: faq-title, faq-subtitle, faq-q-what, faq-a-what, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/faq.md
 - feas- (3 keys: feas-title, feas-intro, feas-noscript): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/feas.md
 - footer- (7 keys: footer-tagline, footer-services, footer-serving, footer-pages, ...): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/footer.md
 - geo- (1 keys: geo-summary): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/geo.md

@@ -3,5 +3,5 @@
 Every piece of wording on the bilingual sites, with the exact lines to copy as FIND text.
 
 - Seniors site: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert/INDEX.md (153 keys)
-- Business site: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/INDEX.md (251 keys)
+- Business site: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-biz/INDEX.md (257 keys)
 - Quebec planner, English to French: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/text/aiwithrobert-retireqc/INDEX.md (907 entries)
