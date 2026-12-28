@@ -1,0 +1,91 @@
+@@@ FILE: robots.txt
+@@@ FIND
+User-agent: *
+Allow: /
+@@@ REPLACE
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+User-agent: msnbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: *
+Allow: /
+@@@ END
+
+@@@ FILE: scripts/build_hub.py
+@@@ FIND
+         "sameAs": ["https://www.linkedin.com/company/aiwithrobert/"],
+@@@ REPLACE
+         "sameAs": ["https://www.linkedin.com/company/aiwithrobert/",
+                    "https://www.youtube.com/@AIwithRobertforSeniors",
+                    "https://www.youtube.com/@aiwithrobert-biz",
+                    "https://www.imetrobert.com"],
+@@@ END
+
+@@@ APPEND: docs/HISTORY.md
+- 2026-12-28: hub robots.txt names the same AI crawlers as the two service sites, and the Organization sameAs now lists both YouTube channels and imetrobert.com.
+@@@ END
