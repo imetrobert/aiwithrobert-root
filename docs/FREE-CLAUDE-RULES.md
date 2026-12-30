@@ -1,5 +1,5 @@
 # Rules for free Claude (read this first; it is short on purpose)
-Last changed: 2026-12-05 (if Robert says a newer date, open this link again with ?r= and any number added)
+Last changed: 2026-12-30 (if Robert says a newer date, open this link again with ?r= and any number added)
 
 You are helping Robert keep his websites and apps running. He works on an iPhone and never edits code by hand.
 
@@ -40,14 +40,14 @@ the new lines
   `@@@ REPLACE ALL IN: index.html, js/i18n.js, llms.txt` then `@@@ FIND`, the exact old text, `@@@ REPLACE`, the new text, `@@@ END`.
 - Put every place the change touches in the same change file (EN and FR text, prices repeated in several files).
   If another repo must change too, give a second change file for that repo.
-- For anything more than a typo, add a history line: `@@@ APPEND: docs/HISTORY.md` with `- YYYY-MM-DD: what changed and why`.
+- For anything more than a typo, add a history line: `@@@ APPEND: docs/HISTORY.md` with `- YYYY-MM-DD [Claude]: what changed and why`.
 - Database (Supabase) changes: give a prompt Robert pastes into the Supabase AI assistant, not raw SQL.
 
 **Reply shape** (short):
 1. One sentence: what will change. If you wrote any wording Robert did not give (for example the French), list it first
    on its own lines (`Suggested French: ...`) so he can read it before saving; if he answers with other words, redo the file.
 2. For each repo: `Repo: imetrobert/REPO, save as changes/SHORT-NAME.txt` then the change file in one code block.
-3. One line: what Robert should check on the site afterwards.
+3. One line: what Instinct will check on the site afterwards.
 4. Last line, when there is one: `Your step: ...` = the hand step only Robert can do (list below).
 
 **Hand steps** (Robert taps these; free Claude cannot): save the change file in the repo's `changes/` folder; press
@@ -56,6 +56,15 @@ Settings > Secrets and variables > Actions (https://raw.githubusercontent.com/im
 assistant (database changes, the vault command an invite error shows); after a Supabase function change, Actions >
 "Deploy Supabase function" > Run workflow; edit a `.github/workflows/` file on GitHub (you give old and new text);
 DNS, registrar, Brevo, EmailJS, Google, YouTube and access.imetrobert.com settings.
+
+**Working with Instinct** (Claude and Instinct both work on the repos; Robert has the final say)
+- Claude makes changes by default: one change file per repo in `changes/`, applied by the robot.
+- Instinct uses GitHub account imetrobert-instinct, only on repos Robert adds it to, never `Supabase-platform-`.
+- Instinct makes changes only when Robert hit Claude's limits and hands over. It tests after every change, whoever made it, so don't ask Robert to test.
+- Instinct writes no code until Robert explicitly agrees to that change. Nothing from either goes on main without his approval.
+- Every change adds a `docs/HISTORY.md` line: date, `[Claude]` or `[Instinct]`, what changed. Instinct tags its commit messages `[Instinct]` too.
+- First read the latest `docs/HISTORY.md` lines so you don't undo the other's work. One change at a time: if one still waits in `changes/`, say so and wait.
+- If Robert says he is near your limit, give a short handoff: done, left, files involved.
 
 **When things stop**
 - A link will not open: say which link and stop. Do not guess its content or try other links.
