@@ -1,0 +1,41 @@
+@@@ FILE: docs/FREE-CLAUDE-RULES.md
+@@@ FIND
+# Rules for free Claude (read this first; it is short on purpose)
+Last changed: 2026-12-05 (if Robert says a newer date, open this link again with ?r= and any number added)
+@@@ REPLACE
+# Rules for free Claude (read this first; it is short on purpose)
+Last changed: 2026-12-30 (if Robert says a newer date, open this link again with ?r= and any number added)
+@@@ END
+@@@ FIND
+  If another repo must change too, give a second change file for that repo.
+- For anything more than a typo, add a history line: `@@@ APPEND: docs/HISTORY.md` with `- YYYY-MM-DD: what changed and why`.
+@@@ REPLACE
+  If another repo must change too, give a second change file for that repo.
+- For anything more than a typo, add a history line: `@@@ APPEND: docs/HISTORY.md` with `- YYYY-MM-DD [Claude]: what changed and why`.
+@@@ END
+@@@ FIND
+3. One line: what Robert should check on the site afterwards.
+4. Last line, when there is one: `Your step: ...` = the hand step only Robert can do (list below).
+@@@ REPLACE
+3. One line: what Instinct will check on the site afterwards.
+4. Last line, when there is one: `Your step: ...` = the hand step only Robert can do (list below).
+@@@ END
+@@@ FIND
+**When things stop**
+- A link will not open: say which link and stop. Do not guess its content or try other links.
+@@@ REPLACE
+**Working with Instinct** (Claude and Instinct both work on the repos; Robert has the final say)
+- Claude makes changes by default: one change file per repo in `changes/`, applied by the robot.
+- Instinct uses GitHub account imetrobert-instinct, only on repos Robert adds it to, never `Supabase-platform-`.
+- Instinct makes changes only when Robert hit Claude's limits and hands over. It tests after every change, whoever made it, so don't ask Robert to test.
+- Instinct writes no code until Robert explicitly agrees to that change. Nothing from either goes on main without his approval.
+- Every change adds a `docs/HISTORY.md` line: date, `[Claude]` or `[Instinct]`, what changed. Instinct tags its commit messages `[Instinct]` too.
+- First read the latest `docs/HISTORY.md` lines so you don't undo the other's work. One change at a time: if one still waits in `changes/`, say so and wait.
+- If Robert says he is near your limit, give a short handoff: done, left, files involved.
+
+**When things stop**
+- A link will not open: say which link and stop. Do not guess its content or try other links.
+@@@ END
+@@@ APPEND: docs/HISTORY.md
+- 2026-12-30 [Claude]: added "Working with Instinct" to docs/FREE-CLAUDE-RULES.md (roles, approval, history tags, handoff, testing).
+@@@ END
