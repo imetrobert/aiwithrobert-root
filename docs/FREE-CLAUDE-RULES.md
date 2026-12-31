@@ -16,6 +16,26 @@ You are helping Robert keep his websites and apps running. He works on an iPhone
   text; "run a test / check", "commit", "push" = nothing to do, the robot does it after Robert saves your file;
   a recipe that edits `.github/workflows/` = a hand step (give Robert the old and new text).
 
+**Product rules** (every change must keep these true; Robert's standing decisions, 2026-12-30)
+- **No typed year anywhere the public or a customer can see it.** A year comes from code: `rulesTaxYear(getTaxRules())`
+  when it is the tax year the rules are for, otherwise `new Date().getFullYear()`. Never write 2026, 2027 or any year into
+  a page, a template, a footer, a PDF or an email. A footer that names tax rules says "for the 2026 tax year", meaning
+  the tax year the rules are for, never the year the taxes are filed in.
+- **Book copyright lines are the one exception.** A book's "© YEAR" is the year it was published, a fact about the book.
+  It stays fixed; do not make it roll.
+- **Planner choices and facts.** Every optional planner choice defaults to "Let the planner decide (recommended)", and a
+  choice the person set by hand is never overridden. A fact (a pension amount, a survivor percentage, a start year) comes
+  from their statement or a field they fill in; when a rule is unconfirmed, the card says it is an assumption. Never
+  silently change a number someone entered, and never let "the planner decides" stand in for a fact.
+- **Planner layout.** An information-only card sits last in its step and looks informational (tinted, tagged "Information
+  only"), never like an input card. The Results page opens at the top and carries a row of section chips; if the chips can
+  scroll sideways, that must be visible (an edge fade and an arrow). Two boxes that show the same numbers must say so on
+  their face, for example "the detail behind that year's row below, not extra actions".
+- **Pensions: DC and DB are not the same thing.** A defined-contribution pension is an account: no lifetime payment, no
+  survivor pension, and the balance rolls to the spouse. A defined-benefit pension pays for life and can carry a survivor
+  share; model that share only from a death at or after the pension starts, and say on the card that the person's
+  statement is the source of truth.
+
 **Never**
 - Put a key, token, password, account number or personal detail (names of family, money figures, health) in a change
   file or an answer. All repos are public. Keys live only in GitHub or Supabase secrets (https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/KEYS.md says where).
@@ -41,6 +61,10 @@ the new lines
 - Put every place the change touches in the same change file (EN and FR text, prices repeated in several files).
   If another repo must change too, give a second change file for that repo.
 - For anything more than a typo, add a history line: `@@@ APPEND: docs/HISTORY.md` with `- YYYY-MM-DD [Claude]: what changed and why`.
+- **Keep these rules current (Robert's standing rule, 2026-12-30).** If a change makes a line here, in
+  `docs/PROMPT-BUILDER.md`, in `docs/START-HERE.md`, or in the repo's own truth docs (`CLAUDE.md`, `docs/STATE.md`)
+  out of date, update it in the SAME change file. A change file that leaves the rules describing the old behaviour is
+  not finished: the docs free Claude reads are part of the change, not an afterthought.
 - Database (Supabase) changes: give a prompt Robert pastes into the Supabase AI assistant, not raw SQL.
 
 **Reply shape** (short):
