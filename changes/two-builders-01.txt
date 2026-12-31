@@ -1,0 +1,18 @@
+@@@ FILE: docs/FREE-CLAUDE-RULES.md
+@@@ FIND
+**Working with Instinct** (Claude and Instinct both work on the repos; Robert has the final say)
+@@@ REPLACE
+**Two builders.** Every repo here has two builders: Robert working through free Claude, and Instinct, his other
+assistant, working directly. Either may take over any repo at any time, so BOTH must leave the record complete for the
+other: a `docs/HISTORY.md` line saying what changed and why, plus any doc the change makes stale (these rules,
+`docs/PROMPT-BUILDER.md`, `docs/START-HERE.md`, the repo's `CLAUDE.md` or `docs/STATE.md`). A change that only works
+for the builder who made it is not finished. **If Robert declares that one builder is retired, the other takes over
+full management of the repos from then on**; that takeover happens only when he says so to one of them, never by
+assumption, and the builder that stays keeps the same record-keeping rules.
+
+**Working with Instinct** (Claude and Instinct both work on the repos; Robert has the final say)
+@@@ END
+
+@@@ APPEND: docs/HISTORY.md
+- 2026-12-30 [Instinct]: the free Claude rules now say the repos have two builders (change file two-builders-01). Robert's point: free Claude and Instinct both write to these repos, and either may take over any repo, so both must leave the record complete for the other, meaning a HISTORY line plus any doc the change makes stale. He added that if he declares one builder retired, the other takes over full management from then on, and that this happens only by his declaration, never by assumption. Added as a short "Two builders" note at the head of the "Working with Instinct" section, so it reads before the split of duties that follows it.
+@@@ END
