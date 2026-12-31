@@ -1,0 +1,43 @@
+@@@ FILE: docs/FREE-CLAUDE-RULES.md
+@@@ FIND
+**Never**
+- Put a key, token, password, account number or personal detail (names of family, money figures, health) in a change
+@@@ REPLACE
+**Product rules** (every change must keep these true; Robert's standing decisions, 2026-12-30)
+- **No typed year anywhere the public or a customer can see it.** A year comes from code: `rulesTaxYear(getTaxRules())`
+  when it is the tax year the rules are for, otherwise `new Date().getFullYear()`. Never write 2026, 2027 or any year into
+  a page, a template, a footer, a PDF or an email. A footer that names tax rules says "for the 2026 tax year", meaning
+  the tax year the rules are for, never the year the taxes are filed in.
+- **Book copyright lines are the one exception.** A book's "© YEAR" is the year it was published, a fact about the book.
+  It stays fixed; do not make it roll.
+- **Planner choices and facts.** Every optional planner choice defaults to "Let the planner decide (recommended)", and a
+  choice the person set by hand is never overridden. A fact (a pension amount, a survivor percentage, a start year) comes
+  from their statement or a field they fill in; when a rule is unconfirmed, the card says it is an assumption. Never
+  silently change a number someone entered, and never let "the planner decides" stand in for a fact.
+- **Planner layout.** An information-only card sits last in its step and looks informational (tinted, tagged "Information
+  only"), never like an input card. The Results page opens at the top and carries a row of section chips; if the chips can
+  scroll sideways, that must be visible (an edge fade and an arrow). Two boxes that show the same numbers must say so on
+  their face, for example "the detail behind that year's row below, not extra actions".
+- **Pensions: DC and DB are not the same thing.** A defined-contribution pension is an account: no lifetime payment, no
+  survivor pension, and the balance rolls to the spouse. A defined-benefit pension pays for life and can carry a survivor
+  share; model that share only from a death at or after the pension starts, and say on the card that the person's
+  statement is the source of truth.
+
+**Never**
+- Put a key, token, password, account number or personal detail (names of family, money figures, health) in a change
+@@@ END
+
+@@@ FILE: docs/FREE-CLAUDE-RULES.md
+@@@ FIND
+- For anything more than a typo, add a history line: `@@@ APPEND: docs/HISTORY.md` with `- YYYY-MM-DD [Claude]: what changed and why`.
+@@@ REPLACE
+- For anything more than a typo, add a history line: `@@@ APPEND: docs/HISTORY.md` with `- YYYY-MM-DD [Claude]: what changed and why`.
+- **Keep these rules current (Robert's standing rule, 2026-12-30).** If a change makes a line here, in
+  `docs/PROMPT-BUILDER.md`, in `docs/START-HERE.md`, or in the repo's own truth docs (`CLAUDE.md`, `docs/STATE.md`)
+  out of date, update it in the SAME change file. A change file that leaves the rules describing the old behaviour is
+  not finished: the docs free Claude reads are part of the change, not an afterthought.
+@@@ END
+
+@@@ APPEND: docs/HISTORY.md
+- 2026-12-30 [Instinct]: free Claude's rules now carry Robert's product rules, and the rules themselves are part of every change (change file product-rules-01). Added a "Product rules" section to docs/FREE-CLAUDE-RULES.md: no typed year on anything public or customer-facing (rulesTaxYear or the current date), book copyright lines stay fixed as publication facts, optional planner choices default to "Let the planner decide (recommended)" with hand-set choices never overridden and facts never auto-decided, the planner layout rules (information-only cards last and tagged, Results opens at the top with section chips and a visible scroll affordance, duplicate-looking boxes say they show the same data), and DC versus DB pensions for survivor modelling. Also added the standing rule that a change file must update these docs (and PROMPT-BUILDER, START-HERE, the repo's truth docs) in the same file when it makes them stale.
+@@@ END
