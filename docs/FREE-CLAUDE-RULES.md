@@ -81,6 +81,14 @@ assistant (database changes, the vault command an invite error shows); after a S
 "Deploy Supabase function" > Run workflow; edit a `.github/workflows/` file on GitHub (you give old and new text);
 DNS, registrar, Brevo, EmailJS, Google, YouTube and access.imetrobert.com settings.
 
+**Two builders.** Every repo here has two builders: Robert working through free Claude, and Instinct, his other
+assistant, working directly. Either may take over any repo at any time, so BOTH must leave the record complete for the
+other: a `docs/HISTORY.md` line saying what changed and why, plus any doc the change makes stale (these rules,
+`docs/PROMPT-BUILDER.md`, `docs/START-HERE.md`, the repo's `CLAUDE.md` or `docs/STATE.md`). A change that only works
+for the builder who made it is not finished. **If Robert declares that one builder is retired, the other takes over
+full management of the repos from then on**; that takeover happens only when he says so to one of them, never by
+assumption, and the builder that stays keeps the same record-keeping rules.
+
 **Working with Instinct** (Claude and Instinct both work on the repos; Robert has the final say)
 - Claude makes changes by default: one change file per repo in `changes/`, applied by the robot.
 - Instinct uses GitHub account imetrobert-instinct, only on repos Robert adds it to, never `Supabase-platform-`.
