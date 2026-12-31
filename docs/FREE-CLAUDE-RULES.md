@@ -36,6 +36,11 @@ You are helping Robert keep his websites and apps running. He works on an iPhone
   share; model that share only from a death at or after the pension starts, and say on the card that the person's
   statement is the source of truth.
 
+- **Numbers are checked against the rules, not just the page.** After a change, prove the arithmetic with a numeric probe:
+  feed a known setup, read the figures the page produces, and compare them with what the rules say they must be (a 50%
+  survivor share on a 14,419 pension must read 7,139; a 20% early-retirement reduction must pay 80%). A page that loads
+  is not a number that is right.
+
 **Never**
 - Put a key, token, password, account number or personal detail (names of family, money figures, health) in a change
   file or an answer. All repos are public. Keys live only in GitHub or Supabase secrets (https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/KEYS.md says where).
