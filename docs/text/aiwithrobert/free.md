@@ -12,28 +12,28 @@ Rules: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/
 ### free-call-title
 js/i18n.js, English:
 ```
-'free-call-title': 'Free 30-Minute Discovery Call',
+'free-call-title': 'Book Your First Lesson',
 ```
 js/i18n.js, French:
 ```
-'free-call-title': 'Appel Découverte de 30 Minutes Offert',
+'free-call-title': 'Réservez votre première leçon',
 ```
 index.html:
 ```
-data-i18n="free-call-title">Free 30-Minute Discovery Call
+data-i18n="free-call-title">Book Your First Lesson
 ```
 
 ### free-call-text
 js/i18n.js, English:
 ```
-'free-call-text':  "Let's chat about your goals with no pressure or obligation",
+'free-call-text':  'Call or email to book your first lesson, or to ask a question. No experience needed.',
 ```
 js/i18n.js, French:
 ```
-'free-call-text':  'Discutons de vos besoins, sans aucun engagement',
+'free-call-text':  'Appelez ou écrivez pour réserver votre première leçon, ou pour poser une question. Aucune expérience requise.',
 ```
 index.html:
 ```
-data-i18n="free-call-text">Let's chat about your goals with no pressure or obligation
+data-i18n="free-call-text">Call or email to book your first lesson, or to ask a question. No experience needed.
 ```
 

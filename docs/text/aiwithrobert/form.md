@@ -358,15 +358,15 @@ data-i18n="form-option-group">Group Workshop
 ### form-option-call
 js/i18n.js, English:
 ```
-'form-option-call':        'Free Discovery Call',
+'form-option-call':        'Book Your First Lesson',
 ```
 js/i18n.js, French:
 ```
-'form-option-call':        'Appel Découverte Gratuit',
+'form-option-call':        'Réservez votre première leçon',
 ```
 index.html:
 ```
-data-i18n="form-option-call">Free Discovery Call
+data-i18n="form-option-call">Book Your First Lesson
 ```
 
 ### form-option-undecided

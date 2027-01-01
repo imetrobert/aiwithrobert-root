@@ -124,11 +124,11 @@ data-i18n="about-link">Learn More About My Work in AI &amp; Digital Innovation
 ### about-summary
 js/i18n.js, English:
 ```
-'about-summary':'<strong>Quick facts about Robert Simon:</strong> Based in Côte Saint-Luc, QC, serving seniors across Montreal. Over 25 years in technology and AI, including Bell Canada. AI tutor for seniors — teaches ChatGPT, internet safety, email security, smartphones, and video calling. In-home AI tutoring and online sessions. See Seniors tutoring rates. AI workshops also available. Free 30-minute discovery call. Phone: 514-250-8491. Email: seniors@aiwithrobert.com. Website: aiwithrobert.com.',
+'about-summary':'<strong>Quick facts about Robert Simon:</strong> Based in Côte Saint-Luc, QC, serving seniors across Montreal. Over 25 years in technology and AI, including Bell Canada. AI tutor for seniors — teaches ChatGPT, internet safety, email security, smartphones, and video calling. In-home AI tutoring and online sessions. See Seniors tutoring rates. AI workshops also available. Call or email to book your first lesson. Phone: 514-250-8491. Email: seniors@aiwithrobert.com. Website: aiwithrobert.com.',
 ```
 js/i18n.js, French:
 ```
-'about-summary':'<strong>Faits rapides sur Robert Simon :</strong> Tuteur IA basé à Côte Saint-Luc, QC, au service des aînés de tout Montréal. Plus de 25 ans en technologie et IA, dont chez Bell Canada. Enseigne aux aînés ChatGPT, sécurité Internet, sécurité des courriels, smartphones et appels vidéo. Tutorat en IA à domicile et séances en ligne. Voir les tarifs du tutorat pour aînés. Ateliers IA disponibles. Appel découverte gratuit. Tél : 514-250-8491. Courriel : seniors@aiwithrobert.com.',
+'about-summary':'<strong>Faits rapides sur Robert Simon :</strong> Tuteur IA basé à Côte Saint-Luc, QC, au service des aînés de tout Montréal. Plus de 25 ans en technologie et IA, dont chez Bell Canada. Enseigne aux aînés ChatGPT, sécurité Internet, sécurité des courriels, smartphones et appels vidéo. Tutorat en IA à domicile et séances en ligne. Voir les tarifs du tutorat pour aînés. Ateliers IA disponibles. Appelez ou écrivez pour réserver votre première leçon. Tél : 514-250-8491. Courriel : seniors@aiwithrobert.com.',
 ```
 index.html:
 ```

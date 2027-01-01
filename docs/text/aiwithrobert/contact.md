@@ -54,14 +54,14 @@ data-i18n="contact-heading">AI Tutoring &amp; Technology Training in Montreal &a
 ### contact-call-note
 js/i18n.js, English:
 ```
-'contact-call-note': 'Call anytime for questions or to schedule your free discovery call',
+'contact-call-note': 'Call anytime to book your first lesson or to ask a question',
 ```
 js/i18n.js, French:
 ```
-'contact-call-note': "Appelez-moi pour toute question ou pour fixer votre appel découverte gratuit",
+'contact-call-note': "Appelez-moi pour réserver votre première leçon ou pour poser une question",
 ```
 index.html:
 ```
-data-i18n="contact-call-note">Call anytime for questions or to schedule your free discovery call
+data-i18n="contact-call-note">Call anytime to book your first lesson or to ask a question
 ```
 

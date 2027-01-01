@@ -96,28 +96,28 @@ data-i18n="stat-patient-label">One-on-One Teaching
 ### stat-free
 js/i18n.js, English:
 ```
-'stat-free':         'Free',
+'stat-free':         'Book',
 ```
 js/i18n.js, French:
 ```
-'stat-free':         'Gratuit',
+'stat-free':         'Réservez',
 ```
 index.html:
 ```
-data-i18n="stat-free">Free
+data-i18n="stat-free">Book
 ```
 
 ### stat-free-label
 js/i18n.js, English:
 ```
-'stat-free-label':   'Discovery Call',
+'stat-free-label':   'Your First Lesson',
 ```
 js/i18n.js, French:
 ```
-'stat-free-label':   'Appel Découverte',
+'stat-free-label':   'Votre première leçon',
 ```
 index.html:
 ```
-data-i18n="stat-free-label">Discovery Call
+data-i18n="stat-free-label">Your First Lesson
 ```
 

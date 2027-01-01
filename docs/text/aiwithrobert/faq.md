@@ -82,11 +82,11 @@ data-i18n="faq-q-chatgpt">How can a senior learn to use ChatGPT in Montreal?
 ### faq-a-chatgpt
 js/i18n.js, English:
 ```
-'faq-a-chatgpt':    'Seniors across Montreal can learn ChatGPT with Robert Simon through one-on-one AI tutoring sessions — in-home or via video call. Step-by-step, no jargon, no prior tech experience required. Free 30-minute discovery call — call <strong>514-250-8491</strong>. <a href="#pricing">See Seniors tutoring rates</a>.',
+'faq-a-chatgpt':    'Seniors across Montreal can learn ChatGPT with Robert Simon through one-on-one AI tutoring sessions — in-home or via video call. Step-by-step, no jargon, no prior tech experience required. Call <strong>514-250-8491</strong> to book your first lesson. <a href="#pricing">See Seniors tutoring rates</a>.',
 ```
 js/i18n.js, French:
 ```
-'faq-a-chatgpt':    "Les aînés peuvent apprendre ChatGPT avec Robert Simon lors de séances de tutorat IA individuelles — à domicile ou par appel vidéo. Étape par étape, sans jargon. Aucune expérience requise. Appel découverte gratuit au <strong>514-250-8491</strong>. <a href=\"#pricing\">Voir les tarifs du tutorat pour aînés</a>.",
+'faq-a-chatgpt':    "Les aînés peuvent apprendre ChatGPT avec Robert Simon lors de séances de tutorat IA individuelles — à domicile ou par appel vidéo. Étape par étape, sans jargon. Aucune expérience requise. Appelez le <strong>514-250-8491</strong> pour réserver votre première leçon. <a href=\"#pricing\">Voir les tarifs du tutorat pour aînés</a>.",
 ```
 index.html:
 ```
@@ -138,11 +138,11 @@ data-i18n="faq-q-cost">How much does senior AI tutoring cost in Montreal?
 ### faq-a-cost
 js/i18n.js, English:
 ```
-'faq-a-cost':       '<a href="#pricing">See Seniors tutoring rates</a>. Free 30-minute discovery call for all new students.',
+'faq-a-cost':       '<a href="#pricing">See Seniors tutoring rates</a>. Call or email to book your first lesson, or to ask a question. No experience needed.',
 ```
 js/i18n.js, French:
 ```
-'faq-a-cost':       '<a href="#pricing">Voir les tarifs du tutorat pour aînés</a>. Appel découverte gratuit de 30 minutes.',
+'faq-a-cost':       '<a href="#pricing">Voir les tarifs du tutorat pour aînés</a>. Appelez ou écrivez pour réserver votre première leçon.',
 ```
 index.html:
 ```
@@ -292,28 +292,28 @@ data-i18n="faq-a-what">Robert teaches:
 ### faq-q-free
 js/i18n.js, English:
 ```
-'faq-q-free':       'Is there a free trial or discovery call available?',
+'faq-q-free':       'How do I book a lesson?',
 ```
 js/i18n.js, French:
 ```
-'faq-q-free':       'Y a-t-il un appel découverte gratuit disponible?',
+'faq-q-free':       'Comment réserver une leçon?',
 ```
 index.html:
 ```
-data-i18n="faq-q-free">Is there a free trial or discovery call available?
+data-i18n="faq-q-free">How do I book a lesson?
 ```
 
 ### faq-a-free
 js/i18n.js, English:
 ```
-'faq-a-free':       'Yes. Robert offers a <strong>free 30-minute discovery call</strong> to all new students — no pressure, no obligation. Call <strong>514-250-8491</strong> or fill in the contact form to get started.',
+'faq-a-free':       'Call <strong>514-250-8491</strong> or email <strong>seniors@aiwithrobert.com</strong> and we will find a time that works. No experience needed.',
 ```
 js/i18n.js, French:
 ```
-'faq-a-free':       "Oui. Robert offre un <strong>appel découverte gratuit de 30 minutes</strong> à tous les nouveaux élèves. Sans pression ni engagement. Appelez le <strong>514-250-8491</strong> ou remplissez le formulaire de contact.",
+'faq-a-free':       "Appelez le <strong>514-250-8491</strong> ou écrivez à <strong>seniors@aiwithrobert.com</strong> et nous trouverons un moment qui vous convient. Aucune expérience requise.",
 ```
 index.html:
 ```
-data-i18n="faq-a-free">Yes. Robert offers a 
+data-i18n="faq-a-free">Call 
 ```
 

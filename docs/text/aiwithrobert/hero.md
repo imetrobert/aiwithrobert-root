@@ -54,14 +54,14 @@ data-i18n="hero-area-note">Serving seniors across all of Montreal — including 
 ### hero-cta
 js/i18n.js, English:
 ```
-'hero-cta':     'Start Your Free Discovery Call',
+'hero-cta':     'Book Your First Lesson',
 ```
 js/i18n.js, French:
 ```
-'hero-cta':     'Réservez votre appel découverte gratuit',
+'hero-cta':     'Réservez votre première leçon',
 ```
 index.html:
 ```
-data-i18n="hero-cta">Start Your Free Discovery Call
+data-i18n="hero-cta">Book Your First Lesson
 ```
 
