@@ -14,7 +14,7 @@ Source: https://raw.githubusercontent.com/imetrobert/ai-with-robert-invoicing-sy
 - Import a lead into an invoice: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/import-a-lead-into-an-invoice.md
 - Monthly (5 minutes): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/monthly-5-minutes.md
 - Usual services pre-fill (new invoice): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/usual-services-pre-fill-new-invoice.md
-- "Import a lead" list (new invoice): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/import-a-lead-list-new-invoice.md
+- "Import a contact" list (new invoice): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/import-a-contact-list-new-invoice.md
 - Tax registration (GST/QST numbers, charging tax, remitting): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/tax-registration-gst-qst-numbers-charging-tax-remitting.md
 - Sales are nearing $30,000: register for GST/QST (checklist): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/sales-are-nearing-30-000-register-for-gst-qst-checklist.md
 - Register the business name with the REQ (Registraire des entreprises): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/register-the-business-name-with-the-req-registraire-des-entr.md

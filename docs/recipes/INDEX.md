@@ -6,7 +6,7 @@ Rules for free Claude: https://raw.githubusercontent.com/imetrobert/aiwithrobert
 - Seniors site seniors.aiwithrobert.com: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert/INDEX.md (12 recipes)
 - Business site biz.aiwithrobert.com: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-biz/INDEX.md (15 recipes)
 - Blog and personal site www.imetrobert.com: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/imetrobert.github.io/INDEX.md (12 recipes)
-- Toolkit (admin) toolkit.aiwithrobert.com: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-toolkit/INDEX.md (31 recipes)
+- Toolkit (admin) toolkit.aiwithrobert.com: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-toolkit/INDEX.md (32 recipes)
 - Invoicing invoices.aiwithrobert.com: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/ai-with-robert-invoicing-system/INDEX.md (19 recipes)
 - ETF tracker invest.imetrobert.com: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/tsx-etf-signal-notifier/INDEX.md (14 recipes)
 - Job Match jobs.imetrobert.com: https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/jobs/INDEX.md (13 recipes)

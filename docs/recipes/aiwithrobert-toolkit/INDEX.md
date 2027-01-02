@@ -34,3 +34,4 @@ Source: https://raw.githubusercontent.com/imetrobert/aiwithrobert-toolkit/main/d
 - Intake pre-fill (pick a lead and assets, one AI prompt fills the intake): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-toolkit/intake-pre-fill-pick-a-lead-and-assets-one-ai-prompt-fills-t.md
 - Lead origins (which origin turns into clients): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-toolkit/lead-origins-which-origin-turns-into-clients.md
 - Lookalike finder (find more clients like a won one): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-toolkit/lookalike-finder-find-more-clients-like-a-won-one.md
+- Two accounts, one pipeline (shared sessions, 2027-01-02): https://raw.githubusercontent.com/imetrobert/aiwithrobert-root/main/docs/recipes/aiwithrobert-toolkit/two-accounts-one-pipeline-shared-sessions-2027-01-02.md
